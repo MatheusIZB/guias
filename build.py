@@ -7,7 +7,12 @@ from __future__ import annotations
 
 import html
 import json
+import functools
+import http.server
 import shutil
+import subprocess
+import tempfile
+import threading
 from pathlib import Path
 from urllib.parse import quote
 
@@ -95,9 +100,9 @@ def oferta(guia: dict) -> str:
             f'{botoes}<p class="seguro">Os botões de WhatsApp abrem a conversa com a mensagem pronta</p></aside>')
 
 
-def pagina_guia(g: dict) -> str:
+def pagina_guia(g: dict, pdf: bool = False) -> str:
     raiz = "../"
-    return (cabeca(g["titulo"], g["sub"], raiz) + f'<body data-slug="{E(g["slug"])}">' + topo(raiz) +
+    return (cabeca(g["titulo"], g["sub"], raiz) + f'<body data-slug="{E(g["slug"])}"{" data-pdf=1" if pdf else ""}>' + topo(raiz) +
             '<main><section class="hero"><div class="wrap">'
             f'<span class="selo"><span class="dot"></span><b>Código {E(g["codigo"])}</b>Material gratuito</span>'
             f'<h1>{E(g["destaque"])}</h1><p class="sub">{E(g["sub"])}</p>'
@@ -236,6 +241,40 @@ def pagina_privacidade() -> str:
             + rodape(raiz) + '</body></html>')
 
 
+def navegador() -> str | None:
+    for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"):
+        if Path(p).exists():
+            return p
+    return shutil.which("chrome") or shutil.which("msedge")
+
+
+def gerar_pdfs(slugs: list[str]) -> set[str]:
+    """docs/<slug>/<slug>.pdf: Chrome/Edge headless imprime a própria página em ?pdf=1 (serve docs/ num http local). Devolve os slugs com PDF."""
+    exe = navegador()
+    if not exe:
+        print("aviso: sem Chrome/Edge, PDFs não gerados")
+        return set()
+    class Quieto(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quieto, directory=str(DIST)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    feitos = set()
+    with tempfile.TemporaryDirectory() as perfil:
+        for s in slugs:
+            alvo = DIST / s / f"{s}.pdf"
+            subprocess.run([exe, "--headless", "--disable-gpu", f"--user-data-dir={perfil}", "--no-pdf-header-footer", "--virtual-time-budget=15000",
+                            f"--print-to-pdf={alvo}", f"http://127.0.0.1:{srv.server_address[1]}/{s}/?pdf=1"],
+                           capture_output=True, timeout=120)
+            if alvo.exists() and alvo.stat().st_size > 2000:
+                feitos.add(s)
+            else:
+                print(f"aviso: PDF de {s} falhou")
+    srv.shutdown()
+    return feitos
+
+
 def main() -> None:
     guias = []
     for f in sorted((AQUI / "guias").glob("*.json")):
@@ -264,7 +303,11 @@ def main() -> None:
         if (kit.parent / "estilos").exists():
             shutil.copytree(kit.parent / "estilos", DIST / "kit" / "estilos")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"ok: {len(guias)} guias → {DIST}")
+    com_pdf = gerar_pdfs([g["slug"] for g in guias])
+    for g in guias:  # 2.ª passagem: só as páginas com PDF ganham o botão "Baixar PDF"
+        if g["slug"] in com_pdf:
+            (DIST / g["slug"] / "index.html").write_text(pagina_guia(g, pdf=True), encoding="utf-8")
+    print(f"ok: {len(guias)} guias, {len(com_pdf)} PDFs -> {DIST}")
 
 
 if __name__ == "__main__":

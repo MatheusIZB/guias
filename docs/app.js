@@ -81,6 +81,7 @@
   const formLead = $("#form-lead");
   if (!formLead) return;
   const slug = document.body.dataset.slug;
+  const PDF = location.search.includes("pdf=1"); // build.py abre a página assim para imprimir o PDF (sem formulário)
   const sel = $("#ddi");
   PAISES.forEach(([v, t]) => sel.append(el("option", { value: v }, t)));
 
@@ -91,11 +92,13 @@
     try {
       const r = await fetch(`../guias/${slug}.json`, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
-      renderGuia(await r.json(), alvo);
+      const g = await r.json();
+      if (PDF) alvo.append(el("h1", { class: "pdf-titulo" }, g.destaque || g.titulo), el("p", { class: "pdf-sub" }, g.sub || ""));
+      renderGuia(g, alvo);
     } catch (err) {
       alvo.append(el("p", { class: "erro" }, "Não consegui carregar o guia agora. Atualize a página em alguns segundos."));
     }
-    alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!PDF) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function bloco(b) {
@@ -120,7 +123,8 @@
 
   function renderGuia(g, alvo) {
     alvo.append(el("div", { class: "meta" }, el("span", {}, `⏱ ${g.tempo_leitura_min || 5} min de leitura`),
-      el("span", {}, `✔ Verificado em ${(g.verificado_em || "").split("-").reverse().join("/")}`)));
+      el("span", {}, `✔ Verificado em ${(g.verificado_em || "").split("-").reverse().join("/")}`),
+      document.body.dataset.pdf && !PDF ? el("a", { class: "pdf-btn", href: `${slug}.pdf`, download: `${slug}.pdf` }, "⬇ Baixar PDF") : ""));
     if (g.ferramentas?.length) {
       alvo.append(el("div", { class: "ferr" }, g.ferramentas.map((f) =>
         el("a", { href: f.link, target: "_blank", rel: "noopener" }, el("b", {}, f.nome), el("span", {}, f.para_que), el("small", {}, "abrir ↗")))));
@@ -135,7 +139,7 @@
     if (of) { if (g.proximo_passo) $("#ponte").textContent = g.proximo_passo; of.classList.remove("oculto"); }
   }
 
-  if (ler(CHAVE)) mostrarGuia();
+  if (ler(CHAVE) || PDF) mostrarGuia();
 
   formLead.addEventListener("submit", async (e) => {
     e.preventDefault();

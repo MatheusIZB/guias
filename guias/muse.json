@@ -1,0 +1,100 @@
+{
+ "slug": "muse",
+ "codigo": "MUSE",
+ "titulo": "Muse: o agente pessoal de IA da Meta chegou ao Brasil",
+ "destaque": "Teste o Muse e ganhe créditos bônus",
+ "sub": "O que é o Muse, onde usar (celular, web e WhatsApp), como entrar com o código de convite e os primeiros passos.",
+ "tempo_leitura_min": 4,
+ "ferramentas": [
+  {
+   "nome": "Muse (site e apps)",
+   "link": "https://muse.ai/join",
+   "para_que": "Agente pessoal de IA da Meta, em português",
+   "preco": "Grátis para a maioria das necessidades do dia a dia; há planos pagos para quem quer mais"
+  },
+  {
+   "nome": "Anúncio oficial da Meta",
+   "link": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+   "para_que": "Detalhes do lançamento no Brasil em 3 de dezembro de 2026",
+   "preco": "Leitura gratuita"
+  }
+ ],
+ "secoes": [
+  {
+   "titulo": "O que é",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "O Muse é um agente: além de conversar, ele executa tarefas por você, como enviar e-mails, montar viagens e preencher formulários. Segundo a Meta, ele continua trabalhando depois que você fecha o app e avisa quando algo muda ou precisa da sua aprovação."
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Disponível em português no iOS, no Android e na web (muse.ai); também dá para falar com ele pelo WhatsApp.",
+      "Só para maiores de 18 anos no Brasil.",
+      "Memória compartilhada entre o app e o WhatsApp.",
+      "Você escolhe nome, aparência e personalidade do agente.",
+      "\"Spaces\": mini apps que você cria só descrevendo a ideia, como um planejador de presentes.",
+      "Mais de 20 parceiros no lançamento (compras, viagens, beleza, automotivo, entretenimento) para comparar preços, acompanhar pedido ou ver voos na mesma conversa. A lista fica nas configurações do app."
+     ]
+    },
+    {
+     "tipo": "dica",
+     "texto": "Pela Meta, o Muse roda numa nuvem dedicada (Muse Secure VM). Senhas e meios de pagamento não ficam expostos ao agente e ações sensíveis, como enviar e-mail ou comprar, pedem a sua aprovação."
+    }
+   ]
+  },
+  {
+   "titulo": "Como entrar com o convite",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "itens": [
+      "Abra muse.ai/join no navegador, ou baixe o app na App Store ou no Google Play.",
+      "Use o código de convite DTJ6NB quando o cadastro pedir (ou pelo link de convite).",
+      "Entre com a sua conta e conclua o cadastro.",
+      "Pelo convite, os dois lados recebem créditos bônus."
+     ]
+    },
+    {
+     "tipo": "aviso",
+     "texto": "A página muse.ai/join, ao ser consultada, só mostra os botões de iOS, Android e web; o código e o bônus não aparecem nela. O convite vem do vídeo. Confira o benefício dentro do app antes de contar com ele."
+    }
+   ]
+  },
+  {
+   "titulo": "Primeiros passos",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "itens": [
+      "Escolha o nome e a personalidade do seu agente.",
+      "Comece com uma tarefa simples e real: \"organize minha semana\" ou \"compare o preço deste produto em lojas\".",
+      "Conecte só os parceiros de que precisa, nas configurações.",
+      "Aprove cada ação sensível lendo antes o que ele vai fazer.",
+      "Teste um Space: descreva um mini app e veja o que ele monta."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Cuidados",
+   "blocos": [
+    {
+     "tipo": "aviso",
+     "texto": "Não dê acesso a contas ou dados que você não quer que um agente use. Comece sem conectar pagamento e revise tudo antes de aprovar."
+    },
+    {
+     "tipo": "p",
+     "texto": "O anúncio não cita limite de uso do plano grátis nem os preços dos planos pagos. Veja no próprio app."
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+  "https://muse.ai/join"
+ ],
+ "verificado_em": "2026-12-09",
+ "proximo_passo": "Quer o resultado sem montar nada? A gente faz isso para o seu negócio."
+}

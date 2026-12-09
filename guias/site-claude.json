@@ -1,0 +1,201 @@
+{
+ "slug": "site-claude",
+ "codigo": "SITE",
+ "titulo": "Claude como designer de sites: o setup completo",
+ "destaque": "Site com cara de profissional, só descrevendo",
+ "sub": "As skills de design (Emil Kowalski, Impeccable e Taste), o Figma e o Playwright conectados ao Claude Code, e como publicar de graça.",
+ "tempo_leitura_min": 8,
+ "ferramentas": [
+  {
+   "nome": "Claude Code",
+   "link": "https://code.claude.com/docs/en/setup",
+   "para_que": "Agente da Anthropic onde as skills rodam",
+   "preco": "Exige conta Pro, Max, Team, Enterprise ou Console da Anthropic; o plano gratuito do claude.ai não inclui o Claude Code"
+  },
+  {
+   "nome": "Skills do Emil Kowalski",
+   "link": "https://github.com/emilkowalski/skills",
+   "para_que": "Regras de animação e interação para a interface ficar refinada",
+   "preco": "Grátis, licença MIT"
+  },
+  {
+   "nome": "Impeccable",
+   "link": "https://github.com/pbakaus/impeccable",
+   "para_que": "Regras de tipografia, espaçamento, layout e detector de cara de IA",
+   "preco": "Grátis, licença Apache 2.0"
+  },
+  {
+   "nome": "Taste Skill",
+   "link": "https://github.com/Leonxlnx/taste-skill",
+   "para_que": "Referências de sites premiados para o Claude fugir do visual genérico de IA",
+   "preco": "Grátis, licença MIT; usa Node 22+ e Chrome, Edge ou Chromium"
+  },
+  {
+   "nome": "Figma MCP",
+   "link": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation",
+   "para_que": "Liga o Claude ao Figma",
+   "preco": "Conta Figma necessária; consulte o plano no site"
+  },
+  {
+   "nome": "Playwright MCP",
+   "link": "https://github.com/microsoft/playwright-mcp",
+   "para_que": "Abre o site no navegador, testa e tira print",
+   "preco": "Grátis, código aberto"
+  }
+ ],
+ "secoes": [
+  {
+   "titulo": "Antes: o Claude Code",
+   "blocos": [
+    {
+     "tipo": "codigo",
+     "texto": "irm https://claude.ai/install.ps1 | iex",
+     "rotulo": "Windows (PowerShell)"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "curl -fsSL https://claude.ai/install.sh | bash",
+     "rotulo": "Mac, Linux ou WSL"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Abra um terminal novo e digite claude --version.",
+      "Crie uma pasta para o site, entre nela e digite claude."
+     ]
+    },
+    {
+     "tipo": "aviso",
+     "texto": "O Claude Code exige conta paga da Anthropic (Pro, Max, Team, Enterprise ou Console). Para Node 22+ (Taste e Playwright), baixe em nodejs.org."
+    }
+   ]
+  },
+  {
+   "titulo": "1. Skills de design",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Rode os comandos dentro do Claude Code, um de cada vez. Emil Kowalski:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "/plugin marketplace add emilkowalski/skills\n/plugin install emil@emilkowalski",
+     "rotulo": "Claude Code"
+    },
+    {
+     "tipo": "p",
+     "texto": "Impeccable (rode no terminal, fora do Claude Code; o instalador pergunta se vale para o projeto ou global. Aceite o hook de checagem):"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "npx impeccable install",
+     "rotulo": "Terminal"
+    },
+    {
+     "tipo": "p",
+     "texto": "Depois de recarregar o Claude Code, rode /impeccable init. Taste Skill:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\"",
+     "rotulo": "Terminal"
+    },
+    {
+     "tipo": "p",
+     "texto": "Ou, como plugin, dentro do Claude Code:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "/plugin marketplace add Leonxlnx/taste-skill\n/plugin install taste-skill@taste-skill",
+     "rotulo": "Claude Code"
+    },
+    {
+     "tipo": "dica",
+     "texto": "Quer só uma skill? Comece pela oficial da Anthropic: /plugin install frontend-design@claude-plugins-official. Código em github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design."
+    }
+   ]
+  },
+  {
+   "titulo": "2. Figma e Playwright",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "No terminal:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "claude mcp add --transport http figma https://mcp.figma.com/mcp\nclaude mcp add playwright npx @playwright/mcp@latest",
+     "rotulo": "Terminal"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Abra o Claude Code, digite /mcp, escolha figma e clique em Authenticate; autorize no navegador.",
+      "Confira com claude mcp list: figma e playwright devem aparecer como Connected."
+     ]
+    },
+    {
+     "tipo": "dica",
+     "texto": "Acrescente --scope user ao comando do Figma se quiser o servidor em todos os projetos."
+    }
+   ]
+  },
+  {
+   "titulo": "3. Peça o site",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Agora descreva em português normal. Quanto mais específico, melhor. Exemplo:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "Crie o site de uma hamburgueria artesanal em Jacareí. Uma página, foco em pedir pelo WhatsApp. Use as skills de design instaladas, tire print no Playwright em celular e computador e corrija o que estiver feio.",
+     "rotulo": "Prompt"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Diga o ramo, o público, a ação principal (WhatsApp, agendar, comprar) e o clima visual.",
+      "Mande fotos e textos reais do negócio: site genérico vem de conteúdo genérico.",
+      "Se tiver o design no Figma, cole o link do frame e peça para seguir.",
+      "Peça para ele abrir no Playwright, tirar print e se corrigir, em celular e desktop.",
+      "Ajuste por conversa: \"título maior\", \"menos cores\", \"botão mais destacado\"."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "4. Publicar de graça",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Um site em HTML estático sobe de graça no GitHub Pages:"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Crie um repositório no github.com e envie os arquivos do site (peça ao Claude: \"suba isso no meu GitHub\").",
+      "No repositório, abra Settings, depois Pages.",
+      "Em Source, escolha Deploy from a branch, a branch main e a pasta / (ou /docs).",
+      "Salve. Em 1 a 2 minutos o endereço aparece nessa mesma página."
+     ]
+    },
+    {
+     "tipo": "p",
+     "texto": "Alternativas gratuitas conhecidas: Cloudflare Pages e Netlify. Domínio próprio (.com.br) é pago e opcional."
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  "https://github.com/emilkowalski/skills",
+  "https://github.com/pbakaus/impeccable",
+  "https://github.com/Leonxlnx/taste-skill",
+  "https://github.com/microsoft/playwright-mcp",
+  "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation",
+  "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+  "https://code.claude.com/docs/en/setup"
+ ],
+ "verificado_em": "2026-12-09",
+ "proximo_passo": "Quer o resultado sem montar nada? A gente faz isso para o seu negócio."
+}

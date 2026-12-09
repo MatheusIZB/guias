@@ -1,0 +1,167 @@
+{
+ "slug": "clientes",
+ "codigo": "CLIENTES",
+ "titulo": "Skill do Claude que acha clientes reclamando do problema que você resolve",
+ "destaque": "Ache quem já está pedindo o que você vende",
+ "sub": "Como instalar e usar o delta-engage no Claude Code: ele procura no Reddit e no LinkedIn pessoas com a dor que você resolve, dá nota de encaixe e escreve a resposta para cada uma.",
+ "tempo_leitura_min": 6,
+ "ferramentas": [
+  {
+   "nome": "delta-engage",
+   "link": "https://github.com/newan2001/delta-engage",
+   "para_que": "Skill do Claude Code que busca posts de quem tem a dor do seu cliente, ranqueia por encaixe (0 a 10) e rascunha a resposta",
+   "preco": "Grátis, licença MIT"
+  },
+  {
+   "nome": "Claude Code",
+   "link": "https://code.claude.com/docs/en/setup",
+   "para_que": "Agente da Anthropic onde as skills rodam",
+   "preco": "Exige conta Pro, Max, Team, Enterprise ou Console da Anthropic; o plano gratuito do claude.ai não inclui o Claude Code"
+  },
+  {
+   "nome": "Apify (token)",
+   "link": "https://www.apify.com",
+   "para_que": "Faz a busca no LinkedIn e, por padrão, no Reddit; você usa o seu próprio token",
+   "preco": "Tem plano gratuito; consulte os limites no site"
+  },
+  {
+   "nome": "Python 3",
+   "link": "https://www.python.org/downloads/",
+   "para_que": "Roda os scripts da skill (o setup instala o pacote requests)",
+   "preco": "Grátis"
+  }
+ ],
+ "secoes": [
+  {
+   "titulo": "O que ela faz de verdade",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "O delta-engage procura a dor que o seu cliente escreve (por exemplo, \"minha equipe vive brigando\"), e não a sua categoria de serviço. Assim ele traz compradores, e não concorrentes. Cada post vira comprador, par, influenciador ou ruído, e só os melhores entram no resumo."
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Você informa o seu site ou o que vende; ele monta o perfil do cliente ideal e você confirma.",
+      "Ele busca no Reddit e no LinkedIn posts com essa dor.",
+      "Cada post recebe nota de encaixe de 0 a 10 e a classificação.",
+      "Para cada escolhido, você recebe o link do post, o ângulo e um comentário pronto para editar."
+     ]
+    },
+    {
+     "tipo": "aviso",
+     "texto": "Ele escreve o comentário/resposta para o post. Quem posta é você, manualmente, da sua conta: a skill nunca publica nem manda mensagem por você. Reescreva antes de postar; texto idêntico ou genérico é filtrado, principalmente no Reddit."
+    },
+    {
+     "tipo": "aviso",
+     "texto": "Raspar Reddit e LinkedIn pode ir contra os termos de uso dessas plataformas. O próprio autor avisa que a responsabilidade é sua. Use com moderação, sem spam."
+    }
+   ]
+  },
+  {
+   "titulo": "Instalar",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Primeiro tenha o Claude Code:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "irm https://claude.ai/install.ps1 | iex",
+     "rotulo": "Windows (PowerShell)"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "curl -fsSL https://claude.ai/install.sh | bash",
+     "rotulo": "Mac, Linux ou WSL"
+    },
+    {
+     "tipo": "p",
+     "texto": "Depois instale a skill. O setup é um script de shell: no Windows, rode no Git Bash ou no WSL."
+    },
+    {
+     "tipo": "codigo",
+     "texto": "git clone --depth 1 https://github.com/newan2001/delta-engage.git ~/.claude/skills/delta-engage && cd ~/.claude/skills/delta-engage && ./setup",
+     "rotulo": "Terminal (Git Bash / WSL / Mac / Linux)"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Crie uma conta no Apify e copie o token em Integrations (console.apify.com/account/integrations).",
+      "Rode o setup acima; ele pergunta se pode guardar o token no ~/.claude/settings.json.",
+      "Abra o Claude Code e digite /delta-engage."
+     ]
+    },
+    {
+     "tipo": "dica",
+     "texto": "O setup só grava o token em ~/.claude/settings.json (se você aceitar) e instala o pacote Python requests. Mais nada."
+    }
+   ]
+  },
+  {
+   "titulo": "Usar",
+   "blocos": [
+    {
+     "tipo": "codigo",
+     "texto": "/delta-engage",
+     "rotulo": "Dentro do Claude Code"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "Na primeira vez ele faz um onboarding curto: lê o seu site, sugere o perfil de cliente ideal e você confirma. Cole o link do seu negócio ou descreva o que vende.",
+      "Ele roda a busca e mostra o primeiro resumo na hora.",
+      "Abra os links, leia o contexto, edite o comentário sugerido com a sua voz e poste você mesmo.",
+      "Opcional: ele oferece uma rotina às segundas e quintas. Ela só roda com o Claude Code aberto."
+     ]
+    },
+    {
+     "tipo": "p",
+     "texto": "Outros comandos: /delta-engage list mostra os seus projetos e /delta-engage new cria um novo. Para atualizar: cd ~/.claude/skills/delta-engage && ./setup update."
+    }
+   ]
+  },
+  {
+   "titulo": "Boas práticas para o comentário render",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "itens": [
+      "Responda primeiro com ajuda real e só depois fale de você.",
+      "No Reddit, não coloque link no primeiro comentário e respeite a regra de cada subreddit.",
+      "Troque pelo menos o começo e o exemplo do texto sugerido.",
+      "Quem demonstrar interesse você chama no privado, com calma."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Alternativas",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Se o delta-engage não servir ao seu nicho, estas são parecidas:"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "community-signals, do pacote goose-skills (MIT): busca sinais de compra em Hacker News e Reddit, mais voltado a público de tecnologia. github.com/gooseworks-ai/goose-skills",
+      "lead-generation, do pacote claude-agent-skills: busca compradores em conversas no Twitter, Instagram e Reddit. github.com/PHY041/claude-agent-skills"
+     ]
+    },
+    {
+     "tipo": "aviso",
+     "texto": "Nenhuma delas é oficial da Anthropic. São projetos pequenos da comunidade: leia o código antes de rodar e não dê permissões além do necessário."
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  "https://github.com/newan2001/delta-engage",
+  "https://github.com/gooseworks-ai/goose-skills",
+  "https://github.com/PHY041/claude-agent-skills",
+  "https://code.claude.com/docs/en/setup"
+ ],
+ "verificado_em": "2026-12-09",
+ "proximo_passo": "Quer o resultado sem montar nada? A gente faz isso para o seu negócio."
+}

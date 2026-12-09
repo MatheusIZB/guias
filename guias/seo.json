@@ -1,0 +1,170 @@
+{
+ "slug": "seo",
+ "codigo": "SEO",
+ "titulo": "Claude SEO: auditoria completa do seu site, com foco em IA, num comando",
+ "destaque": "Faça a IA do Google enxergar o seu negócio",
+ "sub": "Como instalar o plugin Claude SEO no Claude Code e rodar /seo audit e /seo geo no seu site: vários agentes em paralelo, relatório e plano do que corrigir.",
+ "tempo_leitura_min": 6,
+ "ferramentas": [
+  {
+   "nome": "Claude SEO",
+   "link": "https://github.com/AgriciDaniel/claude-seo",
+   "para_que": "Plugin do Claude Code com mais de 20 agentes que auditam técnica, conteúdo, schema, velocidade e prontidão para busca por IA",
+   "preco": "Grátis, licença MIT; usa o seu plano do Claude Code"
+  },
+  {
+   "nome": "Claude Code",
+   "link": "https://code.claude.com/docs/en/setup",
+   "para_que": "Agente da Anthropic onde as skills rodam",
+   "preco": "Exige conta Pro, Max, Team, Enterprise ou Console da Anthropic; o plano gratuito do claude.ai não inclui o Claude Code"
+  },
+  {
+   "nome": "Python 3.11 a 3.14 e Node.js",
+   "link": "https://nodejs.org",
+   "para_que": "Exigidos pelo plugin (o /seo setup prepara o resto)",
+   "preco": "Grátis"
+  }
+ ],
+ "secoes": [
+  {
+   "titulo": "O comando certo",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "No vídeo falamos em /search, mas o comando real do plugin é /seo. Os dois que você vai usar:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "/seo audit https://seusite.com.br",
+     "rotulo": "Auditoria completa, com agentes em paralelo"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "/seo geo https://seusite.com.br",
+     "rotulo": "Prontidão para AI Overviews e outras buscas por IA"
+    },
+    {
+     "tipo": "aviso",
+     "texto": "A IA do Google não é ligada por nenhum plugin: ninguém garante ficar em primeiro. O que o plugin faz é achar o que falta no seu site (rastreamento, schema, conteúdo, acesso de robôs de IA) e dar um plano do que arrumar."
+    }
+   ]
+  },
+  {
+   "titulo": "Instalar",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "Você precisa do Claude Code 1.0.33 ou mais novo, Python 3.11 a 3.14 e Node.js no PATH. Dentro do Claude Code, rode os três comandos:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo\n/seo setup",
+     "rotulo": "Dentro do Claude Code"
+    },
+    {
+     "tipo": "passos",
+     "itens": [
+      "O /seo setup cria um ambiente Python próprio e instala um navegador sem tela, sem mexer no resto do computador.",
+      "Rode /seo doctor para conferir se está tudo pronto.",
+      "Se pedir, reinicie o Claude Code."
+     ]
+    },
+    {
+     "tipo": "p",
+     "texto": "Instalação manual no Windows, se preferir ler o script antes:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git\npowershell -ExecutionPolicy Bypass -File claude-seo\\install.ps1",
+     "rotulo": "PowerShell"
+    }
+   ]
+  },
+  {
+   "titulo": "Rodar a auditoria",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "itens": [
+      "Abra o Claude Code: digite claude.",
+      "Digite /seo audit com o endereço do seu site.",
+      "O plugin identifica o tipo de negócio (local, loja, SaaS, publisher, agência) e dispara os agentes: técnico, conteúdo, schema, velocidade, busca por IA e outros. O README mostra uma auditoria com 12 agentes em paralelo (até 18, conforme o site).",
+      "Leia o relatório e o plano, ordenado por prioridade, salvos em arquivos Markdown na pasta.",
+      "Peça ao Claude: \"corrija os itens críticos do plano\" e acompanhe o que ele altera."
+     ]
+    },
+    {
+     "tipo": "dica",
+     "texto": "Uma auditoria completa gasta mais do seu plano do Claude do que uma análise de uma página. Teste antes com /seo page https://seusite.com.br/pagina."
+    }
+   ]
+  },
+  {
+   "titulo": "Outros comandos úteis",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Comando",
+      "O que faz"
+     ],
+     "linhas": [
+      [
+       "/seo page <url>",
+       "Análise a fundo de uma única página"
+      ],
+      [
+       "/seo schema <url>",
+       "Detecta, valida e gera dados estruturados (Schema.org)"
+      ],
+      [
+       "/seo local <url>",
+       "SEO local, Perfil da Empresa no Google, avaliações"
+      ],
+      [
+       "/seo technical <url>",
+       "Auditoria técnica"
+      ],
+      [
+       "/seo content <url>",
+       "Qualidade do conteúdo e E-E-A-T"
+      ],
+      [
+       "/seo agentic <url>",
+       "Se agentes de IA conseguem usar o seu site, llms.txt"
+      ]
+     ]
+    },
+    {
+     "tipo": "p",
+     "texto": "Sem chaves de API ele funciona. Para dados reais de velocidade e do Search Console, conecte as APIs gratuitas do Google com /seo google setup."
+    }
+   ]
+  },
+  {
+   "titulo": "Alternativa",
+   "blocos": [
+    {
+     "tipo": "p",
+     "texto": "geo-seo-claude (MIT) é uma skill focada só em busca por IA. Comando principal: /geo audit <url>. No Windows, o instalador roda no Git Bash:"
+    },
+    {
+     "tipo": "codigo",
+     "texto": "curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/geo-seo-claude/main/install-win.sh | bash",
+     "rotulo": "Git Bash (Windows)"
+    },
+    {
+     "tipo": "p",
+     "texto": "Repositório: github.com/zubair-trabzada/geo-seo-claude. Dica de segurança: baixe e leia o install-win.sh antes de executar."
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  "https://github.com/AgriciDaniel/claude-seo",
+  "https://github.com/zubair-trabzada/geo-seo-claude",
+  "https://code.claude.com/docs/en/setup"
+ ],
+ "verificado_em": "2026-12-09",
+ "proximo_passo": "Quer o resultado sem montar nada? A gente faz isso para o seu negócio."
+}

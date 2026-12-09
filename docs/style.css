@@ -124,3 +124,24 @@ th { font-family: var(--f-mono); font-size: .6rem; text-transform: uppercase; le
 @media (min-width: 760px) { .hero { padding: 70px 0 80px; } .banda { padding: 96px 0; } .oferta { padding: 34px 36px; } }
 @media (max-width: 520px) { .codigo { grid-template-columns: 1fr; } .codigo .btn { width: 100%; min-height: 56px; } .tel { grid-template-columns: 104px 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* botão PDF + impressão (o build.py gera docs/<slug>/<slug>.pdf com a página aberta em ?pdf=1) */
+.guia .meta a.pdf-btn { font-family: var(--f-mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 11px; border-radius: 5px; background: var(--lime); color: var(--ink); text-decoration: none; font-weight: 500; }
+.pdf-titulo { font: 900 2.6rem/.95 var(--f-display); text-transform: uppercase; margin: 0 0 8px; }
+.pdf-sub { margin: 0 0 18px; }
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .topo-band, .hero, .ticker, .oferta, .rodape, .cod button, .pdf-btn { display: none !important; }
+  .guia-banda { padding: 0; } .wrap { width: 100%; }
+  .guia .meta span { border-color: #bbb; color: #555; }
+  .secao { margin-bottom: 20px; } .secao h2 { color: #111; break-after: avoid; } .secao p, .secao li { color: #222; }
+  .secao ol li::before { background: #111; color: #fff; }
+  .cod, .caixa, .tab, .ferr a { box-shadow: none !important; break-inside: avoid; }
+  .cod { background: #f4f4f4; border-color: #ccc; } .cod pre, .cod .rot { color: #111; }
+  .caixa.dica, .caixa.aviso { background: #f6f6f6; border-color: #999; color: #111; }
+  th { background: #eee; color: #111; } th, td { border-color: #ccc; }
+  .fontes { color: #333; } .fontes[open] summary ~ * { display: block; }
+  .entra { animation: none; }
+  a { color: #1a0dab; }
+}
