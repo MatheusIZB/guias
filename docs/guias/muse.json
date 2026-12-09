@@ -2,7 +2,7 @@
  "slug": "muse",
  "codigo": "MUSE",
  "titulo": "Muse: o agente pessoal de IA da Meta chegou ao Brasil",
- "destaque": "Teste o Muse e ganhe créditos bônus",
+ "destaque": "Entre no Muse com convite e ganhe 1 bilhão de tokens",
  "sub": "O que é o Muse, onde usar (celular, web e WhatsApp), como entrar com o código de convite e os primeiros passos.",
  "tempo_leitura_min": 4,
  "ferramentas": [
@@ -51,14 +51,19 @@
      "tipo": "passos",
      "itens": [
       "Abra muse.ai/join no navegador, ou baixe o app na App Store ou no Google Play.",
-      "Use o código de convite DTJ6NB quando o cadastro pedir (ou pelo link de convite).",
-      "Entre com a sua conta e conclua o cadastro.",
-      "Pelo convite, os dois lados recebem créditos bônus."
+      "Crie a sua conta.",
+      "Em até 48 horas depois de criar a conta, vá em Definições, depois Resgatar código de convite, e use o código DTJ6NB.",
+      "Pronto: os dois lados (você e quem convidou) ganham 1 bilhão de tokens."
      ]
     },
     {
+     "tipo": "codigo",
+     "texto": "DTJ6NB",
+     "rotulo": "Código de convite"
+    },
+    {
      "tipo": "aviso",
-     "texto": "A página muse.ai/join, ao ser consultada, só mostra os botões de iOS, Android e web; o código e o bônus não aparecem nela. O convite vem do vídeo. Confira o benefício dentro do app antes de contar com ele."
+     "texto": "O bônus foi conferido na tela do app, na conta do Matheus, em 07/12/2026; ele não aparece no anúncio da Meta nem em muse.ai/join. Resgate dentro das 48 horas e confira o saldo no app. Condições podem mudar."
     }
    ]
   },

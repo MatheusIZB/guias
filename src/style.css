@@ -137,6 +137,7 @@ th { font-family: var(--f-mono); font-size: .6rem; text-transform: uppercase; le
   .guia .meta span { border-color: #bbb; color: #555; }
   .secao { margin-bottom: 20px; } .secao h2 { color: #111; break-after: avoid; } .secao p, .secao li { color: #222; }
   .secao ol li::before { background: #111; color: #fff; }
+  .ferr a { background: #fff; border-color: #ccc; color: #111; } .ferr b { color: #111; } .ferr span { color: #444; } .ferr small { background: #eee; }
   .cod, .caixa, .tab, .ferr a { box-shadow: none !important; break-inside: avoid; }
   .cod { background: #f4f4f4; border-color: #ccc; } .cod pre, .cod .rot { color: #111; }
   .caixa.dica, .caixa.aviso { background: #f6f6f6; border-color: #999; color: #111; }
