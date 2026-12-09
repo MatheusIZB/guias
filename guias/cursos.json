@@ -1,0 +1,181 @@
+{
+  "slug": "cursos",
+  "codigo": "CURSOS",
+  "titulo": "Os 7 cursos grátis de IA do Google, Databricks, Anthropic, Kaggle, GitHub e Hugging Face",
+  "destaque": "Sete cursos oficiais e grátis, do mais fácil pro mais difícil, cada um com selo ou certificado próprio",
+  "sub": "O nome certo de cada curso, o link oficial pra entrar e o que você realmente ganha ao terminar — sem inventar certificado que a página não dá.",
+  "tempo_leitura_min": 5,
+  "ferramentas": [
+    {
+      "nome": "Introduction to Generative AI (Google Cloud Skills Boost)",
+      "link": "https://www.skills.google/course_templates/536",
+      "para_que": "Curso introdutório sobre o que é IA generativa, sem código",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Generative AI Fundamentals (Databricks Academy)",
+      "link": "https://www.databricks.com/training/catalog/generative-ai-fundamentals-1765",
+      "para_que": "Fundamentos de IA generativa em vídeo, termina com quiz",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "AI Fluency: Framework and Foundations (Anthropic / Claude Academy)",
+      "link": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+      "para_que": "Framework de 4 passos pra trabalhar direito com IA, sem código",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Intro to Machine Learning (Kaggle Learn)",
+      "link": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "para_que": "Primeiro curso da lista com código: construir e validar modelos de machine learning",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Hello GitHub Actions (GitHub Skills)",
+      "link": "https://github.com/skills/hello-github-actions",
+      "para_que": "Criar e rodar seu primeiro workflow de automação no GitHub",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Building with the Claude API (Anthropic / Claude Academy)",
+      "link": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "para_que": "Colocar a API do Claude dentro do seu próprio app: prompt, tools, RAG e agente",
+      "preco": "Grátis (o curso; usar a API fora da sala de aula é cobrado por uso)"
+    },
+    {
+      "nome": "MCP Course (Hugging Face, em parceria com a Anthropic)",
+      "link": "https://huggingface.co/learn/mcp-course",
+      "para_que": "Conectar IA a outros apps via Model Context Protocol, com projeto final de verdade",
+      "preco": "Grátis"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que essa ordem",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Existe mesmo uma trilha de certificados gratuitos de empresas grandes de IA, organizada do mais simples pro mais difícil. Os três primeiros são só leitura e vídeo, sem código. Do quarto em diante você já escreve algo. Os nomes abaixo são os nomes oficiais de cada página — alguns saíram picados no áudio original (por exemplo 'Codecoding Action' é o curso Hello GitHub Actions do GitHub)."
+        }
+      ]
+    },
+    {
+      "titulo": "Os 7, do mais fácil ao mais difícil",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ordem",
+            "Curso",
+            "Empresa",
+            "Duração",
+            "Tem código?",
+            "O que você ganha"
+          ],
+          "linhas": [
+            [
+              "1",
+              "Introduction to Generative AI",
+              "Google",
+              "~45 min",
+              "Não",
+              "Selo (badge) de habilidade"
+            ],
+            [
+              "2",
+              "Generative AI Fundamentals",
+              "Databricks",
+              "~2 h",
+              "Não",
+              "Credencial Databricks Accredited Generative AI Fundamentals"
+            ],
+            [
+              "3",
+              "AI Fluency: Framework and Foundations",
+              "Anthropic",
+              "~4 h",
+              "Não",
+              "Selo de conclusão"
+            ],
+            [
+              "4",
+              "Intro to Machine Learning",
+              "Kaggle",
+              "~3 h",
+              "Sim",
+              "Certificado de conclusão (pela conta Kaggle)"
+            ],
+            [
+              "5",
+              "Hello GitHub Actions",
+              "GitHub",
+              "< 30 min",
+              "Sim",
+              "Pull request mesclado e workflow funcionando — sem certificado formal"
+            ],
+            [
+              "6",
+              "Building with the Claude API",
+              "Anthropic",
+              "~9 h",
+              "Sim",
+              "Selo de conclusão"
+            ],
+            [
+              "7",
+              "MCP Course",
+              "Hugging Face",
+              "Varia (tem projeto final)",
+              "Sim",
+              "2 certificados: fundamentos e conclusão, exige projeto funcionando"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Como entrar em cada um",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Google: abra o link, clique em começar e entre com uma conta Google pra salvar o progresso e emitir o selo.",
+            "Databricks: crie conta grátis na Databricks Academy, abra o curso e assista aos vídeos até o quiz final.",
+            "Anthropic (AI Fluency e Claude API): abra academy.claude.com, escolha o curso; dá pra estudar sem login, e só criar conta quando quiser salvar progresso e emitir o selo.",
+            "Kaggle: crie conta grátis em kaggle.com, abra o curso, resolva os exercícios nos notebooks e veja o certificado na aba Completed.",
+            "GitHub: logado na sua conta, abra github.com/skills/hello-github-actions, clique em Use this template pra gerar seu próprio repositório e siga as issues passo a passo.",
+            "Hugging Face: crie conta grátis em huggingface.co, acesse huggingface.co/learn/mcp-course; o certificado de fundamentos sai ao fim da Unidade 1, o de conclusão ao fim das Unidades 2 e 3."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Pontos de atenção",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O Hello GitHub Actions do GitHub Skills não emite certificado formal. Você termina o exercício e mescla um pull request — é isso que você leva, não um PDF de certificado."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Pra terminar o Building with the Claude API até o fim você vai precisar de uma chave de API da Anthropic. O curso é grátis, mas usar essa chave fora da sala de aula é cobrado por uso."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Os dois cursos da Anthropic ficam em academy.claude.com. Dá pra navegar e estudar sem conta — só loga quando quiser guardar o progresso e pegar o selo no final."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Guarda esse guia e faz um por dia — em uma semana você fecha os 7.",
+  "fontes": [
+    "https://www.skills.google/course_templates/536",
+    "https://www.databricks.com/training/catalog/generative-ai-fundamentals-1765",
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+    "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "https://github.com/skills/hello-github-actions",
+    "https://academy.claude.com/courses/building-with-the-claude-api",
+    "https://huggingface.co/learn/mcp-course"
+  ],
+  "verificado_em": "2026-12-09"
+}
