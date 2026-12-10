@@ -1,0 +1,137 @@
+{
+  "slug": "modelos",
+  "codigo": "MODELOS",
+  "titulo": "Planta em foto, casa em 3D: o conector oficial do Claude com o SketchUp",
+  "destaque": "O Claude transforma a foto de uma planta baixa num passeio 3D dentro do próprio chat e, com o conector oficial da Trimble, gera um arquivo .skp real e editável no SketchUp.",
+  "sub": "O passo a passo real: como mandar a foto da planta, o prompt certo para o passeio 3D, e como ligar o conector oficial do SketchUp para baixar o modelo de verdade.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Claude (Claude.ai)",
+      "link": "https://claude.ai",
+      "para_que": "Ler a foto da planta baixa e montar uma visualização 3D interativa dentro do próprio chat, usando o recurso de Artifacts",
+      "preco": "Grátis no plano Free; planos Pro, Max, Team e Enterprise liberam mais uso e mais templates de Artifacts"
+    },
+    {
+      "nome": "SketchUp Connector for Claude (Trimble)",
+      "link": "https://help.sketchup.com/en/sketchup-claude-connector",
+      "para_que": "Gerar, a partir da conversa com o Claude, um arquivo .skp real, abrível e editável no SketchUp Web, Desktop, iPad ou iPhone",
+      "preco": "Grátis para salvar até 30 modelos; depois exige assinatura paga do SketchUp"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é, de verdade, o que o vídeo mostra",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O vídeo junta duas coisas reais e oficiais. A primeira é o recurso de Artifacts do Claude: quando você pede, ele pode montar uma página interativa (HTML, com gráficos 3D) direto na conversa, o que permite enviar a foto de uma planta e receber uma visualização em que você percorre os cômodos na tela. A segunda é o SketchUp Connector for Claude, lançado pela Trimble em 28 de abril de 2026, um conector oficial que liga sua conta do Claude ao SketchUp na nuvem e gera um arquivo .skp de verdade, o mesmo formato que um arquiteto usa."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Isso não substitui um projeto arquitetônico com cálculo estrutural, hidráulica e elétrica. É uma ferramenta de modelagem e apresentação visual. Para construir, ainda é preciso um profissional habilitado."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 1: o passeio 3D dentro do chat, sem instalar nada",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o claude.ai e inicie uma conversa nova",
+            "Clique para anexar arquivo e envie a foto da planta baixa (pode ser até um esboço rabiscado)",
+            "Escreva o pedido descrevendo o que você quer (veja o exemplo abaixo)",
+            "Espere o Claude montar a visualização, que abre ao lado da conversa",
+            "Use o mouse ou o toque para percorrer os cômodos dentro do resultado"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Prompt para enviar junto com a foto",
+          "texto": "Transforme esta planta baixa em um modelo 3D interativo da casa, com os cômodos e os móveis posicionados, para eu poder percorrer andando por dentro."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Quanto mais a foto estiver nítida e com as medidas visíveis (mesmo que anotadas à mão), menos o Claude precisa adivinhar proporção e escala."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 2: ligar o conector oficial e baixar o arquivo do SketchUp",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "No claude.ai, clique em Customize no menu da esquerda",
+            "Entre em Connectors e depois em Connect your apps",
+            "Procure por SketchUp na lista e clique em Add ou Connect",
+            "Faça login com seu Trimble ID (crie uma conta Trimble se ainda não tiver)",
+            "Volte para a conversa onde está a planta e peça o arquivo SketchUp"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Prompt para gerar o arquivo .skp",
+          "texto": "Agora transforme essa planta em um modelo de SketchUp que eu consiga abrir e editar."
+        },
+        {
+          "tipo": "p",
+          "texto": "O Claude monta o modelo em uma sessão de SketchUp na nuvem, ajusta as dimensões e, ao final, entrega uma miniatura de prévia junto com o link para baixar o arquivo .skp, pronto para abrir no SketchUp."
+        }
+      ]
+    },
+    {
+      "titulo": "O que é grátis e onde começa a cobrar",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Recurso",
+            "Plano grátis",
+            "Quando passa a cobrar"
+          ],
+          "linhas": [
+            [
+              "Artifacts do Claude (visualização 3D no chat)",
+              "Disponível no plano Free",
+              "Planos pagos liberam mais uso e templates extras"
+            ],
+            [
+              "SketchUp Connector",
+              "Até 30 modelos salvos",
+              "Depois exige assinatura paga do SketchUp"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Segundo a Trimble, o conector por enquanto só cria arquivos .skp novos a partir da conversa; ele não substitui a edição manual que você faz depois dentro do próprio SketchUp."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de confiar no modelo",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Trate o resultado como um rascunho visual rápido, não como planta definitiva. Confira as medidas reais do imóvel contra o que o Claude interpretou da foto, especialmente em paredes, portas e janelas."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Peça ao Claude para listar as dimensões que ele usou em cada cômodo. Isso facilita comparar com a planta original e corrigir o que estiver errado antes de levar o arquivo para um profissional."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Se quiser o passo a passo completo de como pedir isso certo no Claude, comenta MODELOS que eu te mando como funciona.",
+  "fontes": [
+    "https://help.sketchup.com/en/sketchup-claude-connector",
+    "https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector",
+    "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp",
+    "https://academy.claude.com/tutorials/connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion",
+    "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+    "https://news.trimble.com/2026-04-28-Trimble-Links-SketchUp-with-Anthropics-Claude,-Bringing-New-Conversational-AI-powered-Capabilities-to-3D-Modeling"
+  ],
+  "verificado_em": "2026-12-10"
+}
