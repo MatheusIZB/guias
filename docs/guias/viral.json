@@ -1,0 +1,154 @@
+{
+  "slug": "viral",
+  "codigo": "VIRAL",
+  "titulo": "Instagram Agent Skill: o Claude cuidando do seu Instagram",
+  "destaque": "Um repositório gratuito com treze skills para o Claude escrever, planejar e analisar o seu conteúdo",
+  "sub": "O que é o pacote, como instalar no Claude e como usar a skill que cria roteiro viral com base nos vídeos que mais performam no seu nicho.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Instagram Agent Skill",
+      "link": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "para_que": "Conjunto de skills para o Claude planejar, escrever e analisar conteúdo de Instagram (reels, legendas, carrossel, stories, comentários, DMs, perfil e planejamento semanal)",
+      "preco": "Gratuito, código aberto, licença MIT"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Instagram Agent Skill",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "É um repositório gratuito e de código aberto (licença MIT) que reúne skills para o Claude. Cada skill é um conjunto de instruções e pequenos scripts em Python que ajudam a planejar, escrever e revisar conteúdo de Instagram. Não precisa de chave de API nem de cadastro para instalar."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O próprio repositório deixa claro que as skills não publicam nada automaticamente. Toda legenda, reel ou comentário gerado precisa da sua aprovação antes de ir ao ar. Isso respeita os Termos de Uso do Instagram, que restringem automação de postagem, comentário e seguidores."
+        }
+      ]
+    },
+    {
+      "titulo": "As treze skills inclusas",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O vídeo fala em onze skills, mas no repositório oficial, hoje, são treze, cada uma acionada por um comando dentro do Claude."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Comando",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "/ig-reel",
+              "Gera roteiro de reel com três ganchos tirados de 26 fórmulas de abertura, já com pontuação de cada gancho"
+            ],
+            [
+              "/ig-viral",
+              "Encontra o conteúdo que está performando bem no seu nicho e ranqueia por quanto cada vídeo superou a média da conta"
+            ],
+            [
+              "/ig-caption",
+              "Escreve legendas mostrando como ficam no preview de 125 caracteres do feed"
+            ],
+            [
+              "/ig-carousel",
+              "Monta posts em carrossel com capa, slides e arquivos no tamanho 1080x1350"
+            ],
+            [
+              "/ig-story",
+              "Cria sequência de stories do dia com posição de sticker e funil de DM"
+            ],
+            [
+              "/ig-profile",
+              "Avalia o perfil com base em 12 critérios e sugere reescrita de bio"
+            ],
+            [
+              "/ig-plan",
+              "Monta planejamento semanal de conteúdo com horário de postagem"
+            ],
+            [
+              "/ig-human",
+              "Remove caracteres invisíveis e frases clichê que entregam texto feito por IA"
+            ],
+            [
+              "/ig-comment",
+              "Gera nove tipos de comentário com base no conteúdo do post"
+            ],
+            [
+              "/ig-reply",
+              "Organiza respostas de comentários por palavra-chave, lead, conteúdo ou pergunta"
+            ],
+            [
+              "/ig-dm",
+              "Cria sequência de DM: abertura, oferta e dois follow-ups"
+            ],
+            [
+              "/ig-repurpose",
+              "Transforma um vídeo em reels e carrosséis para a semana"
+            ],
+            [
+              "/ig-audit",
+              "Faz um raio-x do que já foi postado, ranqueando os posts fora da curva"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o Claude (claude.ai, app ou Claude Code)",
+            "Cole o link do repositório na conversa e peça para instalar a skill",
+            "Ou, se preferir linha de comando, clone o repositório manualmente",
+            "Copie as pastas das skills para a pasta de skills do Claude",
+            "Preencha o arquivo de perfil de voz antes de usar qualquer skill"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Opção 1: colar direto no Claude",
+          "texto": "https://github.com/Jakeschincariol/instagram-agent-skill\n\nInstall this skill, then confirm /ig-reel works."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Opção 2: clonar e copiar manualmente",
+          "texto": "git clone https://github.com/Jakeschincariol/instagram-agent-skill.git\ncp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Opção 3: via plugin do Claude Code",
+          "texto": "/plugin marketplace add Jakeschincariol/instagram-agent-skill\n/plugin install instagram-agent"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Antes de usar as skills, preencha o arquivo templates/voice.md do repositório com o seu jeito de escrever. É esse arquivo que dá o tom de voz para as legendas e roteiros gerados."
+        }
+      ]
+    },
+    {
+      "titulo": "A skill de virality, a mais puxada do pacote",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A skill /ig-viral é a que o vídeo chama de 'Virality Skill'. Ela varre os reels que estão performando bem dentro do seu nicho, ranqueia por quanto cada um superou a média de visualizações da própria conta e, a partir disso, monta um roteiro de reel linha a linha para você gravar."
+        },
+        {
+          "tipo": "p",
+          "texto": "Depois de instalada, basta chamar o comando dentro do Claude e pedir o roteiro, por exemplo: 'use /ig-viral para achar os vídeos que estão performando no nicho de finanças e montar um roteiro para mim'."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer que o clone do Matheus te explique passo a passo como configurar essa skill e usar no seu Instagram? Comenta VIRAL no vídeo que ele te manda o link e o passo a passo pelo direct.",
+  "fontes": [
+    "https://github.com/Jakeschincariol/instagram-agent-skill",
+    "https://raw.githubusercontent.com/Jakeschincariol/instagram-agent-skill/main/README.md"
+  ],
+  "verificado_em": "2026-12-10"
+}
