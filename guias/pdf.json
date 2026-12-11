@@ -1,0 +1,201 @@
+{
+  "slug": "pdf",
+  "codigo": "PDF",
+  "titulo": "MarkItDown: converta o PDF antes de mandar pro Claude",
+  "destaque": "Reduz o gasto de token de arquivos até 70% antes de chegar no Claude",
+  "sub": "O que é o MarkItDown da Microsoft, como instalar, como converter PDF, Word, Excel e PowerPoint, e como ligar o servidor MCP no Claude Desktop.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "MarkItDown",
+      "link": "https://github.com/microsoft/markitdown",
+      "para_que": "Converte PDF, Word, Excel, PowerPoint, HTML, imagens, áudio, ZIP e links do YouTube em Markdown limpo",
+      "preco": "Grátis (licença MIT)"
+    },
+    {
+      "nome": "MarkItDown-MCP",
+      "link": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+      "para_que": "Servidor MCP que liga o MarkItDown direto no Claude Desktop, convertendo os arquivos automaticamente",
+      "preco": "Grátis (licença MIT)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que o PDF come tanto token",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Quando você sobe um PDF direto no Claude, ele não lê só o texto. Ele processa o layout da página, tabelas, imagens e toda a formatação que vem junto no arquivo. Isso infla muito o número de tokens gastos só para o modelo entender o documento, antes mesmo de responder a sua pergunta."
+        },
+        {
+          "tipo": "p",
+          "texto": "Um contrato de aluguel com várias páginas pode consumir uma quantidade grande de tokens apenas no upload, o que reduz o espaço que resta para a conversa em si."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Converter o arquivo para Markdown antes de enviar remove a sujeira de layout e deixa só o conteúdo, que é o formato que o modelo lê com mais eficiência."
+        }
+      ]
+    },
+    {
+      "titulo": "O que é o MarkItDown",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "MarkItDown é uma ferramenta open source da Microsoft, escrita em Python, que converte vários tipos de arquivo em Markdown. O repositório tem licença MIT e passou de 200 mil estrelas no GitHub."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Tipo de arquivo",
+            "Suportado"
+          ],
+          "linhas": [
+            [
+              "PDF",
+              "Sim"
+            ],
+            [
+              "Word (.docx)",
+              "Sim"
+            ],
+            [
+              "Excel (.xlsx)",
+              "Sim"
+            ],
+            [
+              "PowerPoint (.pptx)",
+              "Sim"
+            ],
+            [
+              "HTML, CSV, JSON, XML",
+              "Sim"
+            ],
+            [
+              "Imagens e áudio",
+              "Sim"
+            ],
+            [
+              "Arquivos ZIP",
+              "Sim"
+            ],
+            [
+              "Links do YouTube e EPub",
+              "Sim"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar e converter pelo terminal",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Tenha Python instalado na sua máquina.",
+            "Instale o MarkItDown com todos os formatos.",
+            "Converta o arquivo que você quer limpar antes de mandar pro Claude."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar com todos os formatos",
+          "texto": "pip install 'markitdown[all]'"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar só alguns formatos",
+          "texto": "pip install 'markitdown[pdf, docx, pptx]'"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Converter e salvar a saída em .md",
+          "texto": "markitdown path-to-file.pdf > document.md"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Converter indicando o arquivo de saída",
+          "texto": "markitdown path-to-file.pdf -o document.md"
+        },
+        {
+          "tipo": "p",
+          "texto": "O arquivo .md gerado é o que você sobe no Claude no lugar do PDF original."
+        }
+      ]
+    },
+    {
+      "titulo": "Ligar o MCP no Claude Desktop",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O MarkItDown tem um pacote separado, o markitdown-mcp, que expõe a conversão como um servidor MCP. Depois de configurado uma vez, o Claude Desktop converte os arquivos automaticamente sem você precisar rodar o comando na mão. A documentação oficial recomenda usar a imagem Docker para essa integração."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar o pacote MCP",
+          "texto": "pip install markitdown-mcp"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Construir a imagem Docker (dentro da pasta do pacote)",
+          "texto": "docker build -t markitdown-mcp:latest ."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Configuração no claude_desktop_config.json",
+          "texto": "{\n  \"mcpServers\": {\n    \"markitdown\": {\n      \"command\": \"docker\",\n      \"args\": [\"run\", \"--rm\", \"-i\", \"markitdown-mcp:latest\"]\n    }\n  }\n}"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Configuração com acesso a uma pasta local (montando volume)",
+          "texto": "{\n  \"mcpServers\": {\n    \"markitdown\": {\n      \"command\": \"docker\",\n      \"args\": [\"run\", \"--rm\", \"-i\", \"-v\", \"/home/user/data:/workdir\", \"markitdown-mcp:latest\"]\n    }\n  }\n}"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o arquivo claude_desktop_config.json do Claude Desktop.",
+            "Cole o bloco mcpServers acima, ajustando o caminho da pasta se for usar volume.",
+            "Salve o arquivo e reinicie o Claude Desktop por completo.",
+            "A partir daí, os arquivos passam pelo servidor MCP antes de chegar na conversa."
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "A própria documentação do markitdown-mcp avisa que o servidor não tem autenticação e roda com os privilégios do usuário que o executa. Por padrão ele fica restrito ao localhost, mas evite expor essa configuração para fora da sua máquina."
+        }
+      ]
+    },
+    {
+      "titulo": "Rodando o servidor sem Docker",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Se preferir testar sem Docker, depois de instalar o pacote com pip, o modo padrão de execução é via STDIO."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar o servidor MCP em modo STDIO (padrão)",
+          "texto": "markitdown-mcp"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar o servidor MCP em modo HTTP/SSE",
+          "texto": "markitdown-mcp --http --host 127.0.0.1 --port 3001"
+        },
+        {
+          "tipo": "dica",
+          "texto": "A documentação oficial recomenda o caminho com Docker especificamente para o Claude Desktop, por isolar melhor o processo."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a usar o Claude Code para editar seus próprios vídeos? O curso mostra como pedir em português e a IA fazer tudo.",
+  "fontes": [
+    "https://github.com/microsoft/markitdown",
+    "https://raw.githubusercontent.com/microsoft/markitdown/main/README.md",
+    "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+    "https://raw.githubusercontent.com/microsoft/markitdown/main/packages/markitdown-mcp/README.md"
+  ],
+  "verificado_em": "2026-12-11"
+}
