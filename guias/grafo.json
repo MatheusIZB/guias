@@ -1,0 +1,142 @@
+{
+  "slug": "grafo",
+  "codigo": "GRAFO",
+  "titulo": "Graphify: o guia para economizar token no Claude Code",
+  "destaque": "Transforma o seu código em um grafo de conhecimento para o Claude parar de reler tudo do zero",
+  "sub": "O passo a passo real de instalação do Graphify, os comandos oficiais do projeto e como ativar no Claude Code.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Graphify",
+      "link": "https://github.com/Graphify-Labs/graphify",
+      "para_que": "Skill que escaneia o código do projeto e monta um knowledge graph local, para o Claude Code (ou Cursor, Codex, Gemini CLI) consultar em vez de reler todos os arquivos a cada sessão",
+      "preco": "Grátis e open source (licença Apache-2.0)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Graphify",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Graphify é um projeto open source que lê o seu código, os seus docs, schemas de banco de dados, configs e PDFs, e monta um grafo de conhecimento consultável. Em vez de o Claude reler arquivo por arquivo em toda sessão nova, ele passa a consultar esse grafo, que já guarda as funções, as classes, os imports e as relações entre as partes do projeto."
+        },
+        {
+          "tipo": "p",
+          "texto": "O projeto roda a análise do código de forma local, com um parser de AST (tree-sitter), sem precisar mandar o código para nenhuma IA nesse passo. Ele funciona como uma skill que se integra ao Claude Code, Cursor, Codex e Gemini CLI."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Os números de redução de token (como 70x ou 71,5x) vêm dos próprios benchmarks divulgados pelo projeto no repositório oficial. São resultados deles, em cenários específicos, não uma garantia para qualquer código. Trate como estimativa, não como regra."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Graphify exige Python entre a versão 3.11.5 e 3.14 instalado na máquina. A forma recomendada pelo próprio projeto é usar o gerenciador 'uv'. Se o uv der algum problema no Mac ou no Windows, a alternativa oficial é o 'pipx'."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar o Graphify",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "uv tool install graphifyy",
+          "rotulo": "Instalar o Graphify (recomendado, via uv)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "pipx install graphifyy",
+          "rotulo": "Alternativa com pipx, se o uv falhar"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "graphify install",
+          "rotulo": "Registrar o Graphify no Claude Code (e nos outros assistentes suportados)"
+        }
+      ]
+    },
+    {
+      "titulo": "Gerar o grafo e usar no Claude Code",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o Claude Code dentro da pasta do seu projeto",
+            "Digite o comando /graphify . para escanear o código e montar o grafo pela primeira vez",
+            "A partir da próxima sessão, o Claude consulta o grafo em vez de reler todos os arquivos do zero"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "/graphify .",
+          "rotulo": "Comando dentro do Claude Code, na raiz do projeto"
+        }
+      ]
+    },
+    {
+      "titulo": "Comandos extras do projeto",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Comando",
+            "Para que serve"
+          ],
+          "linhas": [
+            [
+              "/graphify ./raw --mode deep",
+              "Faz uma extração mais profunda das relações do código"
+            ],
+            [
+              "/graphify ./raw --update",
+              "Atualiza o grafo já existente com as mudanças recentes"
+            ],
+            [
+              "/graphify ./raw --watch",
+              "Mantém o grafo sincronizado automaticamente enquanto você edita"
+            ],
+            [
+              "/graphify ./raw --wiki",
+              "Gera uma wiki navegável do projeto para os agentes consultarem"
+            ]
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Se o comando graphify não for reconhecido depois da instalação, o próprio projeto recomenda rodar 'uv tool update-shell' e abrir um terminal novo."
+        }
+      ]
+    },
+    {
+      "titulo": "Atualizar e remover",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "uv tool install graphifyy",
+          "rotulo": "Atualizar para a versão mais recente"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "graphify uninstall",
+          "rotulo": "Remover o Graphify de todos os assistentes configurados"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "graphify uninstall --purge",
+          "rotulo": "Remover e também apagar a pasta graphify-out gerada"
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer entender melhor como usar Claude Code no seu dia a dia, com comandos em português? Comenta aqui que te explico.",
+  "fontes": [
+    "https://github.com/Graphify-Labs/graphify",
+    "https://pypi.org/project/graphifyy/"
+  ],
+  "verificado_em": "2026-12-12"
+}
