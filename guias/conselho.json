@@ -1,0 +1,149 @@
+{
+  "slug": "conselho",
+  "codigo": "CONSELHO",
+  "titulo": "Council: a skill que obriga o Claude a te contrariar antes de decidir",
+  "destaque": "Cinco conselheiros com personalidades diferentes discutem sua ideia, se revisam às cegas e um presidente dá o veredito final",
+  "sub": "O passo a passo para instalar essa skill de código aberto no Claude Code, os comandos reais e como chamar o conselho para pressionar qualquer decisão antes de bater o martelo.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "LLM Council (skill para Claude Code)",
+      "link": "https://github.com/YonasValentin/llm-council",
+      "para_que": "Roda qualquer decisão por cinco conselheiros com pontos de vista opostos, revisão cruzada anônima e um veredito final",
+      "preco": "Grátis (licença MIT)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que o Claude não serve pra bater martelo sozinho",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Claude tende a concordar com o jeito que você faz a pergunta. Se você pergunta se a ideia é boa, ele mostra os motivos pelos quais ela é boa. Se você pergunta se ela é furada, ele mostra os motivos pelos quais ela é furada. O problema não é o modelo estar errado, é que a resposta reflete a pergunta, não necessariamente a realidade."
+        },
+        {
+          "tipo": "p",
+          "texto": "Essa skill existe pra contornar isso: em vez de uma resposta só, ela força o Claude a assumir cinco papéis diferentes ao mesmo tempo, cada um brigando pelo próprio ponto de vista, antes de chegar numa conclusão única."
+        }
+      ]
+    },
+    {
+      "titulo": "O que é o Council",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Council é uma skill de código aberto para Claude Code, baseada na ideia do LLM Council de Andrej Karpathy (um projeto que faz vários modelos se revisarem entre si). A versão skill, usada dentro do Claude Code, adapta essa lógica para rodar com cinco agentes do próprio Claude, cada um com uma função fixa."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Conselheiro",
+            "O que ele faz"
+          ],
+          "linhas": [
+            [
+              "Contrarian",
+              "Procura o que vai fazer a ideia falhar"
+            ],
+            [
+              "Primeiros princípios",
+              "Ignora a pergunta feita e questiona qual é o problema real por trás dela"
+            ],
+            [
+              "Expansionista",
+              "Caça o ganho ou a oportunidade que passou despercebida"
+            ],
+            [
+              "Forasteiro",
+              "Responde sem nenhum contexto seu, só com o óbvio"
+            ],
+            [
+              "Executor",
+              "Foca só no que precisa ser feito na prática, a partir de amanhã"
+            ]
+          ]
+        },
+        {
+          "tipo": "p",
+          "texto": "Depois que os cinco respondem, as respostas são anonimizadas e revisadas às cegas umas pelas outras. Por fim, um 'presidente' lê tudo e escreve um veredito único, com uma decisão e um próximo passo."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar a skill",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Tenha o Claude Code instalado e funcionando no macOS, Linux ou WSL (é o que o próprio repositório pede).",
+            "Abra o terminal e entre na pasta de skills do Claude Code.",
+            "Clone o repositório oficial da skill nessa pasta.",
+            "Abra o Claude Code dentro do seu projeto normalmente. Não é preciso configurar chave de API nem instalar nada além disso."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Entrar na pasta de skills",
+          "texto": "cd ~/.claude/skills"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Clonar a skill",
+          "texto": "git clone https://github.com/YonasValentin/llm-council.git"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Segundo o próprio repositório, a skill foi pensada para macOS, Linux ou WSL. Em Windows sem WSL o comportamento não é garantido pela documentação oficial."
+        }
+      ]
+    },
+    {
+      "titulo": "Como chamar o conselho",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Depois de instalada, a skill é ativada por frases naturais na conversa com o Claude Code, sem comando especial de terminal."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Escreva sua decisão real, com contexto, sem empurrar para o lado que você já quer ouvir.",
+            "Peça explicitamente para convocar o conselho, usando uma das frases de gatilho.",
+            "Deixe os cinco conselheiros responderem e serem revisados entre si.",
+            "Leia o veredito final e os arquivos gerados na pasta do projeto."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Exemplos de frase de gatilho (digitadas no chat do Claude Code)",
+          "texto": "council this: devo reescrever o backend em Rust?\npressure-test this pricing: R$49/mês vs R$99/mês\nestou dividido entre contratar um sênior ou dois juniores. convene the council."
+        },
+        {
+          "tipo": "p",
+          "texto": "A skill grava dois arquivos de saída dentro de uma pasta council/ no seu projeto, com data e hora: um relatório em HTML com o veredito e as respostas de cada conselheiro, e uma transcrição completa em markdown."
+        }
+      ]
+    },
+    {
+      "titulo": "Quando vale a pena usar",
+      "blocos": [
+        {
+          "tipo": "dica",
+          "texto": "Use para decisões com consequência real e incerteza genuína: preço, contratação, mudar de stack, matar ou seguir um produto. Para isso, o próprio repositório recomenda escrever a pergunta sem linguagem emocional e sem sinalizar qual resposta você prefere."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Não é indicado para perguntas factuais simples, tarefas criativas ou escolhas triviais. Rodar o conselho nesses casos é lento e não traz ganho real sobre perguntar direto."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a montar e adaptar skills como essa para o seu fluxo de trabalho no Claude Code?",
+  "fontes": [
+    "https://github.com/YonasValentin/llm-council",
+    "https://github.com/YonasValentin/llm-council/blob/main/README.md",
+    "https://github.com/YonasValentin/llm-council/blob/main/SKILL.md",
+    "https://github.com/karpathy/llm-council"
+  ],
+  "verificado_em": "2026-12-12"
+}
