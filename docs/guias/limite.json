@@ -1,0 +1,121 @@
+{
+  "slug": "limite",
+  "codigo": "LIMITE",
+  "titulo": "Claude Code: Sonnet escreve, Opus só avisa, Haiku faz o resto",
+  "destaque": "O jeito oficial de rodar três modelos juntos no Claude Code e gastar menos do seu limite de uso",
+  "sub": "Os três comandos para colocar o Sonnet no comando, o Opus como conselheiro só nas partes difíceis, e o Haiku cuidando das tarefas pequenas dos subagentes.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Claude Code",
+      "link": "https://code.claude.com/docs/en/overview",
+      "para_que": "Agente de linha de comando da Anthropic para programar com IA no terminal",
+      "preco": "Uso cobrado por token ou incluído em planos Claude (Pro, Max) com limite de uso"
+    },
+    {
+      "nome": "Advisor tool",
+      "link": "https://code.claude.com/docs/en/advisor",
+      "para_que": "Deixa um segundo modelo mais forte (como o Opus) revisar o plano, erros recorrentes e o resultado final, sem ser ele quem escreve o código",
+      "preco": "Grátis para usar, mas cada chamada consome tokens do modelo conselheiro"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é isso",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Claude Code tem um jeito oficial de combinar três modelos na mesma sessão: um modelo principal que escreve e roda o código, um modelo conselheiro (advisor) que só é chamado em momentos críticos, e um modelo para os subagentes, que fazem tarefas pequenas como procurar arquivo ou ler um trecho de código."
+        },
+        {
+          "tipo": "p",
+          "texto": "A ideia é simples: usar o Opus o tempo todo custa caro e consome seu limite de uso rápido. Trocando o modelo principal para o Sonnet, ligando o Opus só como conselheiro e colocando o Haiku nos subagentes, você mantém qualidade nas decisões difíceis e economiza nas tarefas repetitivas."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 1: Sonnet como modelo principal",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "/model sonnet",
+          "rotulo": "Dentro do Claude Code"
+        },
+        {
+          "tipo": "p",
+          "texto": "Esse comando troca o modelo principal da sessão para o Sonnet e salva como padrão. Se preferir só para a sessão atual, digite /model, escolha Sonnet na lista e aperte a tecla s em vez de Enter."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 2: Opus como conselheiro",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "/advisor opus",
+          "rotulo": "Dentro do Claude Code"
+        },
+        {
+          "tipo": "p",
+          "texto": "Isso liga a ferramenta de conselheiro da Anthropic. O Claude decide quando chamar o Opus: antes de se comprometer com uma abordagem, quando um erro continua voltando, ou antes de declarar a tarefa concluída. O Opus não escreve código, ele só dá orientação que o Sonnet aplica."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O recurso é experimental e funciona com a API da Anthropic (ou Claude Platform on AWS / Google Cloud com Claude gerenciado pela Anthropic). Não funciona no Amazon Bedrock, no Google Cloud Agent Platform nem no Microsoft Foundry. Cada chamada do conselheiro consome tokens do Opus, além do uso do modelo principal."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 3: Haiku nos subagentes",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o arquivo de configurações do usuário em ~/.claude/settings.json",
+            "Dentro dele, adicione a variável de ambiente que define o modelo dos subagentes",
+            "Salve o arquivo e abra uma nova sessão do Claude Code para a mudança valer"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "{\n  \"env\": {\n    \"CLAUDE_CODE_SUBAGENT_MODEL\": \"haiku\"\n  }\n}",
+          "rotulo": "~/.claude/settings.json"
+        },
+        {
+          "tipo": "p",
+          "texto": "Com isso, tarefas pequenas feitas por subagentes, como procurar um arquivo ou ler uma página, passam a rodar no Haiku, o modelo mais barato. Esse valor só é usado quando o subagente não tem um modelo definido no próprio arquivo dele."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Para forçar o Haiku em todos os subagentes, mesmo os que já têm um modelo definido, adicione também \"CLAUDE_CODE_SUBAGENT_MODEL_FORCE\": \"1\" dentro do mesmo bloco env."
+        }
+      ]
+    },
+    {
+      "titulo": "Como ver se está funcionando",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "/tasks",
+          "rotulo": "Ver o modelo que cada subagente está usando"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "/usage",
+          "rotulo": "Ver o uso de tokens e quanto do limite já foi consumido"
+        },
+        {
+          "tipo": "p",
+          "texto": "No fim, o Opus só entra nas partes que realmente importam, e o resto do trabalho fica com o Sonnet e o Haiku. Isso faz o limite de uso do seu plano durar mais tempo, principalmente em tarefas longas, como refatorações grandes ou sessões de depuração de erro repetido."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a editar seus vídeos com o Claude Code, pedindo em português e deixando a IA cortar, legendar e montar tudo?",
+  "fontes": [
+    "https://code.claude.com/docs/en/model-config",
+    "https://code.claude.com/docs/en/advisor",
+    "https://code.claude.com/docs/en/sub-agents"
+  ],
+  "verificado_em": "2026-12-13"
+}
