@@ -1,0 +1,204 @@
+{
+  "slug": "skills",
+  "codigo": "SKILLS",
+  "titulo": "SKILLS: o guia das ferramentas citadas no vídeo (e o que não deu pra confirmar)",
+  "destaque": "Skills são pacotes de instruções que ensinam o Claude Code a seguir um fluxo de trabalho pronto",
+  "sub": "De onde vem cada skill citada no vídeo, o comando real de instalação e o que ainda ficou em aberto.",
+  "tempo_leitura_min": 7,
+  "ferramentas": [
+    {
+      "nome": "Superpowers (brainstorming, writing-plans, executing-plans)",
+      "link": "https://github.com/obra/superpowers",
+      "para_que": "Framework de skills para Claude Code: refinar ideia antes de construir, escrever o plano de execução e executar esse plano tarefa por tarefa",
+      "preco": "Gratis, código aberto (MIT)"
+    },
+    {
+      "nome": "Anthropic Skills (skill-creator e frontend-design)",
+      "link": "https://github.com/anthropics/skills",
+      "para_que": "Repositório oficial da Anthropic: skill-creator ajuda a criar e testar novas skills, frontend-design ajuda a fugir do visual genérico de IA",
+      "preco": "Gratis, uso dentro do seu plano Claude"
+    },
+    {
+      "nome": "UI UX Pro Max",
+      "link": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "para_que": "Banco de estilos de UI, paletas e tipografia para montar sistema de design completo",
+      "preco": "Gratis e código aberto (MIT); existe versão premium à parte com recursos extras de marca"
+    },
+    {
+      "nome": "Brave Search MCP Server",
+      "link": "https://github.com/brave/brave-search-mcp-server",
+      "para_que": "Dá ao agente acesso a busca ao vivo na internet usando a Brave Search API",
+      "preco": "Precisa de chave de API em brave.com/search/api; tem camada gratuita limitada e planos pagos"
+    },
+    {
+      "nome": "SocialCrawl Skills",
+      "link": "https://github.com/socialcrawl/skills",
+      "para_que": "Busca dado ao vivo de redes sociais e outras plataformas (perfis, posts, comentários)",
+      "preco": "Cobra por crédito/consulta conforme o endpoint usado"
+    },
+    {
+      "nome": "Firecrawl Skills",
+      "link": "https://github.com/firecrawl/skills",
+      "para_que": "Raspa e transforma páginas da web em markdown limpo para o agente usar como dado",
+      "preco": "Tem camada gratuita e planos pagos do Firecrawl"
+    },
+    {
+      "nome": "Claude Ads (Paid Ads)",
+      "link": "https://github.com/AgriciDaniel/claude-ads",
+      "para_que": "Audita contas de anúncios pagos (Google, Meta, YouTube, LinkedIn, TikTok e outras) e aponta desperdício",
+      "preco": "Gratis, código aberto (MIT)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é esse grupo de skills que o vídeo mostra",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Skill é um pacote de instruções (um arquivo SKILL.md e, às vezes, scripts junto) que ensina o Claude Code, ou outro agente de IA, a seguir um fluxo de trabalho específico. O vídeo cita uma lista de skills de repositórios diferentes no GitHub. Cada uma é instalada separadamente. Abaixo estão as fontes reais que conseguimos confirmar, com o comando de instalação igual ao que está na documentação oficial de cada projeto."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Nem toda skill citada no vídeo tem uma fonte oficial única e confirmável. As que ficaram em aberto estão detalhadas na última seção."
+        }
+      ]
+    },
+    {
+      "titulo": "Refinar ideia, criar skill nova, escrever e executar plano",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "brainstorming, writing-plans e executing-plans fazem parte do Superpowers, framework de skills criado por Jesse Vincent (usuário obra no GitHub). skill-creator e frontend-design são skills oficiais da Anthropic, do repositório anthropics/skills."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Nome citado no vídeo",
+            "Nome real da skill",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "brainstorming",
+              "brainstorming (Superpowers)",
+              "Faz perguntas antes de começar a construir, até fechar o que você realmente quer"
+            ],
+            [
+              "skill creator",
+              "skill-creator (Anthropic)",
+              "Ajuda a criar, testar e empacotar uma skill nova"
+            ],
+            [
+              "writing plans",
+              "writing-plans (Superpowers)",
+              "Transforma a ideia aprovada num plano com tarefas pequenas e passo de verificação em cada uma"
+            ],
+            [
+              "execute",
+              "executing-plans (Superpowers)",
+              "Executa o plano escrito, tarefa por tarefa, com revisão no caminho"
+            ]
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar o Superpowers no Claude Code (marketplace oficial)",
+          "texto": "/plugin install superpowers@claude-plugins-official"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar o pacote de skills de exemplo da Anthropic (inclui skill-creator e frontend-design)",
+          "texto": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+        }
+      ]
+    },
+    {
+      "titulo": "Design sem cara de IA",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "front-end-design (chamada assim no vídeo, é a skill frontend-design da Anthropic) e UI UX Pro Max atacam o mesmo problema: interface com cara de template genérico gerado por IA. Uma vem da Anthropic, a outra é de um desenvolvedor independente (nextlevelbuilder)."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "UI UX Pro Max via CLI",
+          "texto": "npm install -g ui-ux-pro-max-cli\ncd /caminho/do/seu/projeto\nuipro init --ai claude"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "UI UX Pro Max direto no Claude Code (marketplace)",
+          "texto": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+        },
+        {
+          "tipo": "dica",
+          "texto": "frontend-design e UI UX Pro Max fazem coisas parecidas. Teste as duas no mesmo projeto e fique com a que render melhor pro seu tipo de interface."
+        }
+      ]
+    },
+    {
+      "titulo": "Dado ao vivo da internet e das redes sociais",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "brave search, social crawl e fire crawl, citados no vídeo, buscam informação atualizada fora do treino do modelo: busca na web, dado de rede social e raspagem de página, respectivamente."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Brave Search (precisa de chave de API em brave.com/search/api)",
+          "texto": "npx -y @brave/brave-search-mcp-server --transport stdio"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Social Crawl",
+          "texto": "npx skills add socialcrawl/skills"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Firecrawl",
+          "texto": "npx skills add firecrawl/skills"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Brave Search e Social Crawl cobram por uso: chave de API e créditos por consulta. Firecrawl também tem plano pago além da camada gratuita. Confira o preço atual direto no site de cada um antes de instalar, ele muda com frequência."
+        }
+      ]
+    },
+    {
+      "titulo": "O que o vídeo promete e a gente não conseguiu confirmar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O vídeo também cita feature dev (pensar como engenheiro), claude ads (anúncios), uma skill de UGC que geraria vídeos em massa e um pacote de marketing skills com mais de 20 agentes numa instalação só."
+        },
+        {
+          "tipo": "p",
+          "texto": "claude-ads tem fonte oficial confirmada: é o projeto claude-ads do desenvolvedor AgriciDaniel, grátis e de código aberto."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar claude-ads (auditoria de contas de anúncio pago) no Claude Code",
+          "texto": "/plugin install paid-ads --marketplace agricidaniel/claude-ads"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "feature-dev, a skill de UGC e o pacote de marketing skills com mais de 20 agentes em uma instalação aparecem em vários repositórios diferentes, de autores diferentes, e nenhum bate exatamente com a descrição do vídeo numa fonte única e oficial. Por isso não entramos com link nem comando de instalação pra essas três, pra não te mandar pro repositório errado."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer ver como instalar e configurar o Claude Code do zero em português, antes de sair instalando skill em cima de skill? Isso tem explicado com calma no canal.",
+  "fontes": [
+    "https://github.com/obra/superpowers",
+    "https://github.com/obra/superpowers/tree/main/skills",
+    "https://github.com/anthropics/skills",
+    "https://github.com/anthropics/skills/tree/main/skills",
+    "https://raw.githubusercontent.com/anthropics/skills/main/README.md",
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "https://github.com/brave/brave-search-mcp-server",
+    "https://brave.com/search/api/",
+    "https://github.com/socialcrawl/skills",
+    "https://github.com/firecrawl/skills",
+    "https://github.com/AgriciDaniel/claude-ads"
+  ],
+  "verificado_em": "2026-12-13"
+}
