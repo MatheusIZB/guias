@@ -1,0 +1,145 @@
+{
+  "slug": "seed",
+  "codigo": "SEED",
+  "titulo": "Seed Skill: as 11 skills gratuitas do Claude para startups",
+  "destaque": "Um conjunto de skills que pesquisa concorrentes, encontra investidores e organiza o outreach dentro do próprio Claude",
+  "sub": "O passo a passo real para instalar a seed skill, entender as 11 skills e usar a skill closer para organizar o contato com investidores.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Seed Skill",
+      "link": "https://github.com/Jakeschincariol/seed-skill",
+      "para_que": "Conjunto de 11 skills para Claude: pesquisa de concorrentes, pesquisa de investidores, plano de negócios, pitch deck e outreach para investidores",
+      "preco": "Gratuito (licença MIT)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é a seed skill",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Seed skill é um repositório público com 11 skills para o Claude, voltadas para quem está montando uma startup. Segundo o próprio projeto, é 'software que pesquisa, redige e faz contas', usando apenas fontes públicas e gratuitas, como avaliações de apps e registros SEC Form D. Não é um serviço que levanta dinheiro sozinho: ele organiza pesquisa, documentos e contato, mas quem decide investir continua sendo o investidor."
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o Claude (app, site ou Claude Code).",
+            "Cole o link do repositório na conversa: https://github.com/Jakeschincariol/seed-skill",
+            "Escreva install skill e envie.",
+            "O Claude baixa as 11 skills e elas ficam disponíveis na conversa."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar como plugin no Claude Code",
+          "texto": "/plugin marketplace add Jakeschincariol/seed-skill\n/plugin install seed-skill@seed-skill"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar manualmente via Git",
+          "texto": "git clone https://github.com/Jakeschincariol/seed-skill.git\ncp -r seed-skill/seed-* ~/.claude/skills/"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O projeto pede Python 3.8 ou mais novo e não exige nenhuma biblioteca extra via pip."
+        }
+      ]
+    },
+    {
+      "titulo": "As 11 skills e para que servem",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Skill",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "seed-scout",
+              "Analisa avaliações de apps dos concorrentes e aponta pontos fracos"
+            ],
+            [
+              "seed-investors",
+              "Pesquisa investidores em fontes públicas e registros SEC Form D e classifica por encaixe"
+            ],
+            [
+              "seed-plan",
+              "Transforma a ideia em um plano de negócios com 9 seções"
+            ],
+            [
+              "seed-deck",
+              "Gera uma apresentação em 10 slides a partir do plano"
+            ],
+            [
+              "seed-closer",
+              "Organiza o envio de e-mails personalizados para investidores e os follow-ups até agendar uma ligação"
+            ],
+            [
+              "seed-market",
+              "Calcula o tamanho de mercado (TAM, SAM, SOM)"
+            ],
+            [
+              "seed-model",
+              "Monta um modelo financeiro para 36 meses"
+            ],
+            [
+              "seed-coach",
+              "Treina respostas para perguntas comuns de investidores"
+            ],
+            [
+              "seed-terms",
+              "Explica termos de SAFEs e term sheets"
+            ],
+            [
+              "seed-dataroom",
+              "Organiza a sala de dados pedida pelos investidores"
+            ],
+            [
+              "seed-updates",
+              "Escreve atualizações mensais para investidores"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar no dia a dia",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Depois de instalado, basta falar em português normal: 'encontre os pontos fracos dos meus concorrentes' ou 'quem são os melhores investidores para minha ideia'. O Claude identifica qual skill usar. Os arquivos gerados ficam salvos numa pasta chamada seed, então uma skill consegue continuar o trabalho da anterior, por exemplo usar o plano de negócios para montar o pitch deck."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Segundo o projeto, a skill seed-closer só envia e-mails depois da sua confirmação. Vale revisar cada mensagem antes de autorizar o envio."
+        }
+      ]
+    },
+    {
+      "titulo": "Pontos de atenção",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "Existem várias cópias deste mesmo repositório no GitHub, com nomes de usuário diferentes (Jakeschincariol, RiyDomingo, OllieKnight31, karthikrshet, entre outros), cada uma se apresentando como a skill original. Isso é comum em repositórios que viralizam em vídeos, mas dificulta confirmar quem criou a versão original e se o código de cada cópia é idêntico. Antes de instalar, leia os arquivos da skill e confira se o conteúdo bate com o descrito aqui."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "As skills usam apenas fontes públicas e pesquisa automatizada. Isso não garante que um investidor vá aceitar reunião ou investir."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer deixar o Claude Code pronto para automações como essa, sem travar em comandos? O curso mostra como configurar e pedir tudo em português.",
+  "fontes": [
+    "https://github.com/Jakeschincariol/seed-skill",
+    "https://skills-hub.ai/sources/seed-skill"
+  ],
+  "verificado_em": "2026-12-13"
+}
