@@ -1,0 +1,240 @@
+{
+  "slug": "codigo",
+  "codigo": "CODIGO",
+  "titulo": "As ferramentas de IA do Google para programar de graça (e uma que já saiu do ar)",
+  "destaque": "Antigravity, AI Studio, Stitch e Jules são reais e gratuitos para começar. O Opal, citado no vídeo, foi desligado pelo Google em 17/11/2026.",
+  "sub": "O que cada ferramenta faz, o link oficial de cada uma e o passo a passo para instalar e usar.",
+  "tempo_leitura_min": 6,
+  "ferramentas": [
+    {
+      "nome": "Google Antigravity",
+      "link": "https://antigravity.google/",
+      "para_que": "Editor de código com agentes de IA que planejam, escrevem e testam código; parecido em proposta com o Cursor",
+      "preco": "Grátis para desenvolvedores, em prévia pública"
+    },
+    {
+      "nome": "Google AI Studio",
+      "link": "https://aistudio.google.com/apps",
+      "para_que": "Criar apps completos a partir de um prompt de texto (recurso chamado vibe coding) e também usar a API do Gemini em código próprio",
+      "preco": "Grátis para começar, sem cartão de crédito"
+    },
+    {
+      "nome": "Stitch",
+      "link": "https://stitch.withgoogle.com/",
+      "para_que": "Transformar prompts, esboços ou prints em telas de UI prontas, com opção de exportar código front-end ou colar no Figma",
+      "preco": "Grátis, experimento do Google Labs com limite mensal de gerações"
+    },
+    {
+      "nome": "Jules",
+      "link": "https://jules.google/docs/",
+      "para_que": "Agente de IA que conecta a repositórios do GitHub e executa tarefas sozinho: corrigir bugs, criar funcionalidades, rodar testes",
+      "preco": "Gratuito para uso básico; a documentação oficial não traz uma tabela de preços para planos maiores"
+    },
+    {
+      "nome": "Opal (descontinuado)",
+      "link": "https://developers.google.com/opal/faq",
+      "para_que": "Era um criador de apps de IA sem código do Google Labs; o serviço foi encerrado",
+      "preco": "Não existe mais. Foi desativado em 17 de novembro de 2026"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que o Google realmente lançou de graça",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Google tem, de fato, várias ferramentas gratuitas de IA para programar, publicadas pelo Google Labs e pela equipe do Gemini. Quatro delas continuam no ar e funcionando normalmente: Antigravity (editor de código com agentes), AI Studio (criar apps e usar a API do Gemini), Stitch (design de UI que vira código) e Jules (agente que mexe no GitHub sozinho). A quinta, o Opal, foi encerrada pelo próprio Google em 17 de novembro de 2026, antes deste guia ser escrito."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Pra que serve",
+            "Status em dezembro de 2026"
+          ],
+          "linhas": [
+            [
+              "Antigravity",
+              "Editor de código com agentes de IA",
+              "No ar"
+            ],
+            [
+              "AI Studio",
+              "Criar apps a partir de prompt e usar a API Gemini",
+              "No ar"
+            ],
+            [
+              "Stitch",
+              "Design de UI que vira código front-end",
+              "No ar"
+            ],
+            [
+              "Jules",
+              "Agente que conecta ao GitHub e programa sozinho",
+              "No ar"
+            ],
+            [
+              "Opal",
+              "Criador de apps sem código",
+              "Desligado em 17/11/2026"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Antigravity: o editor estilo Cursor",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse antigravity.google/download e baixe o instalador do seu sistema (macOS, Windows ou Linux)",
+            "No Mac, arraste o app para a pasta Applications. No Windows, rode o .exe. No Linux, extraia o pacote",
+            "Abra o Antigravity e entre com uma conta pessoal do Google (uma conta @gmail.com já funciona)",
+            "Escolha o layout de interface 'Software Engineering' na primeira tela",
+            "Dentro de uma conversa, digite / para abrir os comandos do agente"
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Comando",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "/plan",
+              "Cria um plano de implementação revisável antes de mudar qualquer código"
+            ],
+            [
+              "/browser",
+              "O agente navega em páginas reais e tira prints enquanto trabalha"
+            ],
+            [
+              "/goal",
+              "Deixa o agente rodando sozinho até cumprir o objetivo"
+            ],
+            [
+              "/automation",
+              "Cria tarefas recorrentes em segundo plano"
+            ],
+            [
+              "/schedule",
+              "Define um horário único ou uma checagem recorrente"
+            ]
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Você não precisa de conta no Google Cloud nem do Chrome para instalar. Uma conta pessoal do Google já é suficiente para o plano gratuito."
+        }
+      ]
+    },
+    {
+      "titulo": "AI Studio: criar um app só com um prompt",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse aistudio.google.com/apps",
+            "Descreva o app que você quer em linguagem natural",
+            "Escolha o framework nas configurações: React, Angular ou Next.js",
+            "Se precisar de banco de dados ou login, autorize a integração com Firebase",
+            "Para usar APIs externas (mapas, pagamento), adicione as chaves no Secrets Manager da própria plataforma",
+            "Peça ajustes por mensagem (ex.: 'deixa o cabeçalho azul') e acompanhe no preview ao vivo",
+            "Teste e publique direto pela plataforma"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "pip install -U google-genai",
+          "rotulo": "Se preferir usar a API do Gemini direto no seu código (Python)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npm install @google/genai",
+          "rotulo": "Versão para JavaScript/Node"
+        },
+        {
+          "tipo": "p",
+          "texto": "A chave de API gratuita é gerada automaticamente para contas novas em aistudio.google.com/apikey. Não é pedido cartão de crédito no plano gratuito; ele só é solicitado se você ativar faturamento para aumentar limites de uso."
+        }
+      ]
+    },
+    {
+      "titulo": "Stitch: do wireframe ao código de tela",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse stitch.withgoogle.com com uma conta do Google",
+            "Descreva a tela que você quer em texto, ou envie um esboço, print ou wireframe",
+            "O Stitch gera a interface visual com base no que você mandou",
+            "Converse no chat da própria ferramenta para refinar cores, layout e variações",
+            "Exporte o código front-end gerado ou cole o design direto no Figma"
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O Stitch é um experimento do Google Labs e tem limite mensal de gerações mostrado dentro da própria ferramenta. A descrição do app em texto funciona melhor em inglês, segundo a documentação oficial."
+        }
+      ]
+    },
+    {
+      "titulo": "Jules: o agente que cuida do seu GitHub sozinho",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse jules.google.com e entre com sua conta Google",
+            "Clique em 'Connect to GitHub account' e complete a autenticação",
+            "Escolha se quer conectar todos os repositórios ou só alguns específicos",
+            "Selecione um repositório, escolha a branch e escreva a tarefa em um prompt claro",
+            "Revise o plano que o Jules gera antes de aprovar qualquer mudança no código"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npm install -g @google/jules",
+          "rotulo": "Instalar o Jules Tools (CLI) globalmente"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "jules login",
+          "rotulo": "Autenticar com sua conta Google pelo terminal"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "jules",
+          "rotulo": "Abrir o painel interativo com suas sessões"
+        }
+      ]
+    },
+    {
+      "titulo": "Atenção: o Opal citado no vídeo não existe mais",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O Opal, apresentado no vídeo como 'a junção do n8n com o Lovable' usando Veo 3 e Nano Banana, foi um experimento real do Google Labs lançado em julho de 2025. O próprio Google confirmou o encerramento do serviço em 17 de novembro de 2026, e o endereço opal.google saiu do ar. Os projetos antigos não foram migrados automaticamente."
+        },
+        {
+          "tipo": "dica",
+          "texto": "O Google recomenda, no lugar do Opal, usar os Skills do Gemini para instruções reutilizáveis, ou o AI Studio (aistudio.google.com/apps) para prototipar apps mais completos."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a usar essas ferramentas de IA no seu dia a dia de criação de conteúdo e negócio? Acompanha os próximos vídeos do canal para ver cada uma dessas ferramentas sendo usada na prática.",
+  "fontes": [
+    "https://antigravity.google/",
+    "https://codelabs.developers.google.com/getting-started-google-antigravity",
+    "https://aistudio.google.com/docs/get-started",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/",
+    "https://developers.googleblog.com/stitch-a-new-way-to-design-uis/",
+    "https://stitch.withgoogle.com/",
+    "https://jules.google/docs/",
+    "https://jules.google/docs/cli/reference",
+    "https://developers.google.com/opal/faq"
+  ],
+  "verificado_em": "2026-12-13"
+}
