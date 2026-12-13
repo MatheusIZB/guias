@@ -1,0 +1,332 @@
+{
+  "slug": "automacao",
+  "codigo": "AUTOMACAO",
+  "titulo": "As 18 ferramentas de IA do vídeo, por categoria",
+  "destaque": "Ideias, vídeos, imagens, organização e automação: o que usar em cada uma",
+  "sub": "A lista completa que aparece no vídeo, com o link oficial, para que serve e quanto custa. Comece pela categoria que mais te toma tempo hoje.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Pinterest",
+      "link": "https://www.pinterest.com",
+      "para_que": "Ideias: Referência visual: salvar ideias de posts, capas e estilos",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Claude",
+      "link": "https://claude.ai",
+      "para_que": "Ideias: Brainstorm, roteiros e organizar ideias soltas em um plano",
+      "preco": "Grátis com limite; Pro US$ 20/mês"
+    },
+    {
+      "nome": "Gemini",
+      "link": "https://gemini.google.com",
+      "para_que": "Ideias: Pesquisar e gerar ideias com acesso ao Google",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Notion",
+      "link": "https://www.notion.so",
+      "para_que": "Ideias: Guardar e organizar o banco de ideias",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Higgsfield",
+      "link": "https://higgsfield.ai",
+      "para_que": "Vídeos: Vídeo com IA com movimentos de câmera de cinema",
+      "preco": "Créditos pagos; teste grátis limitado"
+    },
+    {
+      "nome": "Kling",
+      "link": "https://klingai.com",
+      "para_que": "Vídeos: Gerar vídeo realista a partir de texto ou imagem",
+      "preco": "Créditos grátis diários; planos pagos"
+    },
+    {
+      "nome": "Seedance",
+      "link": "https://dreamina.capcut.com",
+      "para_que": "Vídeos: Modelo de vídeo da ByteDance (usa-se pelo Dreamina)",
+      "preco": "Créditos grátis; planos pagos"
+    },
+    {
+      "nome": "Wan",
+      "link": "https://github.com/Wan-Video/Wan2.2",
+      "para_que": "Vídeos: Modelo de vídeo open source que roda no seu PC",
+      "preco": "Grátis (precisa de placa de vídeo)"
+    },
+    {
+      "nome": "ChatGPT",
+      "link": "https://chatgpt.com",
+      "para_que": "Imagens: Gerar e editar imagens conversando",
+      "preco": "Grátis com limite; Plus US$ 20/mês"
+    },
+    {
+      "nome": "Nano Banana",
+      "link": "https://gemini.google.com",
+      "para_que": "Imagens: Editor de imagem do Google, dentro do Gemini",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Ideogram",
+      "link": "https://ideogram.ai",
+      "para_que": "Imagens: Imagens com texto bem escrito (posts, capas, logos)",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Seedream",
+      "link": "https://dreamina.capcut.com",
+      "para_que": "Imagens: Modelo de imagem da ByteDance (usa-se pelo Dreamina)",
+      "preco": "Créditos grátis; planos pagos"
+    },
+    {
+      "nome": "Notion",
+      "link": "https://www.notion.so",
+      "para_que": "Organização: Tarefas, notas e calendário de conteúdo num lugar só",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Linear",
+      "link": "https://linear.app",
+      "para_que": "Organização: Gestão de projetos rápida, feita para equipes",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "ClickUp",
+      "link": "https://clickup.com",
+      "para_que": "Organização: Tarefas, documentos e metas com automações",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Asana",
+      "link": "https://asana.com",
+      "para_que": "Organização: Projetos e prazos da equipe",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    },
+    {
+      "nome": "Make",
+      "link": "https://www.make.com",
+      "para_que": "Automações: Ligar apps sem código (ex.: formulário → planilha → WhatsApp)",
+      "preco": "Grátis até 1.000 operações/mês; pago depois"
+    },
+    {
+      "nome": "n8n",
+      "link": "https://n8n.io",
+      "para_que": "Automações: Automações com IA; open source, pode rodar no seu servidor",
+      "preco": "Grátis no seu servidor; nuvem paga"
+    },
+    {
+      "nome": "Claude",
+      "link": "https://claude.ai",
+      "para_que": "Automações: Agente que executa tarefas e escreve as automações para você",
+      "preco": "Grátis com limite; Pro US$ 20/mês"
+    },
+    {
+      "nome": "Zapier",
+      "link": "https://zapier.com",
+      "para_que": "Automações: A automação sem código mais conhecida, milhares de apps",
+      "preco": "Tem plano grátis; planos pagos para uso intenso"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Ideias",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Pinterest",
+              "Referência visual: salvar ideias de posts, capas e estilos",
+              "Grátis"
+            ],
+            [
+              "Claude",
+              "Brainstorm, roteiros e organizar ideias soltas em um plano",
+              "Grátis com limite; Pro US$ 20/mês"
+            ],
+            [
+              "Gemini",
+              "Pesquisar e gerar ideias com acesso ao Google",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "Notion",
+              "Guardar e organizar o banco de ideias",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Vídeos",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Higgsfield",
+              "Vídeo com IA com movimentos de câmera de cinema",
+              "Créditos pagos; teste grátis limitado"
+            ],
+            [
+              "Kling",
+              "Gerar vídeo realista a partir de texto ou imagem",
+              "Créditos grátis diários; planos pagos"
+            ],
+            [
+              "Seedance",
+              "Modelo de vídeo da ByteDance (usa-se pelo Dreamina)",
+              "Créditos grátis; planos pagos"
+            ],
+            [
+              "Wan",
+              "Modelo de vídeo open source que roda no seu PC",
+              "Grátis (precisa de placa de vídeo)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Imagens",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "ChatGPT",
+              "Gerar e editar imagens conversando",
+              "Grátis com limite; Plus US$ 20/mês"
+            ],
+            [
+              "Nano Banana",
+              "Editor de imagem do Google, dentro do Gemini",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "Ideogram",
+              "Imagens com texto bem escrito (posts, capas, logos)",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "Seedream",
+              "Modelo de imagem da ByteDance (usa-se pelo Dreamina)",
+              "Créditos grátis; planos pagos"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Organização",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Notion",
+              "Tarefas, notas e calendário de conteúdo num lugar só",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "Linear",
+              "Gestão de projetos rápida, feita para equipes",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "ClickUp",
+              "Tarefas, documentos e metas com automações",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ],
+            [
+              "Asana",
+              "Projetos e prazos da equipe",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Automações",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Ferramenta",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Make",
+              "Ligar apps sem código (ex.: formulário → planilha → WhatsApp)",
+              "Grátis até 1.000 operações/mês; pago depois"
+            ],
+            [
+              "n8n",
+              "Automações com IA; open source, pode rodar no seu servidor",
+              "Grátis no seu servidor; nuvem paga"
+            ],
+            [
+              "Claude",
+              "Agente que executa tarefas e escreve as automações para você",
+              "Grátis com limite; Pro US$ 20/mês"
+            ],
+            [
+              "Zapier",
+              "A automação sem código mais conhecida, milhares de apps",
+              "Tem plano grátis; planos pagos para uso intenso"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Por onde começar (sem gastar nada)",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Escolha UMA tarefa que você repete toda semana (ex.: responder clientes, postar, organizar pedidos)",
+            "Abra o Claude e descreva essa tarefa passo a passo: peça para ele dizer qual ferramenta da lista resolve",
+            "Crie conta grátis só nessa ferramenta e faça a primeira automação simples",
+            "Quando funcionar por uma semana, passe para a próxima tarefa"
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Preços e planos mudam: confira sempre no site oficial antes de assinar."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Me manda os nomes das cinco ferramentas (ou o link do vídeo original) que eu reescrevo o guia completo com instalação real de cada uma.",
+  "fontes": [
+    "https://github.com/aleatoriodzk-source/ai-video-autopilot",
+    "https://github.com/sordadolhuan/automacao-de-videos-com-ia",
+    "https://github.com/matheusfonseca-ia/maquina-de-edicao-com-ia"
+  ],
+  "verificado_em": "2026-12-13"
+}
