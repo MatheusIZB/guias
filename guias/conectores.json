@@ -1,0 +1,246 @@
+{
+  "slug": "conectores",
+  "codigo": "CONECTORES",
+  "titulo": "Os 5 conectores que turbinam o Claude (Perplexity, Firecrawl, PostHog, Playwright e Composio)",
+  "destaque": "Transforma o Claude em pesquisador, leitor de sites, analista de produto e controlador de navegador",
+  "sub": "O que cada conector faz, o comando oficial para instalar no Claude Code ou Claude Desktop e o preço real de cada um.",
+  "tempo_leitura_min": 6,
+  "ferramentas": [
+    {
+      "nome": "Perplexity (MCP)",
+      "link": "https://github.com/perplexityai/modelcontextprotocol",
+      "para_que": "Pesquisa na internet em tempo real com fontes citadas, direto de dentro do Claude",
+      "preco": "Pago por uso: a Search API cobra a partir de US$ 1 a US$ 5 por mil buscas, mais tokens no Agent API. Precisa de chave de API em console.perplexity.ai"
+    },
+    {
+      "nome": "Firecrawl (MCP)",
+      "link": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "para_que": "Ler, copiar e raspar qualquer site, puxar materiais de marca e pesquisar concorrentes",
+      "preco": "Grátis até 1.000 créditos por mês, sem cartão. Planos pagos a partir de US$ 19 por mês (5.000 créditos)"
+    },
+    {
+      "nome": "PostHog (MCP)",
+      "link": "https://posthog.com/docs/model-context-protocol/claude-code",
+      "para_que": "Analisar produto: funis, erros, gravações de sessão e onde o site perde clientes",
+      "preco": "Grátis com limites mensais generosos (ex.: 1 milhão de eventos, 5 mil gravações). Depois disso, cobrança por uso"
+    },
+    {
+      "nome": "Playwright MCP",
+      "link": "https://github.com/microsoft/playwright-mcp",
+      "para_que": "Dar ao Claude controle de um navegador real para clicar, preencher formulários e testar sites",
+      "preco": "Grátis e de código aberto, licença Apache-2.0"
+    },
+    {
+      "nome": "Composio Connect",
+      "link": "https://docs.composio.dev/docs/composio-connect",
+      "para_que": "Conectar o Claude a milhares de apps (Gmail, Slack, Notion, GitHub e outros) em uma única ligação",
+      "preco": "Grátis até 10.000 chamadas de ferramenta por mês e 3 membros, sem cartão. Plano pago a partir de US$ 18 por assento/mês"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que são os conectores do Claude",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Conector é uma ponte (tecnicamente um servidor MCP) que dá ao Claude acesso a um serviço externo: internet, analytics, navegador ou outros apps. Sem conector, o Claude só conversa. Com conector, ele pesquisa, lê sites, analisa dados e age."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "No claude.ai, vá em Customize e depois Connectors",
+            "Clique em Discover e procure o nome do serviço no Diretório de Conectores",
+            "Clique em Connect e siga os avisos de autenticação para autorizar o Claude a acessar sua conta",
+            "Para um conector que não está no diretório, use Add custom connector e cole a URL do servidor MCP exatamente como o fornecedor documenta, incluindo o caminho"
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "No plano Free do Claude, só é possível adicionar um conector custom por vez. Nos planos pagos (Pro, Max, Team, Enterprise) não há esse limite."
+        }
+      ]
+    },
+    {
+      "titulo": "Perplexity: pesquisa em tempo real com fontes",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Dá ao Claude acesso ao motor de busca da Perplexity, com pesquisa profunda e informação atual da internet, em vez de depender só do que o modelo aprendeu no treinamento."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Code, instalação local",
+          "texto": "claude mcp add perplexity --env PERPLEXITY_API_KEY=\"sua_chave_aqui\" -- npx -y @perplexity-ai/mcp-server"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Code, servidor remoto hospedado",
+          "texto": "claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header \"Authorization: Bearer SUA_CHAVE\""
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Desktop (claude_desktop_config.json)",
+          "texto": "{\n  \"mcpServers\": {\n    \"perplexity\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@perplexity-ai/mcp-server\"],\n      \"env\": {\n        \"PERPLEXITY_API_KEY\": \"sua_chave_aqui\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "tipo": "dica",
+          "texto": "A chave de API se cria em console.perplexity.ai. Sem ela, o conector não funciona."
+        }
+      ]
+    },
+    {
+      "titulo": "Firecrawl: ver, copiar e analisar qualquer site",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Deixa o Claude ler páginas como se fosse um navegador: raspar conteúdo, copiar material de marca de um site e fazer pesquisa de concorrência na hora."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar local (precisa de chave de API)",
+          "texto": "env FIRECRAWL_API_KEY=fc-SUA_CHAVE npx -y firecrawl-mcp@latest"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Code, endpoint hospedado (planos pagos)",
+          "texto": "claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Desktop (claude_desktop_config.json)",
+          "texto": "{\n  \"mcpServers\": {\n    \"mcp-server-firecrawl\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firecrawl-mcp@latest\"],\n      \"env\": {\n        \"FIRECRAWL_API_KEY\": \"SUA_CHAVE\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Scrape, search e parse têm um nível gratuito mesmo sem chave, com limite de requisições por minuto. Crawl, map e agent sempre precisam de chave e consomem créditos pagos."
+        }
+      ]
+    },
+    {
+      "titulo": "PostHog: seu detetive de produto",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Dá ao Claude acesso aos dados do seu produto: funis, gravações de sessão, erros e onde os visitantes estão desistindo, para encontrar bugs e perda de clientes."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalação automática (assistente oficial)",
+          "texto": "npx @posthog/wizard mcp add"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar via plugin do Claude Code",
+          "texto": "claude plugin install posthog"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Configuração manual (Claude Code)",
+          "texto": "claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Não precisa de chave antes de instalar. No primeiro uso o PostHog pede login e já direciona para a região certa (EUA ou Europa) da sua conta."
+        }
+      ]
+    },
+    {
+      "titulo": "Playwright: mãos para o Claude controlar o navegador",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Dá ao Claude um navegador de verdade para operar: clicar, digitar, preencher formulário, testar se uma página funciona e usar ferramentas que não têm nenhuma conexão com IA."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Code",
+          "texto": "claude mcp add playwright npx @playwright/mcp@latest"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Desktop (claude_desktop_config.json)",
+          "texto": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwright/mcp@latest\"]\n    }\n  }\n}"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Precisa de Node.js instalado na máquina para o comando npx funcionar."
+        }
+      ]
+    },
+    {
+      "titulo": "Composio: todos os seus apps conectados de uma vez",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Em vez de adicionar um app por vez, o Composio Connect abre uma única ligação que dá ao Claude acesso a milhares de apps, como Gmail, Slack, Notion, GitHub e Linear."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "No Claude Desktop, clique no + da caixa de mensagem e vá em Connectors > Add connector > Add custom connector",
+            "Dê o nome Composio e cole a URL https://connect.composio.dev/mcp",
+            "Clique em Add e autorize no navegador que vai abrir"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Claude Code (CLI do Composio)",
+          "texto": "curl -fsSL https://composio.dev/install | sh\ncomposio login"
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Conector",
+            "Para que serve",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Perplexity",
+              "Pesquisa em tempo real com fontes",
+              "Pago por uso, a partir de US$ 1 por mil buscas"
+            ],
+            [
+              "Firecrawl",
+              "Ler e copiar sites, pesquisa de concorrência",
+              "Grátis até 1.000 créditos/mês"
+            ],
+            [
+              "PostHog",
+              "Analytics, bugs e perda de clientes",
+              "Grátis com limites mensais generosos"
+            ],
+            [
+              "Playwright",
+              "Controlar o navegador, testar sites",
+              "Grátis e de código aberto"
+            ],
+            [
+              "Composio",
+              "Conectar milhares de apps de uma vez",
+              "Grátis até 10.000 chamadas/mês"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Os planos free têm limite mensal de uso. Antes de automatizar algo em escala (muitas buscas, muitos scrapes, muitas chamadas de ferramenta), confira o consumo no painel de cada serviço para não ser surpreendido pela cobrança."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer automatizar sua produção de vídeo com o Claude Code? Comenta CONECTORES que eu te mando o prompt pra configurar tudo isso de uma vez.",
+  "fontes": [
+    "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+    "https://github.com/perplexityai/modelcontextprotocol",
+    "https://docs.perplexity.ai/docs/getting-started/pricing.md",
+    "https://github.com/firecrawl/firecrawl-mcp-server",
+    "https://www.firecrawl.dev/pricing",
+    "https://posthog.com/docs/model-context-protocol/claude-code",
+    "https://posthog.com/pricing",
+    "https://github.com/microsoft/playwright-mcp",
+    "https://docs.composio.dev/docs/composio-connect",
+    "https://composio.dev/pricing"
+  ],
+  "verificado_em": "2026-12-12"
+}
