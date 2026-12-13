@@ -1,0 +1,103 @@
+{
+  "slug": "agente",
+  "codigo": "AGENTE",
+  "titulo": "Pomelli: o agente de marketing grátis do Google",
+  "destaque": "Cola o link do seu site e a IA do Google monta campanha completa para você",
+  "sub": "O que é o Pomelli, como ele lê seu site para entender sua marca e o passo a passo para gerar suas primeiras campanhas.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Pomelli",
+      "link": "https://labs.google.com/pomelli/about/",
+      "para_que": "Analisa o site da sua empresa e gera campanhas de marketing prontas (textos, legendas e imagens) baseadas na sua marca",
+      "preco": "Grátis, em beta pública do Google Labs, com limite de gerações de imagem e vídeo"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Pomelli",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Pomelli é um experimento do Google Labs feito em parceria com o Google DeepMind. Ele foi criado para pequenas e médias empresas que não têm equipe de design nem agência de marketing. A ideia é simples: você entra com o link do seu site e a ferramenta gera campanhas de redes sociais alinhadas com a sua marca, sem precisar escrever briefing nem desenhar nada."
+        },
+        {
+          "tipo": "p",
+          "texto": "A ferramenta lançou em beta pública em outubro de 2025, inicialmente nos Estados Unidos, Canadá, Austrália e Nova Zelândia, e depois foi expandida para mais países. O acesso é feito direto pelo navegador, em labs.google.com/pomelli, com uma conta Google."
+        }
+      ]
+    },
+    {
+      "titulo": "Como o Pomelli funciona por dentro",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O processo tem três etapas, segundo o próprio Google Labs. Primeiro, o Pomelli analisa a URL que você fornece e monta o que ele chama de Business DNA: um perfil da sua marca com tom de voz, cores, fontes e imagens extraídas do seu site. Depois, ele sugere ideias de campanha com base nesse perfil, ou você pode descrever a sua própria ideia. Por fim, ele gera os materiais de marketing (textos, legendas e imagens) prontos para você revisar, editar e baixar."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo a passo para usar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse labs.google.com/pomelli/about/ e entre com sua conta Google",
+            "Cole o link do site da sua empresa no campo indicado",
+            "Aguarde o Pomelli escanear o site e montar o Business DNA (cores, fontes, imagens e tom de voz)",
+            "Revise o Business DNA gerado e corrija o que não representar sua marca",
+            "Escolha uma das ideias de campanha sugeridas ou escreva a sua própria ideia",
+            "Deixe o Pomelli gerar os textos, legendas e imagens da campanha",
+            "Edite os materiais gerados dentro da própria ferramenta antes de baixar e publicar"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "O que a ferramenta entrega em cada etapa",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Etapa",
+            "O que acontece"
+          ],
+          "linhas": [
+            [
+              "Business DNA",
+              "Perfil de marca extraído automaticamente do seu site: cores, fontes, imagens e tom de voz"
+            ],
+            [
+              "Ideias de campanha",
+              "Sugestões de campanha com base no perfil da marca, ou uma ideia sua inserida manualmente"
+            ],
+            [
+              "Geração de conteúdo",
+              "Textos, legendas e imagens prontos, editáveis dentro do Pomelli antes do download"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Disponibilidade e limites",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O Pomelli é um experimento em beta pública do Google Labs. Isso significa que funções, limites de uso e países disponíveis podem mudar sem aviso. O uso é gratuito, mas há limite de quantidade de gerações de imagem e vídeo por conta."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Quanto mais completo e atualizado for o seu site, mais preciso fica o Business DNA. Vale revisar manualmente cores, tom de voz e imagens antes de gerar a campanha final."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer deixar os vídeos de divulgação dessas campanhas prontos sem precisar editar na mão? O curso mostra como usar o Claude Code em português para cortar, legendar e montar vídeos sozinho.",
+  "fontes": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli/",
+    "https://support.google.com/labs/answer/16715058?hl=en",
+    "https://labs.google.com/pomelli/about/"
+  ],
+  "verificado_em": "2026-12-13"
+}
