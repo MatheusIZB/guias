@@ -12,13 +12,16 @@
     "texto": "Todos os vídeos deste perfil são editados por IA, com um clone que tem a minha voz e o meu rosto. Tem dois jeitos de ter isso também:",
     "bullets": [
       "Você mesmo edita: o Kit Edição com IA ensina o ChatGPT ou o Claude a editar por você (R$29,90)",
-      "A gente faz por você: pack de vídeos personalizados ou o seu próprio clone de IA"
+      "A gente faz por você: pack de vídeos personalizados ou o seu próprio clone de IA",
+      "Precisa de um site, WhatsApp com atendimento por IA ou mais clientes? A gente monta pro seu negócio"
     ],
     "cta": "Quero o Kit Edição com IA · R$29,90",
     "cta_link": "../kit/",
     "cta2": "Quero vídeos feitos por vocês",
     "mensagem_wa": "Oi Matheus! Vim do guia {guia} e quero o Kit Edição com IA.",
-    "mensagem_wa2": "Oi Matheus! Vim do guia {guia} e quero saber do pack de vídeos personalizados / clone de IA."
+    "mensagem_wa2": "Oi Matheus! Vim do guia {guia} e quero saber do pack de vídeos personalizados / clone de IA.",
+    "cta3": "Quero site / WhatsApp com IA pro meu negócio",
+    "mensagem_wa3": "Oi Matheus! Vim do guia {guia} e quero conhecer os serviços (site, WhatsApp com IA, clientes). Meu negócio é: "
   },
   "hub": {
     "ocultar": [

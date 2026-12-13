@@ -97,7 +97,7 @@ def oferta(guia: dict) -> str:
               + botao_oferta(o.get("cta3", ""), o.get("cta3_link"), o.get("mensagem_wa3"), guia, "btn sec"))
     return (f'<aside id="oferta" class="oferta oculto"><span class="selo"><span class="dot"></span><b>Próximo passo</b></span>'
             f'<h2>{E(o["titulo"])}</h2><p id="ponte"></p><p>{E(o["texto"])}</p><ul>{itens}</ul>'
-            f'{botoes}<p class="seguro">Os botões de WhatsApp abrem a conversa com a mensagem pronta</p></aside>')
+            f'{botoes}<p class="seguro">WhatsApp {E(CFG.get("whatsapp", ""))} · os botões abrem a conversa com a mensagem pronta</p></aside>')
 
 
 def pagina_guia(g: dict, pdf: bool = False) -> str:
