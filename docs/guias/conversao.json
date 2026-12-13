@@ -1,0 +1,155 @@
+{
+  "slug": "conversao",
+  "codigo": "CONVERSAO",
+  "titulo": "MarkItDown: pare de gastar token com PDF no Claude",
+  "destaque": "Converte PDF, Word, Excel, PowerPoint e até vídeo do YouTube em texto limpo antes de chegar na IA",
+  "sub": "O passo a passo para instalar a MarkItDown, converter arquivos pelo terminal e ligar o servidor MCP para o Claude Desktop converter tudo sozinho.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "MarkItDown",
+      "link": "https://github.com/microsoft/markitdown",
+      "para_que": "Ferramenta de linha de comando que transforma PDF, Word, Excel, PowerPoint, imagens, áudio e vídeo do YouTube em texto limpo em Markdown",
+      "preco": "Grátis (código aberto da Microsoft, licença MIT)"
+    },
+    {
+      "nome": "MarkItDown-MCP",
+      "link": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+      "para_que": "Servidor MCP que expõe a conversão da MarkItDown como uma ferramenta que o Claude Desktop pode chamar sozinho",
+      "preco": "Grátis (parte do mesmo repositório, licença MIT)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que um PDF come tanto token",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Quando você sobe um PDF direto no Claude, ele não lê só o texto. Ele processa o arquivo inteiro: layout, tabelas, imagens e a sujeira que vem junto. Uma página sozinha pode gastar de 1.500 a 3.000 tokens. Um contrato de 20 páginas já pode queimar uma boa parte do seu limite antes de você fazer a primeira pergunta."
+        },
+        {
+          "tipo": "p",
+          "texto": "A MarkItDown é uma ferramenta grátis da Microsoft que pega o arquivo e transforma em texto limpo, no formato que a IA lê melhor, cortando a sujeira que infla o número de tokens."
+        }
+      ]
+    },
+    {
+      "titulo": "O que a MarkItDown converte",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Tipo de arquivo",
+            "Exemplos"
+          ],
+          "linhas": [
+            [
+              "Documentos",
+              "PDF, Word (.docx)"
+            ],
+            [
+              "Planilhas e apresentações",
+              "Excel (.xlsx), PowerPoint (.pptx)"
+            ],
+            [
+              "Mídia",
+              "Imagens, áudio, vídeos do YouTube"
+            ],
+            [
+              "Web e dados",
+              "HTML, CSV, JSON, XML, arquivos ZIP, EPub"
+            ]
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "O repositório oficial no GitHub já passa de 200 mil estrelas, é um dos projetos mais populares da Microsoft em código aberto."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar a MarkItDown no computador",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A instalação é feita pelo pip, o gerenciador de pacotes do Python."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar com todos os conversores",
+          "texto": "pip install 'markitdown[all]'"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar só os formatos que você usa (opcional)",
+          "texto": "pip install 'markitdown[pdf, docx, pptx]'"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar a partir do código-fonte (opcional)",
+          "texto": "git clone git@github.com:microsoft/markitdown.git\ncd markitdown\npip install -e 'packages/markitdown[all]'"
+        }
+      ]
+    },
+    {
+      "titulo": "Converter um arquivo antes de subir no Claude",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Com a MarkItDown instalada, você converte o PDF pelo terminal e sobe o arquivo .md gerado no lugar do PDF original."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Converter e salvar em um arquivo .md",
+          "texto": "markitdown caminho-do-arquivo.pdf > documento.md"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Outra forma de salvar, usando a opção -o",
+          "texto": "markitdown caminho-do-arquivo.pdf -o documento.md"
+        }
+      ]
+    },
+    {
+      "titulo": "Ligar a conversão automática no Claude Desktop (servidor MCP)",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O pacote markitdown-mcp expõe a conversão como uma ferramenta que o Claude pode chamar sozinho durante a conversa, sem você rodar comando nenhum na hora."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Instale o servidor: pip install markitdown-mcp",
+            "Construa a imagem Docker do servidor: dentro da pasta packages/markitdown-mcp do repositório clonado, rode docker build -t markitdown-mcp:latest .",
+            "Abra o arquivo de configuração do Claude Desktop (no Mac: ~/Library/Application Support/Claude/claude_desktop_config.json; no Windows: %APPDATA%\\Claude\\claude_desktop_config.json)",
+            "Cole o bloco mcpServers mostrado abaixo e salve o arquivo",
+            "Reinicie o Claude Desktop"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "claude_desktop_config.json",
+          "texto": "{\n  \"mcpServers\": {\n    \"markitdown\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"--rm\",\n        \"-i\",\n        \"markitdown-mcp:latest\"\n      ]\n    }\n  }\n}"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Variante para o servidor acessar uma pasta sua no computador",
+          "texto": "{\n  \"mcpServers\": {\n    \"markitdown\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"--rm\",\n        \"-i\",\n        \"-v\",\n        \"/home/user/data:/workdir\",\n        \"markitdown-mcp:latest\"\n      ]\n    }\n  }\n}"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O próprio projeto avisa: o servidor não tem autenticação e roda com os privilégios do seu usuário. Não deixe ele acessível em outras interfaces de rede além de localhost, e prefira rodar em um ambiente isolado (container ou máquina virtual) quando possível."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer usar o Claude Code para editar vídeos? O curso mostra como pedir em português e a IA fazer tudo.",
+  "fontes": [
+    "https://github.com/microsoft/markitdown",
+    "https://github.com/microsoft/markitdown/blob/main/README.md",
+    "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+    "https://github.com/microsoft/markitdown/blob/main/packages/markitdown-mcp/README.md"
+  ],
+  "verificado_em": "2026-12-13"
+}
