@@ -1,0 +1,190 @@
+{
+  "slug": "jarvis",
+  "codigo": "JARVIS",
+  "titulo": "JARVIS grátis: Claude Code com voz no seu computador",
+  "destaque": "Projeto open source que transforma o Claude Code em um assistente de voz com cara de JARVIS",
+  "sub": "O que é, como instalar, como ligar a voz da ElevenLabs e como conectar agenda, e-mail e outras ferramentas.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "JARVIS (adewaskar/jarvis)",
+      "link": "https://github.com/adewaskar/jarvis",
+      "para_que": "Interface de voz, com visual holográfico, que roda por cima do Claude Code no seu computador",
+      "preco": "Grátis, código aberto (licença MIT)"
+    },
+    {
+      "nome": "Claude Code",
+      "link": "https://github.com/anthropics/claude-code",
+      "para_que": "É o cérebro do JARVIS. Executa os comandos, instala dependências e usa sua assinatura Claude",
+      "preco": "Precisa de uma assinatura Claude (Pro, Max, Team ou Enterprise)"
+    },
+    {
+      "nome": "ElevenLabs",
+      "link": "https://elevenlabs.io",
+      "para_que": "Dá uma voz melhor e uma escuta mais precisa ao JARVIS (opcional, sem ela ele usa a voz do navegador)",
+      "preco": "Tem plano gratuito, com limite de créditos de voz por mês"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o JARVIS",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O JARVIS que está circulando nos vídeos é um projeto de código aberto chamado jarvis, mantido por adewaskar no GitHub, sob licença MIT. Ele não é uma inteligência artificial nova: é uma interface de voz, com visual parecido com o do Iron Man, que roda por cima do Claude Code. O Claude Code é o motor que realmente executa as tarefas, usando a sua assinatura Claude, sem precisar de chave de API separada."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Existem várias cópias e variações desse projeto no GitHub com o mesmo nome jarvis. Este guia segue o repositório adewaskar/jarvis, que é o que bate com o passo a passo descrito no vídeo (link colado no Claude Code, ElevenLabs e conectores de agenda e e-mail)."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 1: instalar o Claude Code",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Antes de qualquer coisa, você precisa do Claude Code instalado e de uma assinatura Claude paga (Pro, Max, Team ou Enterprise). Use o instalador oficial para o seu sistema."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "curl -fsSL https://claude.ai/install.sh | bash",
+          "rotulo": "Mac ou Linux"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "irm https://claude.ai/install.ps1 | iex",
+          "rotulo": "Windows (PowerShell)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "claude",
+          "rotulo": "Depois de instalar, abra o terminal na pasta do projeto e rode"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Esses são os métodos recomendados pela própria Anthropic. A instalação via npm (npm install -g @anthropic-ai/claude-code) ainda existe, mas está marcada como descontinuada na documentação oficial."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 2: instalar o JARVIS",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Com o Claude Code funcionando, é só pedir pra ele mesmo baixar e configurar o JARVIS. Essa é a parte do 'cola o link e fala para configurar na sua máquina'."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Copie o link do projeto: https://github.com/adewaskar/jarvis",
+            "Abra o terminal e digite claude para iniciar o Claude Code",
+            "Cole o link e peça para ele clonar o repositório, instalar as dependências e rodar o projeto",
+            "Confirme que você tem Node.js 20 ou mais novo e o navegador Chrome ou Edge instalados, exigências do projeto"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npm install\nnpm run setup\nnpm start",
+          "rotulo": "Comandos que o próprio README do projeto usa para instalar e checar os requisitos"
+        },
+        {
+          "tipo": "p",
+          "texto": "Depois do npm start, abra o endereço localhost:5173 no Chrome, clique em INITIALISE e diga 'Hey Jarvis'."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 3: ligar a voz da ElevenLabs",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A ElevenLabs é opcional. Sem ela, o JARVIS fala e escuta pela voz do próprio navegador e continua funcionando. Com ela, a voz fica mais natural e o reconhecimento de fala melhora."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Crie uma conta grátis em elevenlabs.io",
+            "Vá no ícone do seu perfil e entre em API Keys (ou acesse elevenlabs.io/app/settings/api-keys)",
+            "Clique em Create API Key e copie a chave gerada",
+            "Escolha uma voz na biblioteca de vozes da ElevenLabs e copie o Voice ID dela"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "ELEVENLABS_API_KEY=sua_chave npm run bridge",
+          "rotulo": "Liga a voz da ElevenLabs no JARVIS"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "JARVIS_VOICE_ID=id_da_voz",
+          "rotulo": "Variável para escolher a voz específica que você pegou na ElevenLabs"
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 4: conectar suas ferramentas",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O JARVIS acessa agenda, e-mail e drive através dos conectores de conta do claude.ai e de servidores MCP (Model Context Protocol). Por padrão, esses conectores vêm desligados."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "JARVIS_ACCOUNT_CONNECTORS=1 npm run bridge",
+          "rotulo": "Liga os conectores de conta (e-mail, drive, agenda) ligados no claude.ai"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "JARVIS_MCP_SERVERS=exa,serper,elevenlabs npm run bridge",
+          "rotulo": "Escolhe quais servidores MCP ficam disponíveis para o JARVIS"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npm run bridge:writes",
+          "rotulo": "Liga ações que mudam coisa de fato, como enviar ou apagar (o padrão é só leitura)"
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Categoria",
+            "Exemplos de ferramenta"
+          ],
+          "linhas": [
+            [
+              "Conta (claude.ai)",
+              "E-mail, Drive, agenda"
+            ],
+            [
+              "Busca na web",
+              "exa, serper"
+            ],
+            [
+              "Imagens",
+              "higgsfield"
+            ],
+            [
+              "Celular",
+              "android"
+            ],
+            [
+              "Navegador",
+              "playwright"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O projeto não traz um conector pronto de faturamento. Se você quiser ligar uma ferramenta de cobrança ou financeiro, precisa adicionar o servidor MCP dela manualmente, seguindo a documentação de quem faz essa ferramenta."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer usar o Claude Code para editar vídeos também? O curso mostra como pedir em português e a IA fazer tudo.",
+  "fontes": [
+    "https://github.com/adewaskar/jarvis",
+    "https://github.com/anthropics/claude-code",
+    "https://elevenlabs.io"
+  ],
+  "verificado_em": "2026-12-12"
+}
