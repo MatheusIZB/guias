@@ -1,0 +1,209 @@
+{
+  "slug": "estudio",
+  "codigo": "ESTUDIO",
+  "titulo": "O estúdio de vídeo grátis dentro do Claude Code",
+  "destaque": "Cinco repositórios gratuitos do GitHub que, juntos, cobrem roteiro, animação, motion graphics, som e tradução",
+  "sub": "O passo a passo oficial, direto dos repositórios, para instalar OpenMontage, Lemo-Opuscar, a skill de Remotion, Earshot e VideoLingo no seu Claude Code.",
+  "tempo_leitura_min": 7,
+  "ferramentas": [
+    {
+      "nome": "OpenMontage",
+      "link": "https://github.com/calesthio/OpenMontage",
+      "para_que": "Transforma uma ideia em vídeo completo: escreve o roteiro, gera as imagens, a narração e a música, e edita tudo",
+      "preco": "Grátis, código aberto (licença AGPLv3)"
+    },
+    {
+      "nome": "Lemo-Opuscar",
+      "link": "https://github.com/lemomo-ai/lemo-opuscar",
+      "para_que": "Ensina o Claude Code a animar em 99 estilos prontos, do quadro-branco ao desenho animado",
+      "preco": "Grátis, código aberto"
+    },
+    {
+      "nome": "Claude Remotion Skill",
+      "link": "https://github.com/haidrrrry/claude-remotion-skill",
+      "para_que": "Ensina o Claude a montar motion graphics com Remotion: texto animado, gráficos e transições",
+      "preco": "Grátis, código aberto"
+    },
+    {
+      "nome": "Earshot",
+      "link": "https://github.com/Leonxlnx/earshot",
+      "para_que": "Dá ao Claude a capacidade de escutar a timeline do vídeo e colocar efeitos sonoros no momento certo",
+      "preco": "Grátis, código aberto (licença MIT)"
+    },
+    {
+      "nome": "VideoLingo",
+      "link": "https://github.com/Huanshere/VideoLingo",
+      "para_que": "Clona a voz, traduz o vídeo para outros idiomas e gera legenda automática",
+      "preco": "Grátis, código aberto"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O pacote: cinco projetos separados, não um instalador único",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Cada ferramenta abaixo é um repositório independente no GitHub, feito para funcionar junto com o Claude Code. OpenMontage cuida do roteiro, das imagens, da narração e da edição. Lemo-Opuscar ensina estilos de animação. A skill de Remotion monta motion graphics em código. Earshot cuida do som. VideoLingo clona voz, traduz e legenda. Não existe um botão único que instala tudo de uma vez: você instala cada um separadamente, do jeito que o próprio projeto pede."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Para usar qualquer uma dessas ferramentas é preciso já ter o Claude Code instalado e funcionando no computador. Algumas também pedem Python, Node.js e FFmpeg instalados antes."
+        }
+      ]
+    },
+    {
+      "titulo": "OpenMontage: de uma ideia a um vídeo pronto",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O OpenMontage transforma um único tema em vídeo completo. Você dá uma ideia e ele escreve o roteiro, gera as imagens, grava a narração, adiciona música e edita tudo sozinho, dentro do Claude Code."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/calesthio/OpenMontage.git\ncd OpenMontage\nmake setup",
+          "rotulo": "Instalar (clonar e configurar)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python3 -m venv .venv && source .venv/bin/activate && python -m pip install 'pip>=26.2.2' && python -m pip install -r requirements.txt && cd remotion-composer && npm install && cd .. && python -m pip install piper-tts && cp .env.example .env",
+          "rotulo": "Alternativa sem make (Mac/Linux)"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra a pasta do OpenMontage no Claude Code.",
+            "Peça algo como: \"Faça um vídeo de 60 segundos explicando como redes neurais aprendem.\"",
+            "O Claude Code segue o pipeline: pesquisa, roteiro, visuais, narração, música e render final."
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "O projeto exige Python 3.10 ou mais novo, FFmpeg e Node.js 22.23.4 ou mais novo instalados na máquina antes de rodar o setup."
+        }
+      ]
+    },
+    {
+      "titulo": "Lemo-Opuscar: 99 estilos de animação",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Lemo-Opuscar é uma caixa de estilos de filme feita em código para o Claude Code: 99 prontos para usar, do quadro-branco até o desenho animado, cada um com um prompt de estilo e um filme de demonstração."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "claude plugin marketplace add lemomo-ai/lemo-opuscar\nclaude plugin install lemo-opuscar@lemolab",
+          "rotulo": "Instalar como plugin do Claude Code"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/lemomo-ai/lemo-opuscar.git\ncd lemo-opuscar\nclaude",
+          "rotulo": "Ou clonar o repositório direto"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Dentro do Claude Code, use o comando \"/lemo-opuscar:lemo-opuscar\".",
+            "Ou peça em linguagem natural, dizendo o estilo e o tema, por exemplo: \"Faça um filme no estilo Neon Tubes sobre [seu tema].\""
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Remotion: motion graphics escrito em código",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Essa skill ensina o Claude Code, o Claude Desktop e o Claude.ai a criar e editar vídeos de motion graphics usando o Remotion, framework que programa vídeo em React. Dá pra pedir texto animado, gráficos e transições sem abrir um editor."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/haidrrrry/claude-remotion-skill.git\nmkdir -p ~/.claude/skills\ncp -r claude-remotion-skill/remotion-motion-graphics ~/.claude/skills/",
+          "rotulo": "Instalar a skill (Claude Code, para todos os projetos)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/haidrrrry/claude-remotion-skill.git\nmkdir -p .claude/skills\ncp -r claude-remotion-skill/remotion-motion-graphics .claude/skills/",
+          "rotulo": "Instalar a skill (apenas no projeto atual)"
+        },
+        {
+          "tipo": "p",
+          "texto": "No Claude Desktop ou no Claude.ai, a instalação é feita subindo o arquivo remotion-motion-graphics.skill em Settings, Capabilities, Skills."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Para testar se a skill ficou ativa, peça algo simples como \"faça uma vinheta de logo de 3 segundos\"."
+        }
+      ]
+    },
+    {
+      "titulo": "Earshot: dando ouvidos ao Claude",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Earshot gera efeitos sonoros a partir de um pedido em texto e também escuta a timeline de um vídeo para sugerir o som certo em cada corte. Roda todo em CPU, sem modelo de áudio pesado."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "pip install \"earshot @ git+https://github.com/Leonxlnx/earshot\"",
+          "rotulo": "Instalar via pip"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "pip install torch --index-url https://download.pytorch.org/whl/cpu\npip install \"earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot\"",
+          "rotulo": "Instalar com o módulo de escuta (precisa de PyTorch)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "earshot make \"a soft success sound\" -o success.wav",
+          "rotulo": "Gerar um efeito sonoro"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "earshot timeline FILE [--video V] [--cues C]",
+          "rotulo": "Analisar a timeline de um vídeo"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O projeto pede Python 3.10 ou mais novo e FFmpeg instalados para funcionar corretamente."
+        }
+      ]
+    },
+    {
+      "titulo": "VideoLingo: clonar voz, traduzir e legendar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O VideoLingo corta, traduz e alinha legenda em nível profissional, e ainda faz dublagem clonando a voz original. Assim um vídeo em português pode sair também em espanhol, por exemplo, já com legenda."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/Huanshere/VideoLingo.git && cd VideoLingo\nuv run start.py",
+          "rotulo": "Instalar e abrir (Windows, macOS, Linux)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "uv run start.py",
+          "rotulo": "Abrir depois de já instalado"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "uv run start.py --api",
+          "rotulo": "Rodar como API HTTP"
+        },
+        {
+          "tipo": "dica",
+          "texto": "No Windows existe um instalador clicável, o OneKeyStart.bat, que já baixa Python 3.12, o uv e o FFmpeg sozinho."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a pedir tudo isso em português, direto pro Claude Code, sem travar em comando técnico? O curso mostra o passo a passo completo de edição de vídeo com IA.",
+  "fontes": [
+    "https://github.com/calesthio/OpenMontage",
+    "https://github.com/lemomo-ai/lemo-opuscar",
+    "https://github.com/haidrrrry/claude-remotion-skill",
+    "https://github.com/Leonxlnx/earshot",
+    "https://github.com/Huanshere/VideoLingo"
+  ],
+  "verificado_em": "2026-12-14"
+}
