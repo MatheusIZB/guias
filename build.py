@@ -297,11 +297,8 @@ def main() -> None:
         (DIST / g["slug"] / "index.html").write_text(pagina_guia(g), encoding="utf-8")
         shutil.copy(AQUI / "guias" / f"{g['slug']}.json", DIST / "guias" / f"{g['slug']}.json")
     kit = (AQUI / CFG["kit_origem"]).resolve()  # página de venda do Kit Edição com IA (projeto edicao-ia-site)
-    if kit.exists():
-        (DIST / "kit").mkdir()
-        shutil.copy(kit, DIST / "kit" / "index.html")
-        if (kit.parent / "estilos").exists():
-            shutil.copytree(kit.parent / "estilos", DIST / "kit" / "estilos")
+    if kit.exists():  # 18/12: página nova da Autor (index + app.js + style.css + media/) → copia a pasta inteira
+        shutil.copytree(kit.parent, DIST / "kit", ignore=shutil.ignore_patterns(".git*"))
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     com_pdf = gerar_pdfs([g["slug"] for g in guias])
     for g in guias:  # 2.ª passagem: só as páginas com PDF ganham o botão "Baixar PDF"
