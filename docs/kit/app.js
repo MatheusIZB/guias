@@ -12,7 +12,7 @@ function sample(i){all('#tabs button').forEach((b,j)=>{b.classList.toggle('activ
 sample(0);all('#tabs button').forEach((b,i)=>b.onclick=()=>sample(i));
 async function copy(b,s){try{await navigator.clipboard.writeText($(s).textContent);b.textContent='Comando copiado ✓'}catch{let r=document.createRange();r.selectNodeContents($(s));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Texto selecionado. Use Copiar.'}}
 $('#copy').onclick=()=>copy($('#copy'),'#sample');$('#clip').onclick=()=>copy($('#clip'),'#instruction');
-function buy(b,t=''){b.href='https://wa.me/5511975912060?text='+encodeURIComponent('Oi, Matheus! Quero comprar o Kit Edição com IA por R$ 29,90 via Pix.'+(t?' Gostei do exemplo de '+t+'.':'')+' Pode me passar os dados para pagamento?');b.target='_blank';b.rel='noopener'}
+function buy(b,t=''){b.href='https://wa.me/5511975912060?text='+encodeURIComponent('Oi, Matheus! Quero comprar o Kit Edição com IA por R$ 29,90 via Pix.'+(t?' Gostei do exemplo de '+t+'.':'')+' Pode me passar os dados para pagamento?'+' [origem: '+(new URLSearchParams(location.search).get('utm_source')||'site')+']');b.target='_blank';b.rel='noopener'}
 all('[data-buy]').forEach(b=>buy(b));
 let paused=low,visible=true;
 function sync(){let stop=paused||!visible||d.open||document.hidden;document.body.classList.toggle('paused',paused);$('#pause').textContent=paused?'▶':'Ⅱ';$('#pause').ariaLabel=paused?'Reproduzir prévia':'Pausar prévia';if(stop)demo.pause();else demo.play().catch(()=>{})}
