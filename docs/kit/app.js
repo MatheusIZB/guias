@@ -1,3 +1,6 @@
+// Meta Pixel: preenche PIXEL com o ID do Gerenciador de Eventos (vazio = desligado)
+const PIXEL='';
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{value:29.9,currency:'BRL',content_name:'Kit Edição com IA'})}
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),demo=$('#screen video'),d=$('dialog'),full=$('dialog video'),gallery=$('#gallery'),low=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const items=[
 [11,'Matheus • Clone de IA','Legenda em destaque','Use a gravação do apresentador. Centralize o rosto em 9:16. Sincronize legendas em blocos curtos, destacando em azul uma palavra por frase, sem cobrir os olhos ou a boca.'],
@@ -12,7 +15,7 @@ function sample(i){all('#tabs button').forEach((b,j)=>{b.classList.toggle('activ
 sample(0);all('#tabs button').forEach((b,i)=>b.onclick=()=>sample(i));
 async function copy(b,s){try{await navigator.clipboard.writeText($(s).textContent);b.textContent='Comando copiado ✓'}catch{let r=document.createRange();r.selectNodeContents($(s));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Texto selecionado. Use Copiar.'}}
 $('#copy').onclick=()=>copy($('#copy'),'#sample');$('#clip').onclick=()=>copy($('#clip'),'#instruction');
-function buy(b,t=''){b.href='https://wa.me/5511975912060?text='+encodeURIComponent('Oi, Matheus! Quero comprar o Kit Edição com IA por R$ 29,90 via Pix.'+(t?' Gostei do exemplo de '+t+'.':'')+' Pode me passar os dados para pagamento?'+' [origem: '+(new URLSearchParams(location.search).get('utm_source')||'site')+']');b.target='_blank';b.rel='noopener'}
+function buy(b,t=''){b.href='https://wa.me/5511975912060?text='+encodeURIComponent('Oi, Matheus! Quero comprar o Kit Edição com IA por R$ 29,90 via Pix.'+(t?' Gostei do exemplo de '+t+'.':'')+' Pode me passar os dados para pagamento?'+' [origem: '+(new URLSearchParams(location.search).get('utm_source')||'site')+']');b.target='_blank';b.rel='noopener';b.addEventListener('click',()=>window.fbq&&fbq('track','Lead',{value:29.9,currency:'BRL',content_name:'Kit Edição com IA'}))}
 all('[data-buy]').forEach(b=>buy(b));
 let paused=low,visible=true;
 function sync(){let stop=paused||!visible||d.open||document.hidden;document.body.classList.toggle('paused',paused);$('#pause').textContent=paused?'▶':'Ⅱ';$('#pause').ariaLabel=paused?'Reproduzir prévia':'Pausar prévia';if(stop)demo.pause();else demo.play().catch(()=>{})}
@@ -40,3 +43,5 @@ new IntersectionObserver(([e])=>{inside=e.isIntersecting;if(!inside)movie.muted=
 $('#toggle').onclick=()=>{halt=!movie.paused;playback()};$('#sound').onclick=()=>{movie.muted=!movie.muted;if(!movie.muted){halt=false;playback()}};movie.onvolumechange=()=>$('#sound').textContent=movie.muted?'Ativar som':'Sem som';
 $('#copiar').onclick=()=>copy($('#copiar'),'#pedido');
 document.addEventListener('visibilitychange',playback);new MutationObserver(playback).observe(d,{attributes:true,attributeFilter:['open']});
+
+new IntersectionObserver(e=>document.querySelector('.sticky').hidden=e[0].isIntersecting).observe(document.querySelector('#oferta article'));
