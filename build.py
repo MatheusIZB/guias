@@ -299,6 +299,9 @@ def main() -> None:
     kit = (AQUI / CFG["kit_origem"]).resolve()  # página de venda do Kit Edição com IA (projeto edicao-ia-site)
     if kit.exists():  # 18/12: página nova da Autor (index + app.js + style.css + media/) → copia a pasta inteira
         shutil.copytree(kit.parent, DIST / "kit", ignore=shutil.ignore_patterns(".git*"))
+    port = (AQUI / ".." / "autor-portfolio").resolve()  # 18/12: portfólio (melhores edições escolhidas pelo Matheus)
+    if port.exists():
+        shutil.copytree(port, DIST / "portfolio", ignore=shutil.ignore_patterns(".git*"))
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     com_pdf = gerar_pdfs([g["slug"] for g in guias])
     for g in guias:  # 2.ª passagem: só as páginas com PDF ganham o botão "Baixar PDF"
