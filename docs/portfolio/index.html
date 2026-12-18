@@ -23,7 +23,7 @@ h1{font:750 clamp(54px,7vw,96px)/1.02 Display,Impact,sans-serif;letter-spacing:-
 .tile{cursor:pointer}.tile video{width:100%;height:100%;object-fit:cover;display:block}
 .tile .info{position:absolute;inset:auto 0 0;padding:60px 16px 16px;background:linear-gradient(transparent,#03020ef0);pointer-events:none}
 .tile b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1.25}.tile .ia{position:absolute;top:10px;left:10px;font:700 11px monospace;background:#000a;padding:4px 8px;border-radius:6px;pointer-events:none}
-.tile.tocando .info,.tile.tocando .ia{display:none}
+.tile.tocando .info,.tile.tocando .ia,.tile.tocando .assim{display:none}.assim{position:absolute;top:10px;right:10px;font:800 12px Body;background:var(--lime);color:#111;padding:7px 10px;border-radius:8px}.como{padding:70px 0 40px}.como h2{font:750 clamp(44px,5.5vw,80px)/1.03 Display,Impact,sans-serif;letter-spacing:-.045em;margin:14px 0 26px}.como h2 em{color:var(--lime);font-style:normal}.como ol{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:p}.como li{background:#19172a;border-radius:16px;padding:24px;counter-increment:p}.como li:before{content:'0' counter(p);font:700 13px monospace;color:var(--lime);display:block;margin-bottom:10px}.como b{display:block;font-size:19px;margin-bottom:6px}.como span{color:#c2c0d3}
 footer{border-top:1px solid #fff3;padding:40px 0 110px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}footer p{color:#c2c0d3;margin:0}
 .fixo{display:none}@media(max-width:800px){.hero{padding:30px 0 44px}nav .cta{display:none}#grade{grid-template-columns:1fr 1fr;gap:10px}.tile b{font-size:14px}.tile .info{padding:40px 10px 10px}
 .fixo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;box-shadow:0 10px 30px #0008}}
@@ -33,10 +33,15 @@ footer{border-top:1px solid #fff3;padding:40px 0 110px;display:flex;justify-cont
 <header><div class="wrap"><nav><a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 42 38" fill="currentColor"><path d="M0 35 17 3h10L10 35zm14 0 8-15h11l8 15H30l-3-6-3 6z"/></svg>autor</a><a class="cta" data-wa="br">Quero um vídeo assim ↗</a></nav>
 <div class="hero"><small>PORTFÓLIO · FEITO PELA AUTOR</small><h1>VÍDEOS QUE <em>NÓS FIZEMOS.</em></h1>
 <p>Clone de IA que grava por você, Reels editados para clínicas, dentistas e criadores, storytelling e animação 3D. Toque num vídeo para ver com som.</p>
-<div class="btns"><a class="cta" data-wa="br">Falar no WhatsApp (Brasil) ↗</a><a class="cta ghost" data-wa="pt">WhatsApp Portugal ↗</a></div></div></div></header>
+<div class="btns"><a class="cta" data-wa="br" data-msg="clone">Quero o meu clone ↗</a><a class="cta ghost" href="#clone">Como funciona ↓</a></div></div></div></header>
 <main class="wrap"><div id="filtros"><button class="on" data-f="">Todos</button><button data-f="clone">Clone de IA</button><button data-f="edicao">Edição</button><button data-f="animacao">Animação</button></div><div id="grade"></div></main>
+<section id="clone" class="wrap como"><small>SEU CLONE DE IA</small><h2>VOCÊ NÃO GRAVA. <em>ELE GRAVA.</em></h2>
+<ol><li><b>1 foto + 1 a 2 minutos de áudio</b><span>Pelo WhatsApp mesmo. Com a sua autorização por escrito para usar rosto e voz.</span></li>
+<li><b>Nós escrevemos os roteiros</b><span>No seu nicho, com gancho e chamada para ação. Você aprova antes.</span></li>
+<li><b>Vídeos prontos em 3 a 5 dias</b><span>Editados como os deste portfólio, com a indicação de conteúdo feito com IA.</span></li></ol>
+<div class="btns"><a class="cta" data-wa="br" data-msg="clone">Quero o meu clone (Brasil) ↗</a><a class="cta ghost" data-wa="pt" data-msg="clone">Quero o meu clone (Portugal) ↗</a></div></section>
 <footer class="wrap"><p>Autor · vídeos com IA levam a indicação "conteúdo com IA". · <a href="../privacidade/">Privacidade</a> · <a href="../kit/">Kit Edição com IA</a></p><a class="cta" data-wa="br">Quero o meu ↗</a></footer>
-<a class="cta fixo" data-wa="br">Quero um vídeo assim ↗</a>
+<a class="cta fixo" data-wa="br" data-msg="clone">Quero o meu clone ↗</a>
 <script>
 const V=[
 ['c2-nao-fui-eu-que-gravei-v2','clone','"Não fui eu que gravei": clone de IA',1],
@@ -54,15 +59,25 @@ const V=[
 ['2026-11-03-izabel-corte-2-a-culpa-e-tua','edicao','Corte de podcast com legenda',0],
 ['1214-161229-0ac1-troca','edicao','Notícia tech com B-roll',1],
 ['1216-113021-5a60-troca','edicao','Notícia tech (versão longa)',1],
+['f-lula-insetos','edicao','Notícia viral com motion editorial',1],
+['video-izabel','edicao','Depoimento com legenda cinema',0],
+['izabel-video-2','edicao','Depoimento em podcast',0],
+['izabel-video-3','edicao','Receita com B-roll',0],
+['video-izabel-01','edicao','Receita na cozinha com legenda',0],
+['1214-161213-123a-troca','edicao','Notícia: espelho-academia',1],
+['1214-161226-2d47-troca','edicao','Notícia: Neuralink',1],
+['1216-113015-b79e-troca','edicao','Notícia: IA lê o cérebro',1],
 ['2026-11-30-tubarao-baleia-desenho','animacao','Animação 3D: episódio 1',0],
 ['2026-12-01-tubarao-baleia-ep2-gags','animacao','Animação 3D: episódio 2',0]];
 const g=document.getElementById('grade');
-g.innerHTML=V.map(([id,t,n,ia])=>`<div class="tile" data-t="${t}"><video src="media/${id}.mp4" poster="media/${id}.jpg" preload="none" playsinline aria-label="${n}"></video>${ia?'<span class="ia">CONTEÚDO COM IA</span>':''}<div class="info"><b>${n}</b></div></div>`).join('');
+g.innerHTML=V.map(([id,t,n,ia])=>`<div class="tile" data-t="${t}"><video src="media/${id}.mp4" poster="media/${id}.jpg" preload="none" playsinline aria-label="${n}"></video>${ia?'<span class="ia">CONTEÚDO COM IA</span>':''}<div class="info"><b>${n}</b></div><a class="assim" data-wa="br" data-msg="${n.replace(/"/g,"&quot;")}">Quero um assim ↗</a></div>`).join('');
 g.querySelectorAll('video').forEach(v=>{v.onplay=()=>{g.querySelectorAll('video').forEach(o=>o!==v&&o.pause());v.parentNode.classList.add('tocando')};v.onpause=()=>v.parentNode.classList.remove('tocando')});
 g.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const v=t.querySelector('video');if(!v.controls){v.controls=true;v.play()}});
 document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filtros button').forEach(x=>x.classList.toggle('on',x===b));g.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f&&t.dataset.t!==b.dataset.f)});
-const WA={br:['5511975912060','Oi, Matheus! Vim pelo site, vi o portfólio e quero um vídeo assim.'],pt:['351932966085','Olá Matheus! Vi o portfólio da Autor e gostava de um vídeo assim.']};
-document.querySelectorAll('[data-wa]').forEach(a=>{const[n,t]=WA[a.dataset.wa];a.href='https://wa.me/'+n+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener'});
+const WA={br:'5511975912060',pt:'351932966085'};
+function txt(m,k){if(k==='pt')return m==='clone'?'Olá Matheus! Vi o portfólio da Autor e quero o meu clone de IA.':'Olá Matheus! Vi o portfólio da Autor e gostava de um vídeo assim.';
+return m==='clone'?'Oi, Matheus! Vim pelo site, vi o portfólio e quero o meu clone de IA.':m?'Oi, Matheus! Vim pelo site, vi o portfólio e quero um vídeo assim: "'+m+'".':'Oi, Matheus! Vim pelo site, vi o portfólio e quero um vídeo assim.'}
+document.querySelectorAll('[data-wa]').forEach(a=>{const k=a.dataset.wa;a.href='https://wa.me/'+WA[k]+'?text='+encodeURIComponent(txt(a.dataset.msg,k));a.target='_blank';a.rel='noopener';a.addEventListener('click',e=>e.stopPropagation())});
 </script>
 <style>[hidden]{display:none!important}</style>
 </body></html>
