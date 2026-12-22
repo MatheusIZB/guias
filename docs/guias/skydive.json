@@ -1,0 +1,159 @@
+{
+  "slug": "skydive",
+  "codigo": "SKYDIVE",
+  "titulo": "Freefall: a versão grátis e de código aberto do Skydive da OpenAI",
+  "destaque": "Controla seu Mac por voz, sem assinatura e sem limite semanal",
+  "sub": "O que é o Freefall, como instalar, os comandos reais do próprio repositório e como usar com Claude, ChatGPT ou Gemini.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Freefall",
+      "link": "https://github.com/walidboulanouar/freefall",
+      "para_que": "Agente de voz e tela de código aberto que vê seu computador e executa ações por você, alternativa ao Skydive da OpenAI",
+      "preco": "Gratuito, licença MIT"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Freefall",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Freefall é um projeto de código aberto que se apresenta como alternativa ao Skydive, recurso da OpenAI que deixa o ChatGPT ver sua tela ao vivo e controlar o mouse e o teclado por voz. O Freefall faz algo parecido: você fala o que quer, ele acompanha sua tela em tempo real e vai clicando, digitando e abrindo programas enquanto você continua falando."
+        },
+        {
+          "tipo": "p",
+          "texto": "A diferença é que o Freefall não exige o plano de 100 dólares da OpenAI e não funciona só com um modelo. Segundo o próprio repositório, ele aceita OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek e até modelos rodando localmente na sua máquina."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "No momento o Freefall tem suporte completo apenas para macOS 14 ou mais recente em Apple Silicon (chips M1 em diante). Windows e Linux aparecem no repositório como versões em preview, com instalador MSI e AppImage disponíveis, mas ainda não como suporte oficial completo."
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A forma mais simples no Mac é pelo script de instalação oficial, direto no terminal."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh",
+          "rotulo": "Instalar no macOS (Apple Silicon)"
+        },
+        {
+          "tipo": "p",
+          "texto": "Outra opção é baixar o arquivo DMG na página do projeto e arrastar para a pasta Aplicativos. Na primeira abertura, é preciso liberar o app em Ajustes do Sistema, Privacidade e Segurança, opção Abrir Mesmo Assim."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/walidboulanouar/freefall && cd freefall\nmake app\nopen app/build/Freefall.app",
+          "rotulo": "Instalar a partir do código-fonte"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Precisa de macOS 14 ou mais recente, em chip Apple Silicon (Intel não é suportado)",
+            "Precisa de Python 3.11 ou mais recente, ou da ferramenta uv",
+            "Para compilar do código-fonte, instale as Command Line Tools com xcode-select --install",
+            "No primeiro uso, conceda as permissões de Gravação de Tela, Acessibilidade, Microfone e Monitoramento de Entrada"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Primeira execução e configuração",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Na primeira abertura, o Freefall entra em modo demonstração, sem precisar de chave de API. Ele mostra como funciona com respostas de exemplo, fazendo um teste seguro na sua tela real sem enviar nada para fora."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Escolha o modelo: OpenAI, Anthropic, Gemini, OpenRouter ou modo demonstração",
+            "Cole a chave de API do modelo escolhido, que fica salva no Chaveiro (Keychain) do seu usuário",
+            "Conceda as três permissões do sistema pedidas pelo app",
+            "Rode um teste em modo dry-run para confirmar que está tudo certo antes de usar de verdade"
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "As chaves também podem ser definidas por variável de ambiente, como OPENAI_API_KEY ou ANTHROPIC_API_KEY, segundo a documentação do projeto."
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar no dia a dia",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O atalho padrão para falar com o Freefall é segurar Control e Espaço. Existe também Control, Shift e Espaço como alternativa para teclados com outros layouts. Apertar Esc duas vezes em menos de um segundo é o botão de parada de emergência."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "freefall run --dry-run --text \"search for contact\"\nfreefall run --live --provider gemini:gemini-3.1-flash-lite\nfreefall run --voice --provider openrouter:anthropic/claude-haiku-5.5",
+          "rotulo": "Comandos de exemplo pelo terminal"
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Modo",
+            "O que acontece",
+            "Mouse e teclado"
+          ],
+          "linhas": [
+            [
+              "Dry-run",
+              "Ele planeja a ação, mas não executa nada de verdade",
+              "Não toca em nada"
+            ],
+            [
+              "Background",
+              "Age dentro do app em foco, sem mexer no ponteiro",
+              "Nunca move o mouse"
+            ],
+            [
+              "Drive",
+              "Controla mouse e teclado de verdade, como no Skydive",
+              "Move o mouse"
+            ],
+            [
+              "Guide",
+              "Só explica, aponta e desenha na tela, nunca executa",
+              "Nunca age sozinho"
+            ]
+          ]
+        },
+        {
+          "tipo": "p",
+          "texto": "Segundo o repositório, existem comandos instantâneos que não precisam de modelo nenhum, como scroll up, press, click, type e open, usados para ações simples e rápidas."
+        }
+      ]
+    },
+    {
+      "titulo": "Segurança e privacidade",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O projeto descreve algumas proteções: um Modo Privado que mostra na captura só as janelas do app selecionado, deixando o resto da tela em preto, e a promessa de nunca ler ou enviar o conteúdo de campos de senha."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Ações como enviar mensagens, apagar arquivos, fazer compras ou pagamentos passam por uma confirmação antes de serem executadas, segundo a documentação oficial do Freefall."
+        },
+        {
+          "tipo": "dica",
+          "texto": "É possível manter a transcrição de voz totalmente local, sem sair do seu computador, usando a opção --stt whisper-local descrita no repositório."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a usar ferramentas como essa para automatizar tarefas e editar vídeo com IA? O curso mostra como pedir em português e a IA fazer o trabalho.",
+  "fontes": [
+    "https://github.com/walidboulanouar/freefall"
+  ],
+  "verificado_em": "2026-12-22"
+}
