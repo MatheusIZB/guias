@@ -1,0 +1,128 @@
+{
+  "slug": "offline",
+  "codigo": "OFFLINE",
+  "titulo": "Off Grid AI: rodando IA offline no celular, sem internet",
+  "destaque": "App de código aberto que baixa modelos de IA para o seu celular e funciona sem internet, nem no modo avião",
+  "sub": "O que é o Off Grid AI, como instalar no Android e no iPhone, como escolher os modelos e como usar chat, geração de imagem, leitura de PDF e visão pela câmera.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Off Grid AI (repositório OGAM)",
+      "link": "https://github.com/off-grid-ai/OGAM",
+      "para_que": "App de código aberto para rodar modelos de IA de texto, imagem, voz e visão totalmente no celular ou no Mac, sem enviar nada para a internet",
+      "preco": "Grátis na versão principal; versão Pro paga (uso opcional) com recursos extras"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Off Grid AI",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Off Grid AI é um aplicativo de código aberto, licença MIT, hospedado no GitHub no repositório off-grid-ai/OGAM. A proposta do projeto é rodar modelos de IA direto no hardware do celular ou do Mac: depois que o modelo é baixado, o app funciona sem internet, inclusive em modo avião. Segundo o próprio repositório, nenhum dado sai do aparelho, não existe conta nem chave de API."
+        },
+        {
+          "tipo": "p",
+          "texto": "O app suporta modelos como Qwen 3, Llama 3.2, Gemma 3 e Phi-4, e também aceita arquivos .gguf próprios que você baixar de outras fontes. Isso inclui modelos abertos sem filtro de conteúdo, já que o filtro ou a censura de um modelo depende de como ele foi treinado, não é algo controlado pelo aplicativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Android: baixe o APK diretamente na página de releases do GitHub, em https://github.com/off-grid-ai/OGAM/releases/latest, e instale manualmente no aparelho.",
+            "iPhone: instale pela App Store, na página oficial https://apps.apple.com/us/app/off-grid-local-ai/id6759299882.",
+            "Mac: o app roda nativamente em Mac com chip Apple Silicon, via compatibilidade com o sistema do iPhone (Mac Catalyst)."
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Requisitos mínimos informados pelo desenvolvedor: Android 10 ou superior com 4 GB de RAM, ou iPhone 12 ou mais novo rodando iOS 17 ou superior."
+        }
+      ]
+    },
+    {
+      "titulo": "Como escolher e baixar os modelos",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Dentro do app você escolhe qual modelo baixar antes de usar. A lista de modelos mostra quais conseguem usar a GPU ou o NPU do aparelho, para você escolher a versão certa antes de baixar um arquivo de vários gigabytes. O app também mostra, em tempo real, quanta memória cada modelo está ocupando."
+        },
+        {
+          "tipo": "dica",
+          "texto": "O app permite 'trazer seu próprio arquivo .gguf'. É assim que entram modelos sem filtro de conteúdo: eles não vêm dentro do app, você precisa baixar o arquivo .gguf de outra fonte e importar manualmente."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Modelos sem filtro respondem a qualquer pedido, inclusive conteúdo sensível. Use por conta própria e com responsabilidade, isso aqui é só para fins educativos."
+        }
+      ]
+    },
+    {
+      "titulo": "O que dá para fazer com o app",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Recurso",
+            "Disponível no plano grátis"
+          ],
+          "linhas": [
+            [
+              "Chat de texto offline com os modelos baixados",
+              "Sim"
+            ],
+            [
+              "Geração de imagem (Stable Diffusion no aparelho)",
+              "Sim"
+            ],
+            [
+              "Visão pela câmera (análise de imagem/cena)",
+              "Sim"
+            ],
+            [
+              "Voz para texto (transcrição com Whisper)",
+              "Sim"
+            ],
+            [
+              "Leitura e perguntas sobre PDF e outros arquivos",
+              "Sim"
+            ],
+            [
+              "Texto para voz e sincronização entre aparelhos",
+              "Recursos do plano Pro"
+            ]
+          ]
+        },
+        {
+          "tipo": "p",
+          "texto": "Todo o processamento citado acima acontece no próprio celular. Como não depende de servidor, o app continua funcionando em modo avião, no metrô ou em qualquer lugar sem sinal, desde que o modelo já tenha sido baixado antes."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de usar",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O Off Grid AI é um projeto de terceiros, sem relação com OpenAI, Google ou qualquer outra empresa de IA. A verificação aqui confirma apenas a existência do app, o código aberto e os recursos descritos na documentação oficial."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Modelos maiores pedem mais espaço de armazenamento e mais RAM. Baixe primeiro um modelo pequeno para testar o desempenho do seu aparelho antes de baixar versões maiores."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Se quiser, no próximo guia eu mostro como escolher entre os modelos .gguf disponíveis e importar um arquivo próprio no Off Grid AI.",
+  "fontes": [
+    "https://github.com/off-grid-ai/OGAM",
+    "https://github.com/off-grid-ai/OGAM/releases/latest",
+    "https://apps.apple.com/us/app/off-grid-local-ai/id6759299882",
+    "https://getoffgridai.co/mobile/"
+  ],
+  "verificado_em": "2026-12-22"
+}
