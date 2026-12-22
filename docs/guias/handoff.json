@@ -1,0 +1,144 @@
+{
+  "slug": "handoff",
+  "codigo": "HANDOFF",
+  "titulo": "Claude Code: o documento de handoff para não perder o fio da sessão",
+  "destaque": "Como usar /compact, /clear e um arquivo de handoff para continuar o trabalho sem carregar lixo de contexto",
+  "sub": "O passo a passo oficial de instalação do Claude Code, a diferença real entre /compact e /clear, e como montar um documento de handoff antes de começar uma sessão nova.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Claude Code",
+      "link": "https://code.claude.com/docs/en/quickstart",
+      "para_que": "CLI de agente de IA da Anthropic que roda no terminal, lê o projeto e edita arquivos a partir de comandos em linguagem natural",
+      "preco": "Instalação gratuita; para usar é preciso login com conta Claude (Pro, Max, Ultra, Team ou Enterprise) ou créditos via Claude Console/API"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que uma sessão longa fica mais confusa",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Claude Code compacta a conversa automaticamente antes da janela de contexto encher, mas isso não impede que tarefas antigas e sem relação com o que você está fazendo agora continuem sendo reenviadas em todo turno. Segundo a documentação oficial de boas práticas, isso custa tokens à toa: 'a próxima tarefa não deveria continuar pagando pelo histórico da tarefa anterior'. A recomendação é limpar a conversa com /clear entre tarefas não relacionadas e usar /compact com foco quando a sessão ficar longa."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "A própria documentação avisa que, com a janela de contexto de 1 milhão de tokens dos modelos atuais e a compactação automática, ficar sem espaço é raro. O ganho de limpar a conversa é ter respostas mais focadas e gastar menos tokens, não evitar travamento."
+        }
+      ]
+    },
+    {
+      "titulo": "/compact e /clear: a diferença segundo a documentação oficial",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Comando",
+            "O que faz, segundo a documentação",
+            "Quando a documentação recomenda usar"
+          ],
+          "linhas": [
+            [
+              "/compact [instruções]",
+              "Libera espaço de contexto resumindo a conversa até ali. Aceita instruções opcionais de foco, por exemplo /compact keep the API changes and the test commands",
+              "Na metade de uma tarefa longa, quando você ainda quer continuar com o mesmo histórico"
+            ],
+            [
+              "/clear [nome]",
+              "Começa uma conversa nova com contexto vazio. Dá para nomear a conversa anterior para achá-la depois com /resume. Apelidos: /reset, /new",
+              "Entre tarefas sem relação entre si, ou quando a mesma correção falhou duas vezes seguidas"
+            ]
+          ]
+        },
+        {
+          "tipo": "p",
+          "texto": "A documentação também avisa que /compact é, em si, uma requisição grande, porque precisa ler a conversa inteira para resumir, e isso fica ainda mais caro depois que o cache expira. Por isso, numa sessão muito longa, às vezes compactar de novo não ajuda tanto quanto dar um /clear e escrever um prompt novo que já carregue o que foi aprendido."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar o Claude Code",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Comandos copiados da documentação oficial de instalação (quickstart)."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "macOS, Linux ou WSL",
+          "texto": "curl -fsSL https://claude.ai/install.sh | bash"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Windows (PowerShell)",
+          "texto": "irm https://claude.ai/install.ps1 | iex"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Confirmar que instalou",
+          "texto": "claude --version"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Abrir o Claude Code dentro do seu projeto",
+          "texto": "cd /caminho/do/seu/projeto\nclaude"
+        },
+        {
+          "tipo": "dica",
+          "texto": "No primeiro uso, o Claude Code pede login pelo navegador. É preciso ter uma conta Claude (Pro, Max, Ultra, Team ou Enterprise) ou um acesso via Claude Console."
+        }
+      ]
+    },
+    {
+      "titulo": "O documento de handoff antes de limpar a conversa",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Claude Code não tem um comando oficial chamado '/handoff'. O que existe, documentado, é um padrão parecido: a própria documentação mostra escrever as decisões e a definição do que está pronto em um arquivo, por exemplo SPEC.md, e então 'começar uma sessão nova para construir a partir dele, já que o início fica com contexto limpo e uma definição escrita do que é concluído'. É esse mesmo padrão que o vídeo chama de handoff, aplicado antes de rodar /clear."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Quando a sessão ficar longa ou antes de trocar de tarefa, peça pro Claude escrever um arquivo com o objetivo do projeto, o estado atual, o que deu certo e o que deu errado.",
+            "Salve esse arquivo no repositório, por exemplo HANDOFF.md, para poder referenciá-lo depois.",
+            "Rode /clear nomeando a conversa que está encerrando, por exemplo /clear migracao-oauth, para achá-la de novo depois com /resume.",
+            "Na sessão nova, referencie o arquivo digitando @ seguido do caminho (@HANDOFF.md) para o conteúdo entrar no contexto, e peça pro Claude continuar o trabalho a partir dali."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Exemplo de prompt para gerar o handoff",
+          "texto": "Antes de eu limpar esta conversa, escreva um arquivo HANDOFF.md com:\n1. Objetivo do projeto que estamos construindo\n2. Estado atual (o que já está pronto e o que falta)\n3. Erros que encontramos e como foram resolvidos\n4. Decisões e acertos que não devem ser refeitos\nSeja direto, sem repetir trechos de código inteiros."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Esse prompt é uma sugestão baseada no padrão que a documentação oficial descreve para arquivos como SPEC.md, não um comando pronto do Claude Code. Teste e ajuste as seções conforme o seu projeto."
+        }
+      ]
+    },
+    {
+      "titulo": "Boas práticas para não perder o fio",
+      "blocos": [
+        {
+          "tipo": "dica",
+          "texto": "A documentação recomenda: assista ao primeiro minuto da sessão e, se o Claude já errou a mesma coisa duas vezes, prefira /clear com um prompt novo em vez de corrigir pela terceira vez na mesma conversa."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Use /rename para dar nome a uma sessão de trabalho que dura vários dias, assim dá para retomar depois com claude --resume nome-da-sessao."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Checkpoints e o /rewind cobrem arquivos editados pelas próprias ferramentas do Claude Code na conversa principal; mudanças feitas só por comando de terminal não são restauradas por eles. Isso não substitui o controle de versão do seu projeto."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer ver esse fluxo de handoff aplicado dentro de um projeto de automação de verdade? Comenta HANDOFF aqui embaixo que eu te mando como montar isso no seu projeto.",
+  "fontes": [
+    "https://code.claude.com/docs/en/commands.md",
+    "https://code.claude.com/docs/en/best-practices",
+    "https://code.claude.com/docs/en/quickstart"
+  ],
+  "verificado_em": "2026-12-22"
+}
