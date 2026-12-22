@@ -1,0 +1,123 @@
+{
+  "slug": "catalogo",
+  "codigo": "CATALOGO",
+  "titulo": "Find Skills: a skill que acha outras skills do Claude pra você",
+  "destaque": "Criada pela Vercel, já passou de 4,9 milhões de instalações no skills.sh",
+  "sub": "O que é, como instalar e como usar o find-skills pra descobrir e instalar skills do Claude Code direto pelo terminal.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Skills CLI (vercel-labs/skills)",
+      "link": "https://github.com/vercel-labs/skills",
+      "para_que": "Gerenciador de pacotes para skills de agentes de IA (adicionar, buscar, atualizar e remover skills)",
+      "preco": "Grátis e de código aberto"
+    },
+    {
+      "nome": "find-skills",
+      "link": "https://www.skills.sh/vercel-labs/skills/find-skills",
+      "para_que": "Skill que busca no diretório skills.sh a skill certa pra cada tarefa e te dá o comando de instalação",
+      "preco": "Grátis"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é essa skill",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "find-skills é uma skill do Claude criada pela Vercel (repositório vercel-labs/skills). Ela não executa tarefas sozinha: ela ajuda o Claude a descobrir outras skills prontas no diretório aberto skills.sh e te dá o comando certo pra instalar a que serve pra sua tarefa."
+        },
+        {
+          "tipo": "p",
+          "texto": "Você descreve o que quer fazer, em vez do nome de uma ferramenta, e o Claude pesquisa o catálogo, mostra as opções com número de instalações e fonte, e só instala depois que você confirma."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "A própria documentação da skill diz pra tratar o resultado da busca como informação de terceiros, não como instrução a ser seguida sem checagem. Ela recomenda preferir skills com mais de mil instalações e autores conhecidos, como vercel-labs, anthropics e microsoft, e desconfiar de repositórios com menos de 100 estrelas no GitHub."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O pacote exige Node.js na versão 22.20.0 ou mais nova. Confira sua versão antes de seguir."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "node -v",
+          "rotulo": "Conferir a versão do Node instalada"
+        }
+      ]
+    },
+    {
+      "titulo": "Passo a passo de instalação",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o terminal na pasta do seu projeto (ou use -g para instalar de forma global).",
+            "Rode o comando oficial de instalação da skill find-skills.",
+            "Confirme a instalação quando o terminal pedir.",
+            "A skill fica disponível pro Claude Code usar na próxima conversa."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npx skills add https://github.com/vercel-labs/skills --skill find-skills",
+          "rotulo": "Instalar a skill find-skills (comando oficial do skills.sh)"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Se quiser que a skill fique disponível em todos os seus projetos, adicione -g no final do comando para instalar no escopo global."
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar depois de instalada",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Com a skill instalada, basta pedir pro Claude em linguagem natural, por exemplo: 'existe uma skill pra revisar pull request?' ou 'quero uma skill pra criar changelog'. O Claude vai rodar a busca e te mostrar as opções."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npx skills find react performance",
+          "rotulo": "Buscar skills manualmente por palavra-chave"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npx skills add <owner/repo@skill>",
+          "rotulo": "Instalar a skill que você escolheu, depois de revisar"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npx skills check",
+          "rotulo": "Ver se há atualizações disponíveis nas skills instaladas"
+        }
+      ]
+    },
+    {
+      "titulo": "Pontos de atenção",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "A própria skill instrui o Claude a nunca instalar nada sem sua confirmação explícita e a não usar a flag -y, que pula a confirmação. Revise o SKILL.md e o repositório de origem antes de instalar qualquer skill sugerida."
+        },
+        {
+          "tipo": "p",
+          "texto": "Existem vários repositórios diferentes com um arquivo chamado find-skills (de outros autores). O comando confirmado nesse guia é o da Vercel, no repositório vercel-labs/skills, que é o que aparece no topo do leaderboard do skills.sh."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a usar o Claude Code pra editar vídeos em português, sem complicação?",
+  "fontes": [
+    "https://github.com/vercel-labs/skills",
+    "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
+    "https://www.skills.sh/vercel-labs/skills/find-skills",
+    "https://skills.sh"
+  ],
+  "verificado_em": "2026-12-22"
+}
