@@ -1,0 +1,136 @@
+{
+  "slug": "guia",
+  "codigo": "GUIA",
+  "titulo": "Open Ultron: o assistente de voz grátis que roda no teu PC",
+  "destaque": "Construído em cima do OpenJarvis de Stanford, responde por voz, abre apps, lê e-mails e olha a tua tela",
+  "sub": "O passo a passo real para instalar o Open Ultron no Windows, configurar a chave gratuita de IA e ligar o modo Pilot.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Open Ultron",
+      "link": "https://github.com/codeWithNitish01/OpenUltron",
+      "para_que": "Assistente de voz para PC (Windows) e Android, com modo Pilot que controla o computador por comandos de voz",
+      "preco": "Grátis, código aberto (Apache 2.0)"
+    },
+    {
+      "nome": "OpenJarvis",
+      "link": "https://github.com/open-jarvis/OpenJarvis",
+      "para_que": "Framework de IA pessoal local, desenvolvido no Hazy Research e Scaling Intelligence Lab de Stanford, base sobre a qual o Open Ultron foi construído",
+      "preco": "Grátis, código aberto"
+    },
+    {
+      "nome": "NVIDIA Nemotron (build.nvidia.com)",
+      "link": "https://build.nvidia.com",
+      "para_que": "Chave de API gratuita, com limite de uso, usada como cérebro do Ultron na nuvem",
+      "preco": "Grátis, com limite de requisições"
+    },
+    {
+      "nome": "Ollama",
+      "link": "https://ollama.com/download",
+      "para_que": "Rodar um modelo local no teu PC, para o Ultron funcionar sem internet",
+      "preco": "Grátis"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Open Ultron",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Open Ultron é um assistente de voz gratuito e de código aberto para Windows e Android. Segundo o próprio projeto, você fala e ele responde em voz alta, abre aplicativos, olha agenda e e-mail, e tem um 'modo Pilot' que deixa a IA clicar, rolar a tela e digitar sozinha no teu computador. Ele é construído sobre o OpenJarvis, um framework de IA pessoal local desenvolvido no Hazy Research e no Scaling Intelligence Lab de Stanford."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Como o Open Ultron pede acesso a e-mail, calendário, tela e controle do PC, confirme sempre as permissões e use só em conta de usuário que você controla. Em ações de risco, como pagamentos ou exclusões, o próprio projeto diz que ele pede confirmação antes de agir."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Segundo o README oficial, você precisa de Windows 10/11 (ou Android 11+ no celular), Python 3.11 a 3.13, o gerenciador de pacotes uv, Node.js 22 ou mais novo, e um microfone conectado."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Instale o uv seguindo o guia em docs.astral.sh/uv",
+            "Instale o Node.js 22+ em nodejs.org",
+            "Confirme que o microfone do PC está funcionando"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Instalação (Windows)",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/codeWithNitish01/OpenUltron.git\ncd OpenUltron\nuv sync --extra desktop --extra voice --extra ultron-desktop --extra browser\ncd frontend && npm install && cd ..",
+          "rotulo": "Clonar e instalar dependências"
+        },
+        {
+          "tipo": "p",
+          "texto": "Se você não sabe usar linha de comando, é aqui que entra o 'cola no agente': copie este bloco de código e peça para o Claude Code, Codex ou outro agente de IA rodar esses comandos no teu PC."
+        }
+      ]
+    },
+    {
+      "titulo": "Configurar a chave gratuita",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O README pede para criar um arquivo de configuração em C:\\Users\\<SeuUsuario>\\.openjarvis\\cloud-keys.env com o conteúdo abaixo."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "NVIDIA_API_KEY=nvapi-xxxxxxxx\nOPENROUTER_API_KEY=sk-or-xxxxxxxx\nULTRON_HOME_CITY=SuaCidade\nOMNIROUTE_LOCAL_FALLBACK=qwen3.5:2b",
+          "rotulo": "Arquivo cloud-keys.env"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Crie uma conta grátis em build.nvidia.com",
+            "Procure por 'Nemotron' e clique em 'Get API Key' (a chave começa com nvapi-)",
+            "Opcional: crie uma chave grátis em openrouter.ai, na seção Keys (começa com sk-or-)",
+            "Cole as chaves no arquivo cloud-keys.env"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Rodar offline e ligar o Ultron",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Para usar sem internet, o projeto recomenda instalar o Ollama e baixar um modelo local de apoio."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "ollama pull qwen3.5:2b",
+          "rotulo": "Baixar modelo local (opcional, para rodar offline)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": ".venv\\Scripts\\pythonw.exe -m ultron.ultron_desktop --open",
+          "rotulo": "Ligar o Ultron manualmente (ou dê dois cliques em Start Ultron.cmd)"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Depois de ligar, teste com a palavra de ativação: 'Ultron, qual a previsão do tempo?' ou 'Ultron, modo pilot. Abre a calculadora e soma 12 com 30.' segundo os exemplos do próprio README."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer usar o Claude Code para editar vídeos também? O curso mostra como pedir em português e a IA fazer tudo.",
+  "fontes": [
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/README.md",
+    "https://github.com/open-jarvis/OpenJarvis",
+    "https://open-jarvis.github.io/OpenJarvis/",
+    "https://build.nvidia.com",
+    "https://ollama.com/download"
+  ],
+  "verificado_em": "2026-12-23"
+}
