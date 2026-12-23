@@ -1,0 +1,131 @@
+{
+  "slug": "diretor",
+  "codigo": "DIRETOR",
+  "titulo": "Wan2.2: a IA de vídeo grátis da Alibaba que roda no seu computador",
+  "destaque": "Modelo aberto, sem mensalidade, com versão que cabe numa RTX 4090",
+  "sub": "O que é o Wan2.2, como baixar e rodar no seu PC, e por que a parte de \"conectar ao Claude como diretor de cinema\" ainda não tem confirmação oficial.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Wan2.2",
+      "link": "https://github.com/Wan-Video/Wan2.2",
+      "para_que": "Gerar vídeo a partir de texto ou imagem (texto-para-vídeo e imagem-para-vídeo), com controle de câmera, iluminação e movimento no prompt",
+      "preco": "Gratuito, código aberto, licença Apache 2.0"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Wan2.2",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Wan2.2 é um modelo de geração de vídeo da Alibaba, aberto e gratuito, publicado no GitHub pela organização Wan-Video. No repositório oficial ele soma mais de 20 mil estrelas e usa licença Apache 2.0, o que confirma a parte do vídeo sobre ser código aberto e ter muitas estrelas. A diferença para ferramentas pagas por assinatura é que aqui o modelo roda no seu próprio computador, sem cobrar por geração."
+        },
+        {
+          "tipo": "p",
+          "texto": "O projeto oferece variantes diferentes: texto-para-vídeo (T2V), imagem-para-vídeo (I2V), um modelo híbrido (TI2V) e um modelo de fala-para-vídeo (S2V). A documentação oficial também confirma que o Wan2.2 já foi integrado ao ComfyUI, que é a forma mais prática de usar sem mexer em linha de comando."
+        }
+      ]
+    },
+    {
+      "titulo": "O que seu computador precisa ter",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Modelo",
+            "Resolução",
+            "GPU mínima (segundo o repositório)"
+          ],
+          "linhas": [
+            [
+              "TI2V-5B",
+              "720p",
+              "24 GB de VRAM, ex.: RTX 4090"
+            ],
+            [
+              "T2V-A14B / I2V-A14B",
+              "480p e 720p",
+              "80 GB de VRAM em GPU única (precisa de várias GPUs ou nuvem na prática)"
+            ],
+            [
+              "S2V-14B",
+              "480p e 720p",
+              "Mesma faixa dos modelos de 14B"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Os modelos de 14B pedem 80 GB de VRAM numa única placa, o que não existe em computador doméstico comum. Para rodar \"no seu computador\" de verdade, como diz o vídeo, o caminho realista para quem tem uma GPU boa (como RTX 4090) é o modelo TI2V-5B."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo a passo: instalar e baixar o modelo",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "rotulo": "1. Clonar o repositório",
+          "texto": "git clone https://github.com/Wan-Video/Wan2.2.git\ncd Wan2.2"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "2. Instalar as dependências (precisa de torch >= 2.4.0)",
+          "texto": "pip install -r requirements.txt"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "3. Baixar os pesos do modelo (exemplo com o TI2V-5B, usando Hugging Face)",
+          "texto": "huggingface-cli download Wan-AI/Wan2.2-TI2V-5B --local-dir ./Wan2.2-TI2V-5B"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Alternativa: baixar pelo ModelScope",
+          "texto": "modelscope download Wan-AI/Wan2.2-TI2V-5B --local_dir ./Wan2.2-TI2V-5B"
+        }
+      ]
+    },
+    {
+      "titulo": "Como gerar seu primeiro vídeo",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Confirme que o ambiente Python tem torch 2.4.0 ou mais novo instalado.",
+            "Garanta que a pasta do modelo baixado está no mesmo diretório do repositório.",
+            "Rode o comando de geração indicando a tarefa, o tamanho e o prompt em texto.",
+            "O vídeo é salvo na pasta do projeto depois de processar."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Gerar vídeo a partir de texto (exemplo do repositório, adaptado para o modelo T2V-A14B)",
+          "texto": "python generate.py --task t2v-A14B --size 1280*720 --ckpt_dir ./Wan2.2-T2V-A14B --offload_model True --convert_model_dtype --prompt \"Descreva aqui a cena, o ângulo de câmera e a iluminação\""
+        },
+        {
+          "tipo": "dica",
+          "texto": "Quanto mais você descrever no prompt sobre ângulo de câmera, tipo de luz e movimento, mais controle você tem sobre o resultado. É esse detalhe no texto que substitui um \"diretor\" manual."
+        }
+      ]
+    },
+    {
+      "titulo": "E a parte de conectar ao Claude como diretor de cinema?",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A promessa do vídeo original é que o Wan2.2 pode ser ligado ao Claude para que ele escolha sozinho ângulos, cenas, iluminação e movimentos. Procurei essa funcionalidade na documentação oficial do repositório Wan-Video/Wan2.2 e não encontrei nenhuma menção a integração com Claude ou com o protocolo MCP (Model Context Protocol) feita pela própria Alibaba ou pela Wan-Video."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Existem servidores MCP de terceiros que conectam modelos da família Wan a assistentes como Claude, mas eles não são mantidos pela Wan-Video nem pela Alibaba, e por isso não entram neste guia como comando oficial. Essa parte específica do vídeo fica como dúvida em aberto."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer transformar vídeos gerados por IA em cortes prontos para redes sociais sem precisar editar na mão? O curso mostra como usar o Claude Code para editar em português.",
+  "fontes": [
+    "https://github.com/Wan-Video/Wan2.2"
+  ],
+  "verificado_em": "2026-12-23"
+}
