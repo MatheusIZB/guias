@@ -1,0 +1,209 @@
+{
+  "slug": "plugins",
+  "codigo": "PLUGINS",
+  "titulo": "Google: os 4 plugins grátis para o Claude Code que deu para confirmar",
+  "destaque": "Comandos oficiais de instalação de cada um, direto da fonte",
+  "sub": "O vídeo promete 20 plugins. Fomos atrás das fontes oficiais e confirmamos 4 deles: EGM, Stitch Skills, Workspace CLI e Agent Skills. Aqui vai o link, o comando real e como usar cada um.",
+  "tempo_leitura_min": 6,
+  "ferramentas": [
+    {
+      "nome": "EGM (Elephant-Goldfish Model)",
+      "link": "https://github.com/google/elephant-goldfish-model",
+      "para_que": "Separa quem escreve o plano (agente com memória do projeto) de quem revisa (agente sem contexto nenhum), para pegar furos antes do código ser escrito",
+      "preco": "Grátis (licença Apache 2.0)"
+    },
+    {
+      "nome": "Stitch Skills",
+      "link": "https://github.com/google-labs-code/stitch-skills",
+      "para_que": "Transforma prompt em tela de interface desenhada no Google Stitch, e depois converte isso em código (React, React Native, etc.)",
+      "preco": "Grátis para instalar; precisa de chave de API do Stitch, que tem limites de uso próprios"
+    },
+    {
+      "nome": "Google Workspace CLI (gwscli)",
+      "link": "https://developers.google.com/workspace/guides/workspace-cli",
+      "para_que": "Conecta o agente de IA ao Gmail, Drive, Docs e Calendar para ele ler e agir na sua conta Google",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Agent Skills",
+      "link": "https://github.com/addyosmani/agent-skills",
+      "para_que": "Conjunto de 26 fluxos que cobrem definir, planejar, construir, testar, revisar e lançar código, ativando a skill certa em cada etapa",
+      "preco": "Grátis"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que cada plugin resolve",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O vídeo original fala em 20 plugins do Google para o Claude Code, mas só deu quatro tempo de tela. Fomos nos repositórios oficiais de cada um para confirmar que existem de verdade e pegar os comandos certos, sem inventar nada."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Plugin",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "EGM",
+              "Revisa o plano do código com um agente sem memória da conversa, antes de qualquer linha ser escrita"
+            ],
+            [
+              "Stitch Skills",
+              "Gera telas de interface a partir de texto e converte em componentes de código"
+            ],
+            [
+              "Workspace CLI",
+              "Dá ao agente acesso ao Gmail, Drive, Docs e Calendar"
+            ],
+            [
+              "Agent Skills",
+              "Guia o agente pelas etapas de definir, planejar, construir, testar, revisar e lançar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "EGM: revisão de código com agente \"sem memória\"",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O EGM separa duas funções. Um agente com histórico completo do projeto (o elefante) escreve a especificação. Outro agente, sem nenhum histórico da conversa (o peixinho dourado), revisa essa especificação do zero, sem o viés de quem já viu tudo o que foi decidido antes. A ideia é pegar problema de design antes de virar código."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar no Claude Code",
+          "texto": "claude plugin marketplace add google/elephant-goldfish-model\nclaude plugin install egm@egm"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Digite /egm para deixar o próprio EGM escolher o fluxo certo para a sua tarefa",
+            "/egm-brainstorm para explorar ideias e escrever um resumo do problema",
+            "/egm-draft para transformar esse resumo em um documento de design",
+            "/egm-review para revisar o design com agentes que nunca viram a conversa",
+            "/egm-lite para correções pequenas, quando não vale a pena o fluxo todo"
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "No Claude Code os comandos levam o prefixo do plugin: é /egm:egm-brainstorm, não /egm-brainstorm."
+        }
+      ]
+    },
+    {
+      "titulo": "Stitch Skills: prompt vira tela pronta",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Stitch Skills é uma biblioteca de skills, mantida pelo Google Labs, que conecta o agente ao servidor MCP do Stitch (ferramenta do Google para gerar design de interface a partir de texto). Com isso o agente consegue pedir telas novas, extrair o sistema de design de um app já pronto e converter tudo isso em código."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Antes de instalar, é preciso ter uma chave de API do Stitch, obtida em stitch.withgoogle.com, e configurar o servidor MCP no seu agente. Sem isso as skills não funcionam."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar as skills (qualquer agente compatível)",
+          "texto": "npx skills add google-labs-code/stitch-skills --skill '*'"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar como plugin",
+          "texto": "npx plugins add google-labs-code/stitch-skills"
+        }
+      ]
+    },
+    {
+      "titulo": "Workspace CLI: o agente usando Gmail, Drive, Docs e Calendar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O gwscli é o cliente oficial do Google que conecta agentes como o Claude Code ao Gmail, Drive, Docs, Calendar e outros serviços do Workspace. Ele descobre os comandos disponíveis em tempo real, então o agente consegue agir sem comando pré-programado para cada ação."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar (Linux/macOS)",
+          "texto": "curl -fsSL https://dl.google.com/workspace-cli/install.sh | bash"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar (Windows, PowerShell)",
+          "texto": "iex ((New-Object Net.WebClient).DownloadString('https://dl.google.com/workspace-cli/install.ps1'))"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Autenticar com sua conta Google",
+          "texto": "gwscli auth setup\ngwscli auth login gmail drive"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar as skills para o Claude Code",
+          "texto": "gwscli skills install --dir ~/.claude/skills"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Isso dá ao agente acesso real à sua conta Google. Revise as permissões pedidas na autenticação (o comando auth login aceita escopos específicos, por exemplo gmail e drive) e não libere mais acesso do que precisa."
+        }
+      ]
+    },
+    {
+      "titulo": "Agent Skills: cobrindo todo o ciclo de desenvolvimento",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Agent Skills é um conjunto de 26 fluxos criado por Addy Osmani, que foi diretor de engenharia no Google e hoje trabalha com Claude Code na Anthropic. O pacote organiza o desenvolvimento em seis fases: Definir, Planejar, Construir, Verificar, Revisar e Lançar, cada uma com sua própria skill."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar todas as skills (qualquer agente)",
+          "texto": "npx skills add addyosmani/agent-skills"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar no Claude Code",
+          "texto": "/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "/spec para definir o que vai ser construído",
+            "/plan para planejar a implementação",
+            "/build para construir, com verificação por testes a cada etapa",
+            "/test, /review e /ship para verificar, revisar e lançar"
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Além dos comandos manuais, as skills também disparam sozinhas pelo contexto: pedir uma API aciona a skill de design de API, pedir uma tela de interface aciona a skill de engenharia de front-end."
+        }
+      ]
+    },
+    {
+      "titulo": "Sobre a lista completa de 20",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "Confirmamos a existência e os comandos oficiais desses 4 plugins. Não encontramos, nas fontes oficiais, uma lista única do Google reunindo exatamente 20 plugins, nem a afirmação de que engenheiros do Google usam o EGM todos os dias — essa frase veio do vídeo original, não da documentação do projeto."
+        },
+        {
+          "tipo": "p",
+          "texto": "Stitch Skills está sob a organização Google Labs Code, que o próprio repositório descreve como projeto experimental, sem o mesmo suporte de um produto oficial do Google. O gwscli, por outro lado, é documentado nas páginas oficiais de desenvolvedores do Google Workspace."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Se você quer automatizar tarefas do dia a dia com IA sem complicação, comenta PLUGINS no vídeo para receber a lista completa.",
+  "fontes": [
+    "https://github.com/google/elephant-goldfish-model",
+    "https://github.com/google/elephant-goldfish-model/blob/main/docs/claude.md",
+    "https://github.com/google-labs-code/stitch-skills",
+    "https://developers.google.com/workspace/guides/workspace-cli",
+    "https://github.com/googleworkspace/cli",
+    "https://github.com/addyosmani/agent-skills"
+  ],
+  "verificado_em": "2026-12-24"
+}
