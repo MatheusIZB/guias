@@ -1,0 +1,155 @@
+{
+  "slug": "novela",
+  "codigo": "NOVELA",
+  "titulo": "OpenMontage: a ferramenta que transforma uma frase em novela pronta",
+  "destaque": "Estúdio de código aberto com modo agente que gera roteiro, personagens, storyboard e episódios a partir de uma única frase",
+  "sub": "O que é o OpenMontage Drama Studio, como instalar com Docker, como ligar o modo agente e a pipeline de série de drama, e o que é pago nesse processo.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "OpenMontage Drama Studio",
+      "link": "https://github.com/charliewwdev/OpenMontage",
+      "para_que": "Estúdio autohospedável que vai de uma ideia em uma linha até roteiro, personagens, cenas, storyboard, voz e edição de um episódio",
+      "preco": "Código aberto e grátis (licença AGPL-3.0). Rodar exige seus próprios acessos a modelos de texto, imagem e vídeo, alguns pagos"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o OpenMontage",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O OpenMontage Drama Studio é um projeto de código aberto no GitHub que descreve a si mesmo como um estúdio de IA para dramas curtos, vídeos curtos e anúncios de produto, com o lema de ir de uma ideia em uma linha até script, elenco, storyboard, vídeo, voz e edição, de forma autohospedada."
+        },
+        {
+          "tipo": "p",
+          "texto": "Ele tem uma interface web organizada em sete etapas (Workshop) e um Creation Agent que pode tocar o processo inteiro sozinho a partir de uma frase, parecido com o que aparece no vídeo quando se escreve uma linha e a IA entrega roteiro, personagens e storyboard prontos."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalação com Docker",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Tenha Docker e Docker Compose instalados na sua máquina",
+            "Copie o arquivo de ambiente de exemplo para .env",
+            "Suba os containers do estúdio (app, PostgreSQL, Redis e MinIO)",
+            "Acesse o estúdio no navegador e clique em Demo para começar"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Copiar arquivo de configuração",
+          "texto": "cp studio/.env.example .env"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Subir o estúdio com Docker Compose",
+          "texto": "docker compose -f docker-compose.studio.yml up --build"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Endereço do estúdio depois de subir",
+          "texto": "http://localhost:8787"
+        }
+      ]
+    },
+    {
+      "titulo": "Instalação para desenvolvimento local",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Essa opção é para quem quer rodar o backend e o frontend separados, sem Docker, segundo o próprio repositório."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Backend",
+          "texto": "cp studio/.env.example studio/.env\ncd studio/server && pip install -r requirements.txt\nuvicorn app:app --host 0.0.0.0 --port 8787"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Frontend",
+          "texto": "cd studio && npm install && npm run dev"
+        }
+      ]
+    },
+    {
+      "titulo": "Modo agente e a pipeline de série de drama",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Dentro do repositório existe um guia próprio para o modo agente (AGENT_GUIDE.md), que explica que o agente lê um manifesto de pipeline, usa um conjunto de habilidades em camadas (tools, skills e conhecimento por provedor) e segue por etapas: pesquisa, proposta, roteiro, planejamento de cenas, geração de ativos, edição e composição, com pontos de checkpoint para revisão humana."
+        },
+        {
+          "tipo": "p",
+          "texto": "Existe uma pipeline chamada short-drama, descrita no próprio projeto como voltada a drama curto, e que gera automaticamente diálogo, bíblia de personagens, storyboard e a lista de planos de cada cena, partindo de um pedido simples como transformar uma ideia em série vertical de episódios."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Etapa do Workshop",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "Script",
+              "Define gênero, proporção de tela, estilo visual e sinopse"
+            ],
+            [
+              "Personagens",
+              "Cria arte, histórico e redesenhos do elenco"
+            ],
+            [
+              "Cenas",
+              "Define espaço e iluminação de cada locação"
+            ],
+            [
+              "Adereços",
+              "Define os objetos e materiais da cena"
+            ],
+            [
+              "Storyboard",
+              "Quebra os planos com IA e gera os quadros"
+            ],
+            [
+              "Voz",
+              "Gera narração e diálogo em áudio"
+            ],
+            [
+              "Edição",
+              "Monta a timeline e exporta o episódio"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "O que é gratuito e o que é pago",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O estúdio em si é de código aberto e grátis, mas para gerar imagem e vídeo de verdade é preciso uma chave de um provedor de modelo de texto (DeepSeek, OpenAI, Claude ou similar) e, para vídeo, o próprio projeto cita o Seedance via Volcengine Ark como uma API paga de terceiros, ou rodar um ComfyUI próprio."
+        },
+        {
+          "tipo": "dica",
+          "texto": "A narração em voz (TTS) usa por padrão o edge-tts, que não exige chave paga, segundo a documentação de self-hosting do projeto."
+        },
+        {
+          "tipo": "p",
+          "texto": "Instalar e configurar esse tipo de estúdio exige conhecimento técnico de Docker, variáveis de ambiente e chaves de API. Não é um aplicativo de um clique para quem nunca mexeu com isso."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer entender como usar ferramentas assim para criar vídeos de verdade, com comando em português? O curso de edição com Claude Code ensina esse tipo de fluxo passo a passo.",
+  "fontes": [
+    "https://github.com/charliewwdev/OpenMontage",
+    "https://raw.githubusercontent.com/charliewwdev/OpenMontage/main/README.md",
+    "https://raw.githubusercontent.com/charliewwdev/OpenMontage/main/AGENT_GUIDE.md",
+    "https://github.com/charliewwdev/OpenMontage/blob/main/docs/SELF_HOSTING.md",
+    "https://openmontage.dtok.io/"
+  ],
+  "verificado_em": "2026-12-24"
+}
