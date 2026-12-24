@@ -1,0 +1,258 @@
+{
+  "slug": "mundos",
+  "codigo": "MUNDOS",
+  "titulo": "Os 5 plugins grátis para o Claude construir mundos 3D",
+  "destaque": "Captura de cena a partir de fotos, controle do Blender, geração de modelos, esqueleto automático e texturas prontas, tudo com código aberto",
+  "sub": "Os links oficiais, os comandos reais e os avisos de hardware dos cinco projetos que, juntos, deixam o Claude montar uma cena 3D do começo ao fim.",
+  "tempo_leitura_min": 7,
+  "ferramentas": [
+    {
+      "nome": "MapAnything (Meta)",
+      "link": "https://github.com/facebookresearch/map-anything",
+      "para_que": "Transforma fotos ou quadros de vídeo em uma reconstrução 3D métrica da cena",
+      "preco": "Grátis, código em Apache 2.0; pesos do modelo em CC-BY-NC 4.0 (padrão) ou Apache 2.0 (variante liberada para uso comercial)"
+    },
+    {
+      "nome": "Blender MCP (mcp-for-blender)",
+      "link": "https://github.com/ahujasid/mcp-for-blender",
+      "para_que": "Conecta o Claude ao Blender para criar, editar e renderizar cenas por comando de texto",
+      "preco": "Grátis, GPL-3.0 nas versões atuais (versões antigas eram MIT)"
+    },
+    {
+      "nome": "Hunyuan3D-2.1 (Tencent)",
+      "link": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+      "para_que": "Gera um modelo 3D com textura PBR a partir de uma única foto",
+      "preco": "Grátis para uso sob a licença comunitária da Tencent, com restrição para empresas acima de certo porte e para algumas regiões"
+    },
+    {
+      "nome": "UniRig",
+      "link": "https://github.com/VAST-AI-Research/UniRig",
+      "para_que": "Cria esqueleto e pesos de skinning automaticamente em qualquer modelo 3D",
+      "preco": "Grátis, MIT License"
+    },
+    {
+      "nome": "Poly Haven",
+      "link": "https://polyhaven.com/",
+      "para_que": "Biblioteca de texturas, HDRIs e modelos 3D prontos, usada como acabamento final da cena",
+      "preco": "Grátis, assets em CC0; o add-on completo de Blender é pago (Patreon ou Superhive), mas existe uma versão gratuita reduzida dentro do Blender"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que cada plugin resolve na cadeia",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Nenhum desses cinco projetos sozinho constrói um mundo 3D inteiro. Eles resolvem uma etapa cada e o Claude é quem decide o que chamar e quando, agindo como o operador que você normalmente teria que ser dentro do Blender."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Etapa",
+            "Ferramenta",
+            "Entrada",
+            "Saída"
+          ],
+          "linhas": [
+            [
+              "Captura da cena",
+              "MapAnything",
+              "Fotos ou vídeo",
+              "Nuvem de pontos / malha 3D métrica"
+            ],
+            [
+              "Controle do Blender",
+              "Blender MCP",
+              "Comando de texto",
+              "Ações dentro do Blender"
+            ],
+            [
+              "Geração de modelo",
+              "Hunyuan3D-2.1",
+              "Uma foto",
+              "Modelo 3D com textura"
+            ],
+            [
+              "Esqueleto e animação",
+              "UniRig",
+              "Modelo 3D (glb/fbx)",
+              "Esqueleto + pesos de skinning"
+            ],
+            [
+              "Acabamento",
+              "Poly Haven",
+              "Biblioteca pronta",
+              "Texturas, HDRIs e materiais"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "São projetos de pesquisa e de código aberto, não um aplicativo único com botão instalar. MapAnything, Hunyuan3D-2.1 e UniRig pedem Python, ambiente conda e, para resultado rápido, uma GPU NVIDIA. Sem GPU dá para rodar mais devagar ou usar as demos web quando disponíveis."
+        }
+      ]
+    },
+    {
+      "titulo": "MapAnything: fotos ou vídeo viram cena 3D",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O MapAnything é da Meta e aceita duas ou mais fotos, ou quadros extraídos de um vídeo, e devolve a geometria 3D da cena em escala métrica. É o ponto de partida: a base sobre a qual o resto é construído."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Clonar e preparar o ambiente",
+          "texto": "git clone https://github.com/facebookresearch/map-anything.git\ncd map-anything\n\nconda create -n mapanything python=3.12 -y\nconda activate mapanything"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar",
+          "texto": "pip install -e .\n# para instalar todas as dependências opcionais\npip install -e \".[all]\""
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar a demo com interface (Gradio)",
+          "texto": "pip install -e \".[gradio]\"\npython scripts/gradio_app.py"
+        },
+        {
+          "tipo": "dica",
+          "texto": "O repositório oficial também mostra como chamar o modelo direto em Python com model = MapAnything.from_pretrained(\"facebook/map-anything\"), para quem prefere escrever o script em vez de usar a interface."
+        }
+      ]
+    },
+    {
+      "titulo": "Blender MCP: o Claude pilota o Blender",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Blender MCP é um plugin comunitário, não oficial da Blender Foundation, que abre um servidor dentro do Blender para receber comandos de um assistente de IA. O projeto foi renomeado de blender-mcp para mcp-for-blender, mas as configurações antigas continuam funcionando."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar (Mac/Linux)",
+          "texto": "curl -LsSf https://www.mcp-for-blender.com/install.sh | sh"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar (Windows, PowerShell)",
+          "texto": "irm https://www.mcp-for-blender.com/install.ps1 | iex"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar só o addon do Blender manualmente",
+          "texto": "uvx mcp-for-blender install-addon"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Registrar no Claude Desktop (claude_desktop_config.json)",
+          "texto": "{\n    \"mcpServers\": {\n        \"blender\": {\n            \"command\": \"uvx\",\n            \"args\": [\"mcp-for-blender\"]\n        }\n    }\n}"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o Blender e vá em Edit > Preferences > Add-ons.",
+            "Ative o addon chamado Interface: MCP for Blender.",
+            "Reinicie o Claude Desktop para carregar o servidor configurado.",
+            "Peça ao Claude para criar ou editar algo na cena e confira se o Blender responde."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Hunyuan3D-2.1: uma foto vira modelo 3D",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Hunyuan3D-2.1 é da Tencent e transforma uma única imagem em um modelo 3D com textura PBR (a mesma técnica de material realista usada por artistas 3D profissionais)."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Clonar e instalar dependências",
+          "texto": "git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1.git\ncd Hunyuan3D-2.1\n\npython -m pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124\npython -m pip install -r requirements.txt"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Abrir a interface (Gradio), com opção de pouca VRAM",
+          "texto": "python3 gradio_app.py --model_path tencent/Hunyuan3D-2.1 --low_vram_mode"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O próprio repositório indica cerca de 10 GB de VRAM só para a forma e até 29 GB para o pipeline completo com textura. É uso pesado de GPU. A licença também é a licença comunitária da Tencent, com restrições específicas de uso comercial e regional descritas no arquivo LICENSE do repositório."
+        }
+      ]
+    },
+    {
+      "titulo": "UniRig: esqueleto automático para animar",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O UniRig, do VAST AI Research, apresentado no SIGGRAPH 2025, recebe um modelo 3D (humano, animal ou objeto) e gera sozinho o esqueleto e os pesos de skinning necessários para posar e animar."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Clonar e preparar o ambiente",
+          "texto": "git clone https://github.com/VAST-AI-Research/UniRig\ncd UniRig\n\nconda create -n UniRig python=3.11\nconda activate UniRig\n\npython -m pip install torch torchvision\npython -m pip install -r requirements.txt"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Gerar esqueleto, pesos de skinning e juntar tudo",
+          "texto": "bash launch/inference/generate_skeleton.sh --input examples/giraffe.glb --output results/skeleton.fbx\nbash launch/inference/generate_skin.sh --input results/skeleton.fbx --output results/rigged.fbx\nbash launch/inference/merge.sh --source results/skeleton.fbx --target examples/giraffe.glb --output final.glb"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O repositório pede GPU NVIDIA com no mínimo 8 GB de memória para rodar a inferência."
+        }
+      ]
+    },
+    {
+      "titulo": "Poly Haven: o acabamento final",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O Poly Haven é uma biblioteca pública de texturas, HDRIs (iluminação de ambiente) e modelos 3D, todos em CC0, sem necessidade de login para baixar direto do site."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Opção",
+            "O que dá",
+            "Preço"
+          ],
+          "linhas": [
+            [
+              "Download direto no site",
+              "Qualquer textura, HDRI ou modelo, em vários formatos e resoluções",
+              "Grátis, CC0"
+            ],
+            [
+              "Poly Haven Lite (dentro do Blender)",
+              "Acesso a parte do acervo direto na aba de assets do Blender",
+              "Grátis"
+            ],
+            [
+              "Poly Haven Asset Browser (addon completo)",
+              "Acervo completo mais ferramentas de troca de resolução, LOD e escala",
+              "Pago, Patreon (US$ 5/mês) ou compra única no Superhive"
+            ]
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Para começar sem pagar nada, use o download direto pelo site ou ative a extensão Poly Haven Lite pelo próprio menu de extensões do Blender."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Esses cinco projetos pedem terminal, Python e, na maioria dos casos, uma GPU razoável. Se você quer aprender a dar esse tipo de comando em português, sem travar no meio do caminho, o curso de edição de vídeo com Claude Code mostra como pedir tarefas assim passo a passo.",
+  "fontes": [
+    "https://github.com/facebookresearch/map-anything",
+    "https://github.com/facebookresearch/map-anything/blob/main/README.md",
+    "https://github.com/ahujasid/mcp-for-blender",
+    "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+    "https://github.com/VAST-AI-Research/UniRig",
+    "https://polyhaven.com/",
+    "https://extensions.blender.org/asset-libraries/poly-haven/",
+    "https://github.com/Poly-Haven/polyhavenassets"
+  ],
+  "verificado_em": "2026-12-24"
+}
