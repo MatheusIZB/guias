@@ -1,0 +1,148 @@
+{
+  "slug": "chave",
+  "codigo": "CHAVE",
+  "titulo": "Nemotron 3 Ultra grátis: a chave da NVIDIA no OpenCode",
+  "destaque": "Um modelo de IA aberto da NVIDIA, com 1 milhão de tokens de contexto, liberado de graça para programar dentro do OpenCode",
+  "sub": "Como gerar a chave em build.nvidia.com, instalar o OpenCode no terminal e ligar os dois para programar sem assinatura.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "NVIDIA Nemotron 3 Ultra",
+      "link": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+      "para_que": "Modelo de IA aberto da NVIDIA, arquitetura híbrida Mamba-Transformer MoE, com até 1 milhão de tokens de contexto, voltado para raciocínio de agente, código e planejamento",
+      "preco": "Acesso gratuito por chave de API, sob os NVIDIA API Trial Terms of Service"
+    },
+    {
+      "nome": "OpenCode",
+      "link": "https://opencode.ai",
+      "para_que": "Agente de código que roda no terminal do seu computador e se conecta a vários provedores de IA, incluindo a NVIDIA",
+      "preco": "Gratuito e de código aberto"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é cada peça",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Nemotron 3 Ultra é um modelo de IA aberto da NVIDIA. Segundo a página oficial do modelo, ele usa uma arquitetura híbrida Mamba-Transformer com mistura de especialistas (MoE) e aceita até 1 milhão de tokens de contexto, o que permite colocar um projeto inteiro de código dentro de uma única conversa."
+        },
+        {
+          "tipo": "p",
+          "texto": "OpenCode é um programa de código aberto que roda no terminal e funciona como um agente de código: ele lê sua pasta de projeto, planeja, escreve, testa e corrige o código sozinho, de forma parecida com outras ferramentas de agente, mas sem depender de uma assinatura fixa."
+        },
+        {
+          "tipo": "p",
+          "texto": "A ideia do vídeo é usar a chave gratuita da NVIDIA como o motor de IA dentro do OpenCode."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 1: gerar a chave na NVIDIA",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse build.nvidia.com e entre com sua conta (ou crie uma, usando seu e-mail).",
+            "Abra a página do modelo Nemotron 3 Ultra.",
+            "Gere sua chave de API. Ela é pessoal e fica vinculada à sua conta.",
+            "Guarde essa chave, ela será usada dentro do OpenCode no passo seguinte."
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O uso gratuito do modelo segue os NVIDIA API Trial Terms of Service, ou seja, é um acesso de avaliação, com limites de uso definidos pela NVIDIA, e não uma licença comercial irrestrita."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 2: instalar o OpenCode",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "curl -fsSL https://opencode.ai/v2/install | bash",
+          "rotulo": "Instalar via curl (macOS/Linux)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "npm install -g @opencode/cli",
+          "rotulo": "Instalar via npm"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "brew install anomalyco/tap/opencode-v2",
+          "rotulo": "Instalar via Homebrew (macOS/Linux)"
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Método",
+            "Sistema recomendado",
+            "Requisito"
+          ],
+          "linhas": [
+            [
+              "curl",
+              "macOS e Linux",
+              "Acesso ao terminal com bash"
+            ],
+            [
+              "npm",
+              "Qualquer sistema com Node.js",
+              "Node.js instalado"
+            ],
+            [
+              "Homebrew",
+              "macOS e Linux",
+              "Homebrew instalado"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 3: ligar a chave da NVIDIA dentro do OpenCode",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o terminal e digite opencode para iniciar o programa.",
+            "Dentro do OpenCode, rode o comando /connect.",
+            "Escolha o provedor NVIDIA na lista e cole a chave de API que você gerou em build.nvidia.com.",
+            "Rode o comando /models e selecione o modelo Nemotron 3 Ultra para usá-lo nas suas tarefas de código."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "/connect\n/models",
+          "rotulo": "Comandos dentro do OpenCode"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Segundo a documentação oficial do OpenCode, o fluxo /connect pede o provedor e a credencial, e guarda isso localmente para as próximas sessões, então você não precisa colar a chave toda vez que abrir o programa."
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar no dia a dia",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Com o modelo selecionado, basta descrever a tarefa em português normal dentro do OpenCode, por exemplo pedir o código de uma página de loja. O agente planeja os passos, escreve os arquivos, roda testes e ajusta o que falhar, tudo dentro da pasta do seu projeto."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Não há garantia de que o Nemotron 3 Ultra entrega resultado igual ou melhor do que modelos pagos como o Claude. O que muda aqui é o custo: você testa uma tarefa real sem pagar assinatura."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Se você quer testar outras ferramentas gratuitas de IA e automação, o Matheus mostra mais passo a passo como esse nos próximos vídeos.",
+  "fontes": [
+    "https://opencode.ai",
+    "https://opencode.ai/docs/",
+    "https://opencode.ai/docs/providers/",
+    "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "verificado_em": "2026-12-24"
+}
