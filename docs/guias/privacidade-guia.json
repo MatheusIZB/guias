@@ -1,0 +1,154 @@
+{
+  "slug": "privacidade-guia",
+  "codigo": "PRIVACIDADE",
+  "titulo": "Como pedir pro Claude apagar seus dados pessoais da internet",
+  "destaque": "Com o conector do Chrome, o Claude encontra sites de busca de pessoas com seus dados e envia o pedido de remoção por você",
+  "sub": "O passo a passo pra instalar o Claude in Chrome, ligar o conector no Claude e os quatro comandos pra achar, remover e monitorar suas informações em sites de corretores de dados.",
+  "tempo_leitura_min": 5,
+  "ferramentas": [
+    {
+      "nome": "Claude",
+      "link": "https://claude.ai",
+      "para_que": "Chat onde você escreve os comandos que pedem a busca dos seus dados, o rascunho dos pedidos de remoção e o monitoramento semanal",
+      "preco": "Tem versão gratuita, mas o uso de conectores (como o Chrome) exige plano pago: Pro, Max, Ultra, Team ou Enterprise"
+    },
+    {
+      "nome": "Claude in Chrome",
+      "link": "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn",
+      "para_que": "Extensão oficial da Anthropic que deixa o Claude ler, clicar e navegar nos sites em seu nome, usada para entrar nos sites de dados e enviar o pedido de remoção",
+      "preco": "A extensão é grátis para instalar, mas só funciona com um plano pago da Claude"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Claude in Chrome",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Claude in Chrome é a extensão oficial da Anthropic para o navegador Google Chrome. Ela aparece dentro do Claude como um conector: quando você liga esse conector, o Claude passa a conseguir abrir sites, ler o conteúdo da página e clicar em botões por conta própria, sempre dentro do próprio Chrome que você já usa."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Segundo a própria Anthropic, o Claude in Chrome está disponível só nos planos pagos: Pro, Max, Ultra, Team e Enterprise. Quem usa a conta gratuita do Claude não consegue ligar esse conector."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Tenha o navegador Google Chrome instalado (a extensão não funciona em outros navegadores baseados em Chromium para o painel lateral)",
+            "Tenha uma conta Claude em um dos planos pagos citados acima",
+            "Feche abas com informações sensíveis antes de deixar o Claude navegar, já que ele tira prints da aba ativa para entender a página"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Passo a passo: instalar e conectar",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn",
+          "rotulo": "Link oficial da extensão na Chrome Web Store"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o link acima e clique em 'Usar no Chrome' (Add to Chrome)",
+            "Confirme que o desenvolvedor listado é Anthropic antes de instalar",
+            "Clique no ícone de peça de quebra-cabeça da barra do Chrome e fixe a extensão Claude",
+            "Entre com sua conta Claude quando a extensão pedir login",
+            "No app ou site do Claude, clique nas suas iniciais no canto inferior esquerdo e vá em 'Settings'",
+            "Entre em 'Connectors', procure 'Claude in Chrome' e clique em 'Configure'",
+            "Ative a chave do conector; se a extensão ainda não estiver instalada, o próprio Claude oferece o link para baixar"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Os comandos para achar e remover seus dados",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Com o conector ligado, use estes comandos na mesma conversa do Claude, um depois do outro, na ordem abaixo."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "Encontra todo corretor de dados e site de busca de pessoas com minhas informações. Mostra o que cada site tem sobre mim e manda o link direto pra pedir a remoção.",
+          "rotulo": "Comando 1: encontrar os sites"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "Escreve um pedido de remoção pra cada site. Faz cada mensagem seguir as regras daquele site.",
+          "rotulo": "Comando 2: montar os pedidos de remoção"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "Agora usa o Chrome pra entrar em cada um desses sites e mandar o pedido de remoção por mim.",
+          "rotulo": "Comando 3: enviar os pedidos (precisa do conector Chrome ligado)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "Checa esses sites toda semana. Me diz onde minhas informações ainda aparecem ou voltaram e cobra os pedidos que ainda não foram respondidos.",
+          "rotulo": "Comando 4: monitoramento semanal"
+        }
+      ]
+    },
+    {
+      "titulo": "Use com segurança",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Plano",
+            "Acesso ao Claude in Chrome"
+          ],
+          "linhas": [
+            [
+              "Gratuito",
+              "Não"
+            ],
+            [
+              "Pro",
+              "Sim"
+            ],
+            [
+              "Max",
+              "Sim"
+            ],
+            [
+              "Ultra",
+              "Sim"
+            ],
+            [
+              "Team",
+              "Sim"
+            ],
+            [
+              "Enterprise",
+              "Sim (pode vir desativado por padrão em ambientes com HIPAA)"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "A própria Anthropic avisa que deixar o Claude agir sozinho em sites é prático, mas tem risco: existem classificadores de segurança contra tentativas de manipulação da página, o Claude não entra em sites financeiros sem avisar antes e sempre pergunta antes de ações sensíveis, mas nenhum desses mecanismos é garantia total."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Use um perfil separado do Chrome, sem acesso a contas sensíveis (banco, e-mail principal), quando for deixar o Claude navegar e preencher formulários por conta própria."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer ver outras automações assim, feitas com Claude, pro seu dia a dia e pro seu negócio? Continue acompanhando os guias do Matheus.",
+  "fontes": [
+    "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome",
+    "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn",
+    "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely"
+  ],
+  "verificado_em": "2026-12-24"
+}
