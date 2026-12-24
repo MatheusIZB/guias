@@ -1,0 +1,141 @@
+{
+  "slug": "pesquisa",
+  "codigo": "PESQUISA",
+  "titulo": "PaperOrchestra: o time de agentes de IA do Google que escreve seu artigo científico",
+  "destaque": "Cinco agentes de IA dividem o trabalho de escrever, revisar e ilustrar seu artigo",
+  "sub": "O que é, o que você precisa para rodar e os comandos reais para instalar e usar o PaperOrchestra, projeto aberto do Google Cloud AI Research.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "PaperOrchestra",
+      "link": "https://github.com/google-research/paper-orchestra",
+      "para_que": "Transforma ideia bruta e anotações de experimento em um artigo científico completo em LaTeX, com revisão de literatura, diagramas e revisão de qualidade",
+      "preco": "Gratis e de codigo aberto (licenca Apache-2.0)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o PaperOrchestra",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "PaperOrchestra é um projeto de pesquisa aberto do Google Cloud AI Research. Ele pega materiais crus, como sua ideia inicial e os logs ou resultados do seu experimento, e organiza cinco agentes de IA para transformar isso em um manuscrito pronto para submissão em LaTeX, já com revisão de literatura e imagens geradas automaticamente."
+        },
+        {
+          "tipo": "p",
+          "texto": "Segundo o site e o artigo oficial do projeto, os agentes cobrem esboço, revisão de literatura, escrita de seção, refinamento de conteúdo e geração de gráficos. O agente de literatura confere as citações contra bases de artigos publicados, o que reduz o risco de fontes inventadas."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O repositório deixa claro que isso não é um produto oficial suportado pelo Google, e sim um projeto de pesquisa aberto, ligado ao artigo publicado no arXiv (2604.05018)."
+        }
+      ]
+    },
+    {
+      "titulo": "O que você precisa antes de instalar",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Requisito",
+            "Para que serve"
+          ],
+          "linhas": [
+            [
+              "Python 3.11 e Conda",
+              "Criar o ambiente isolado do projeto"
+            ],
+            [
+              "SEMANTIC_SCHOLAR_API_KEY",
+              "Conferir citações contra a base de artigos publicados"
+            ],
+            [
+              "OPENAI_API_KEY, GEMINI_API_KEY ou credenciais do Vertex AI",
+              "Rodar os modelos de linguagem que escrevem e revisam o texto"
+            ],
+            [
+              "SMTP_EMAIL e SMTP_PASSWORD",
+              "Opcional, usado apenas na demonstração por e-mail"
+            ]
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Guarde essas chaves em um arquivo .env na raiz do projeto, como pede a documentação oficial. Sem elas, o PaperOrchestra não consegue chamar os modelos de IA nem verificar as citações."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo a passo de instalação",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/google-research/paper-orchestra.git\ncd paper-orchestra",
+          "rotulo": "Baixar o projeto"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "conda create -n paper_orchestra python=3.11\nconda activate paper_orchestra",
+          "rotulo": "Criar e ativar o ambiente"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "pip install -r requirements.txt",
+          "rotulo": "Instalar as dependências"
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Crie um arquivo .env na raiz do projeto",
+            "Adicione a chave SEMANTIC_SCHOLAR_API_KEY",
+            "Adicione a chave do modelo que você vai usar: OPENAI_API_KEY, GEMINI_API_KEY ou as variáveis VERTEX_AI_PROJECT e VERTEX_AI_LOCATION",
+            "Salve o arquivo antes de rodar o projeto"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "./paper_writing_cli.sh",
+          "rotulo": "Rodar pelo script pronto"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python paper_writing_cli.py \\\n  --raw_materials_dir /caminho/dos/materiais/ \\\n  --latex_template_dir /caminho/do/template/ \\\n  --output_dir /caminho/de/saida/ \\\n  --use_plotting true",
+          "rotulo": "Rodar direto pelo CLI em Python"
+        },
+        {
+          "tipo": "p",
+          "texto": "O comando precisa de uma pasta com seus materiais brutos (ideia, anotações, resultados), de um template LaTeX e de uma pasta de saída onde o artigo final será salvo. O parâmetro use_plotting liga ou desliga a geração automática de gráficos e diagramas."
+        },
+        {
+          "tipo": "dica",
+          "texto": "O repositório também traz uma interface em Streamlit, com instruções no arquivo frontend/README.md, para quem prefere uma tela em vez da linha de comando."
+        }
+      ]
+    },
+    {
+      "titulo": "Vale saber antes de testar",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O projeto depende de chaves de API pagas de provedores de IA (OpenAI, Google ou Vertex AI) e da Semantic Scholar. Rodar o PaperOrchestra tem custo de uso dessas APIs, mesmo o código sendo gratuito."
+        },
+        {
+          "tipo": "p",
+          "texto": "No artigo publicado, o Google testou o sistema em um conjunto de 200 artigos de conferências de IA de ponta e comparou os resultados com avaliadores humanos, com vantagem relatada principalmente na qualidade da revisão de literatura."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer transformar vídeos assim em conteúdo pronto pra postar, sem decorar comando nenhum? O curso ensina a usar o Claude Code em português para editar os seus vídeos do zero.",
+  "fontes": [
+    "https://github.com/google-research/paper-orchestra",
+    "https://yiwen-song.github.io/paper_orchestra/",
+    "https://arxiv.org/abs/2604.05018"
+  ],
+  "verificado_em": "2026-12-24"
+}
