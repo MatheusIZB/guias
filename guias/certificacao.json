@@ -1,0 +1,158 @@
+{
+  "slug": "certificacao",
+  "codigo": "CERTIFICACAO",
+  "titulo": "Caminho gratuito da Anthropic para aprender Claude (e o que saber antes de mirar na certificação)",
+  "destaque": "Claude Academy, documentação da API, Agent SDK e MCP, tudo gratuito e oficial da Anthropic",
+  "sub": "O passo a passo real com os links oficiais da Anthropic, do protocolo MCP e do curso gratuito do freeCodeCamp, mais um ponto importante sobre quem pode fazer a prova paga.",
+  "tempo_leitura_min": 5,
+  "ferramentas": [
+    {
+      "nome": "Claude Academy (Anthropic Academy)",
+      "link": "https://academy.claude.com",
+      "para_que": "Cursos oficiais e gratuitos sobre Claude, Claude Code e a plataforma Claude, com certificado de conclusão",
+      "preco": "Grátis, só precisa de um e-mail"
+    },
+    {
+      "nome": "Documentação da Claude API",
+      "link": "https://platform.claude.com/docs/en/intro",
+      "para_que": "Material oficial para integrar o Claude em aplicativos reais",
+      "preco": "Grátis para consultar (uso da API é pago por token)"
+    },
+    {
+      "nome": "Claude Agent SDK",
+      "link": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "para_que": "Biblioteca oficial para construir agentes de IA em Python ou TypeScript usando o mesmo motor do Claude Code",
+      "preco": "SDK grátis, uso via API é pago por token"
+    },
+    {
+      "nome": "Model Context Protocol (MCP)",
+      "link": "https://modelcontextprotocol.io/introduction",
+      "para_que": "Padrão aberto para conectar o Claude a ferramentas e fontes de dados externas",
+      "preco": "Grátis e de código aberto"
+    },
+    {
+      "nome": "Curso Claude Certified Developer - Foundations (freeCodeCamp)",
+      "link": "https://www.freecodecamp.org/news/unlock-the-power-of-ai-agents-with-the-new-claude-certified-developer-foundations-course/",
+      "para_que": "Curso em vídeo de 8 horas para revisar os assuntos que caem na prova de certificação",
+      "preco": "Grátis, no YouTube"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que a Anthropic oferece de graça",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A Anthropic mantém a Claude Academy, uma plataforma de cursos gratuitos sobre Claude, Claude Code e a plataforma Claude. Basta um e-mail para entrar, sem precisar de assinatura paga. Ao terminar os cursos e os quizzes, você recebe um selo de conclusão oficial da Anthropic."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Esse selo de conclusão da Claude Academy é diferente da certificação oficial paga (prova com proctor pela Pearson VUE). São duas coisas distintas, e isso muda o que você pode prometer no seu conteúdo."
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 1: estudar na Claude Academy",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse academy.claude.com e crie uma conta gratuita com seu e-mail.",
+            "Comece pelas trilhas iniciantes: Claude 101, Claude Code e a plataforma Claude.",
+            "Complete os quizzes de cada curso para liberar o selo de conclusão."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Link direto",
+          "texto": "https://academy.claude.com"
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 2: documentação da API e Agent SDK",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Depois dos cursos de base, a Anthropic disponibiliza a documentação da Claude API para quem quer colocar o modelo dentro de aplicativos reais, e o Agent SDK, que usa o mesmo motor do Claude Code para construir agentes próprios em Python ou TypeScript, com suporte a MCP para conectar ferramentas externas."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Documentação da API",
+          "texto": "https://platform.claude.com/docs/en/intro"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Agent SDK",
+          "texto": "https://code.claude.com/docs/en/agent-sdk/overview"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Model Context Protocol",
+          "texto": "https://modelcontextprotocol.io/introduction"
+        }
+      ]
+    },
+    {
+      "titulo": "Passo 3: revisar com o curso do freeCodeCamp",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O freeCodeCamp publicou um curso em vídeo de aproximadamente 8 horas, gratuito no YouTube, com foco direto na prova Claude Certified Developer - Foundations. Ele cobre arquiteturas de agentes, APIs e SDKs do Claude, uso de ferramentas, MCP, engenharia de prompt e segurança."
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Artigo e vídeo do curso",
+          "texto": "https://www.freecodecamp.org/news/unlock-the-power-of-ai-agents-with-the-new-claude-certified-developer-foundations-course/"
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de prometer a certificação para todo mundo",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Item",
+            "Status encontrado na fonte oficial"
+          ],
+          "linhas": [
+            [
+              "Cursos da Claude Academy",
+              "Abertos a qualquer pessoa com e-mail, grátis"
+            ],
+            [
+              "Selo de conclusão de curso",
+              "Grátis, mas não é a certificação oficial"
+            ],
+            [
+              "Prova oficial (ex: Developer - Foundations)",
+              "Paga, feita pela Pearson VUE"
+            ],
+            [
+              "Inscrição na prova",
+              "Fontes indicam exigência de e-mail de empresa cadastrada no Claude Partner Network, sem inscrição individual aberta"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Em pesquisas recentes sobre o programa, várias fontes de terceiros indicam que as provas pagas de certificação da Anthropic (Associate, Developer, Architect) pedem e-mail de empresa parceira cadastrada, e não aceitam e-mail pessoal. Isso não foi confirmado numa página oficial única e definitiva da Anthropic sobre o processo de inscrição, por isso trate essa parte com cautela ao comunicar para o público."
+        },
+        {
+          "tipo": "dica",
+          "texto": "O caminho seguro e 100% verificável para o seu público é: fazer os cursos gratuitos da Claude Academy, estudar a documentação oficial e assistir ao curso do freeCodeCamp. Isso já entrega conhecimento real e gratuito, independentemente da elegibilidade para a prova paga."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a editar vídeo usando o Claude Code, dando comandos em português? O curso mostra o passo a passo completo.",
+  "fontes": [
+    "https://academy.claude.com",
+    "https://platform.claude.com/docs/en/intro",
+    "https://code.claude.com/docs/en/agent-sdk/overview",
+    "https://modelcontextprotocol.io/introduction",
+    "https://www.freecodecamp.org/news/unlock-the-power-of-ai-agents-with-the-new-claude-certified-developer-foundations-course/"
+  ],
+  "verificado_em": "2026-12-24"
+}
