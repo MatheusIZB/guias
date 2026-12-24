@@ -1,0 +1,129 @@
+{
+  "slug": "memoria",
+  "codigo": "MEMORIA",
+  "titulo": "Memória do ChatGPT: o que ele guardou sobre você e como apagar",
+  "destaque": "Veja exatamente o que o ChatGPT guardou sobre você e controle isso em poucos toques",
+  "sub": "O passo a passo oficial para abrir a memória do ChatGPT, ver o resumo do que ele sabe, apagar o que não quiser e desligar tudo se preferir.",
+  "tempo_leitura_min": 3,
+  "ferramentas": [
+    {
+      "nome": "Memória do ChatGPT (Memory)",
+      "link": "https://help.openai.com/en/articles/8590148-memory-faq",
+      "para_que": "Recurso nativo do ChatGPT que guarda informações das suas conversas, arquivos e apps conectados para personalizar respostas futuras",
+      "preco": "Grátis, já vem embutido no ChatGPT (Free, Plus, Pro e Team); nas contas Enterprise as memórias não são usadas para treinar modelos"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é a memória do ChatGPT",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "É um recurso da própria OpenAI, sem precisar instalar nada. Quando ligado, o ChatGPT aprende detalhes úteis das suas conversas, arquivos e apps conectados para não precisar que você repita as mesmas informações toda vez. Fica em Settings > Personalization > Memory, segundo o help center oficial da OpenAI."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Qualquer informação sensível que você compartilhar numa conversa pode acabar entrando na memória. Vale revisar de tempos em tempos."
+        }
+      ]
+    },
+    {
+      "titulo": "Como ver o que ele guardou sobre você",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o ChatGPT e toque no seu nome ou foto de perfil",
+            "Entre em Settings (Configurações)",
+            "Vá em Personalization (Personalização)",
+            "Toque em Memory (Memória)",
+            "Abra o Memory summary para ver o resumo do que foi salvo, ou pergunte direto ao ChatGPT o que ele lembra sobre você"
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "A aba Sources mostra de qual chat, arquivo ou app conectado cada memória veio."
+        }
+      ]
+    },
+    {
+      "titulo": "Como apagar memórias específicas",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Na tela de Memory, localize a informação que quer remover",
+            "Use a opção 'Don't mention this again' para ele parar de usar aquilo",
+            "Ou edite diretamente o texto do Memory summary",
+            "Também dá pra apagar o chat antigo onde você contou aquilo, remover arquivos salvos na Library ou desconectar apps ligados à conta"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Como desligar a memória por completo",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Vá em Settings > Personalization > Memory",
+            "Desative a opção Memory"
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Segundo a OpenAI, desligar a memória não apaga conversas antigas nem o que já foi salvo antes, só impede que ele aprenda coisas novas. Pra remover o que já existe, apague manualmente como no passo anterior."
+        }
+      ]
+    },
+    {
+      "titulo": "Conversar sem criar memória nova",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Existe o Temporary Chat, um modo de conversa que não usa e não cria memória, mesmo com a personalização ligada. Ele some do histórico depois, e se você decidir salvar essa conversa ela passa a valer como um chat normal."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Se quiser testar o prompt do bilhete da mãe sem misturar com suas memórias reais, abra um Temporary Chat antes de colar o texto."
+        }
+      ]
+    },
+    {
+      "titulo": "Resumo dos controles",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Recurso",
+            "O que faz",
+            "Onde fica"
+          ],
+          "linhas": [
+            [
+              "Memory",
+              "Guarda detalhes que você conta nas conversas para usar depois",
+              "Settings > Personalization > Memory"
+            ],
+            [
+              "Reference chat history",
+              "Deixa o ChatGPT puxar informação relevante de conversas passadas",
+              "Settings > Personalization, quando disponível na sua conta"
+            ],
+            [
+              "Temporary Chat",
+              "Conversa que não cria nem usa memória e some do histórico",
+              "Ícone de chat temporário na tela inicial do ChatGPT"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Agora que você sabe mexer na memória, dá pra testar o prompt do bilhete da mãe direto no seu ChatGPT e ver o que ele responde.",
+  "fontes": [
+    "https://help.openai.com/en/articles/8590148-memory-faq",
+    "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+  ],
+  "verificado_em": "2026-12-24"
+}
