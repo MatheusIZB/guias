@@ -1,0 +1,150 @@
+{
+  "slug": "bugs",
+  "codigo": "BUGS",
+  "titulo": "20 celulares virtuais testando seu app ao mesmo tempo, de graça",
+  "destaque": "Cada celular roda um agente do Claude Code, com idioma, aparelho e configuração diferentes",
+  "sub": "O que é o mobile-agent-testers, como instalar, como rodar no seu app e onde ver os relatórios de bug.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "mobile-agent-testers",
+      "link": "https://github.com/pierridotite/mobile-agent-testers",
+      "para_que": "Roda 20 agentes do Claude Code em 20 celulares virtuais (iOS e Android) no GitHub Actions, cada um testando seu app como um usuário novo e escrevendo relatório de bug com print de tela",
+      "preco": "Grátis e open source (licença MIT), usa GitHub Actions grátis e sua assinatura do Claude ou chave de API"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "mobile-agent-testers é um projeto open source criado por Pierre Raffalli. Ele sobe até 20 agentes do Claude Code em paralelo, cada um controlando seu próprio emulador Android ou Simulador iOS dentro do GitHub Actions. Cada agente recebe uma persona diferente: aparelho, idioma, tamanho de fonte, modo escuro e até leitura da direita para a esquerda. O agente navega pelo seu app como se fosse um usuário novo e, no final, entrega um relatório com os problemas encontrados e prints de tela."
+        },
+        {
+          "tipo": "p",
+          "texto": "O projeto funciona com apps feitos em Flutter, React Native, Expo, Kotlin e Swift nativos, Kotlin Multiplatform, Capacitor e .NET MAUI. Existe também um plugin para usar tudo isso de dentro do Claude Code, sem precisar decorar comando nenhum."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar como plugin no Claude Code",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "rotulo": "Dentro do Claude Code, adicionar o marketplace",
+          "texto": "/plugin marketplace add pierridotite/mobile-agent-testers"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Instalar o plugin",
+          "texto": "/plugin install mobile-agent-testers@mobile-agent-testers"
+        },
+        {
+          "tipo": "p",
+          "texto": "Depois de instalado, basta pedir para o Claude dentro do chat: \"set up mobile agent testers for my app\". O plugin te guia para criar o repositório de testadores a partir do modelo oficial e configurar para o seu app."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalar direto pelo terminal (sem o plugin)",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Tenha o GitHub CLI (gh) instalado e logado",
+            "Crie o repositório a partir do modelo oficial",
+            "Entre na pasta criada e rode o script de configuração",
+            "Dispare o teste de demonstração"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Criar repositório a partir do template oficial",
+          "texto": "gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Entrar na pasta e rodar o setup (Mac/Linux)",
+          "texto": "cd my-testers && ./setup.sh"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar o setup no Windows",
+          "texto": ".\\setup.ps1"
+        },
+        {
+          "tipo": "p",
+          "texto": "O setup gera um par de chaves, configura os secrets do repositório e guarda seu token do Claude. É nesse passo que você entra com sua assinatura do Claude ou chave de API."
+        }
+      ]
+    },
+    {
+      "titulo": "Rodar os testes",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "rotulo": "Teste de demonstração (2 Android + 2 iOS)",
+          "texto": "gh workflow run agent-testers.yml"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Rodar no seu próprio app",
+          "texto": "gh workflow run agent-testers.yml -f source_repo=voce/seu-app -f app_id=com.voce.app -f android_personas=anna,malik -f ios_personas=clara,jonas"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Coletar os relatórios depois que o workflow terminar",
+          "texto": "bash scripts/collect.sh <run id>"
+        },
+        {
+          "tipo": "codigo",
+          "rotulo": "Ver o painel com os resultados",
+          "texto": "python3 scripts/dashboard.py runs/<id>"
+        },
+        {
+          "tipo": "p",
+          "texto": "Cada persona define aparelho, sistema, idioma, local e tamanho de fonte. O repositório já vem com 20 personas prontas cobrindo 14 idiomas, leitura da direita para a esquerda, tablets e versões diferentes de Android e iOS."
+        }
+      ]
+    },
+    {
+      "titulo": "O exemplo que apareceu no vídeo",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O criador do projeto rodou os 20 testadores no app open source LocalSend, com 10 emuladores Android e 10 Simuladores iOS em 14 idiomas. O resultado foram 103 relatórios de bug, que depois de agrupados viraram 46 problemas distintos: fluxos quebrados, traduções erradas, layout bagunçado e botões pequenos demais para tocar."
+        },
+        {
+          "tipo": "dica",
+          "texto": "Antes de rodar no seu app de verdade, dispare primeiro o teste de demonstração padrão. Ele já vem configurado e serve para você entender o formato do relatório sem gastar execução com o seu próprio app."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O GitHub Actions é gratuito em repositórios públicos, mas tem limite de minutos em repositórios privados. Rodar 20 emuladores em paralelo consome bastante desse limite se o seu repositório de testadores for privado."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer usar o Claude Code para editar vídeos? O curso mostra como pedir em português e a IA fazer tudo.",
+  "oferta": {
+    "titulo": "Edição de Vídeo com Claude Code",
+    "texto": "R$29,90, pagamento único, com 7 dias de garantia. Chega no seu WhatsApp.",
+    "bullets": [
+      "Instalação passo a passo (Windows e Mac)",
+      "Pasta modelo com CLAUDE.md e 6 estilos",
+      "Comandos prontos para legenda, cortes, zoom, música e lote"
+    ],
+    "cta": "Quero o curso · R$29,90",
+    "cta_link": "../kit/",
+    "cta2": "Prefiro que vocês façam os vídeos",
+    "mensagem_wa2": "Oi Matheus! Vim do guia BUGS e prefiro que vocês façam os meus vídeos. Meu negócio é: "
+  },
+  "fontes": [
+    "https://github.com/pierridotite/mobile-agent-testers",
+    "https://github.com/pierridotite/mobile-agent-testers/blob/main/README.md",
+    "https://github.com/pierridotite/mobile-agent-testers/blob/main/plugins/mobile-agent-testers/README.md",
+    "https://github.com/pierridotite/mobile-agent-testers/releases/tag/v0.1.0"
+  ],
+  "verificado_em": "2026-12-24"
+}
