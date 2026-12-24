@@ -1,0 +1,149 @@
+{
+  "slug": "queda",
+  "codigo": "QUEDA",
+  "titulo": "Freefall: a versão grátis do Skydive da OpenAI",
+  "destaque": "Controla seu computador por voz ou texto, sem assinatura e sem limite de uso",
+  "sub": "O que é o Freefall, como instalar no Mac, os comandos oficiais e como usar com Claude, ChatGPT, Gemini ou modelo local.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Freefall",
+      "link": "https://github.com/walidboulanouar/freefall",
+      "para_que": "Agente de voz e tela que vê sua tela, abre aplicativos e faz cliques e digitação por você, igual ao Skydive",
+      "preco": "Grátis, código aberto sob licença MIT. Você paga só se usar um modelo pago (OpenAI, Anthropic, Gemini etc.)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Freefall",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A OpenAI lançou o Skydive, um recurso do ChatGPT que vê sua tela e controla o mouse e o teclado para completar tarefas, mas ele só funciona no plano ChatGPT Pro, de cem dólares por mês. O Freefall é um projeto de código aberto, criado por Walid Boulanouar, que se propõe a fazer a mesma coisa sem precisar desse plano."
+        },
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Aspecto",
+            "Freefall",
+            "OpenAI Skydive"
+          ],
+          "linhas": [
+            [
+              "Código aberto",
+              "Sim, licença MIT",
+              "Não"
+            ],
+            [
+              "Modelos aceitos",
+              "OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, vLLM",
+              "Apenas OpenAI"
+            ],
+            [
+              "Plataformas",
+              "macOS, Windows e Linux (estes dois em versão preview)",
+              "macOS"
+            ],
+            [
+              "Preço",
+              "Gratuito, mais o custo do modelo escolhido",
+              "ChatGPT Pro, cem dólares por mês"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "Segundo a documentação oficial, o app pronto do Freefall roda oficialmente em macOS 14 ou superior, em Apple Silicon. Mac com chip Intel não é suportado oficialmente. Windows e Linux têm versão preview disponível na página de releases do repositório."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "O próprio projeto recomenda baixar só pela página oficial de releases no GitHub e conferir o arquivo SHA256SUMS, por causa de repositórios falsos com nome parecido."
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh",
+          "rotulo": "Instalação rápida (macOS)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/walidboulanouar/freefall && cd freefall\nmake app\nopen app/build/Freefall.app",
+          "rotulo": "Instalar a partir do código-fonte (requer Python 3.11+ e Command Line Tools)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "make demo",
+          "rotulo": "Testar offline, sem configurar nenhum modelo"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "freefall doctor",
+          "rotulo": "Verificar se as permissões do sistema estão certas"
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Abra o Freefall.app e segure Control+Space (atalho padrão) para falar o que você quer",
+            "Durante a primeira configuração, escolha o modelo (OpenAI, Anthropic, Gemini, OpenRouter, Ollama, entre outros) e cole a chave de API correspondente",
+            "Aceite as permissões pedidas pelo macOS: gravação de tela, acessibilidade, microfone e monitoramento de entrada",
+            "Rode um teste em modo dry-run antes de deixar o Freefall clicar de verdade na sua máquina",
+            "Aperte Esc duas vezes a qualquer momento para parar tudo na hora"
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "export OPENAI_API_KEY=sk-...\nexport ANTHROPIC_API_KEY=sk-ant-...\nexport GEMINI_API_KEY=...",
+          "rotulo": "Configurar as chaves de API por variável de ambiente"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "freefall run --dry-run --text \"pesquisar no navegador\"",
+          "rotulo": "Testar um comando por texto, sem executar de verdade"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "freefall run --voice --provider gemini:gemini-3.1-flash-lite",
+          "rotulo": "Rodar por voz usando o Gemini"
+        },
+        {
+          "tipo": "dica",
+          "texto": "A documentação lista quatro modos de operação: Dry-run (só planeja), Background (age sem mexer o seu cursor), Drive (usa mouse e teclado de verdade) e Guide (só explica, nunca executa)."
+        }
+      ]
+    },
+    {
+      "titulo": "Privacidade e segurança",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "De acordo com o próprio repositório, o Freefall não envia telemetria própria. Os registros ficam salvos localmente na pasta runs. Antes de enviar mensagens, apagar algo, fazer pagamento ou digitar credenciais, ele pede confirmação. Campos de senha nunca são lidos nem enviados ao modelo."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Enquanto o Freefall está ativo, a tela (ou só o app em uso, no Modo Privado) e o áudio da sua voz são enviados para o modelo de IA que você escolheu, e, dependendo da configuração, também para a OpenAI ou DeepSeek no caso de voz e checagens de segurança."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer aprender a usar ferramentas de IA como essa para editar e automatizar os seus próprios vídeos? O curso mostra como pedir em português e a IA fazer o trabalho pesado.",
+  "fontes": [
+    "https://github.com/walidboulanouar/freefall",
+    "https://walidboulanouar.github.io/freefall/",
+    "https://github.com/walidboulanouar/freefall/blob/main/LICENSE"
+  ],
+  "verificado_em": "2026-12-24"
+}
