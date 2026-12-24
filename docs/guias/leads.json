@@ -1,0 +1,169 @@
+{
+  "slug": "leads",
+  "codigo": "LEADS",
+  "titulo": "Sellbird: o agente que acha clientes sozinho",
+  "destaque": "Roda dentro do seu plano do Claude Code, sem chave de API extra",
+  "sub": "O passo a passo oficial para instalar o Sellbird, treinar com os dados da sua empresa e deixar ele buscar clientes, ler os sites deles e preparar os primeiros emails para sua aprovação.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "Sellbird",
+      "link": "https://github.com/ethanplusai/sellbird",
+      "para_que": "Agente open source que acha empresas, lê os sites delas para ver quem precisa do seu produto, escreve e manda cold email pela sua caixa de entrada e cuida das respostas até marcar reunião",
+      "preco": "Grátis, código aberto sob licença AGPL-3.0 (versões até a 0.3.x usavam licença MIT)"
+    },
+    {
+      "nome": "Claude Code (CLI)",
+      "link": "https://github.com/anthropics/claude-code",
+      "para_que": "É o motor de IA que o Sellbird usa para escrever os emails e decidir os próximos passos. Precisa estar instalado e logado",
+      "preco": "A CLI é grátis para instalar, mas exige um plano Claude Pro ou Max ativo"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o Sellbird",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Sellbird é uma plataforma de prospecção open source que roda em cima do Claude Code (ou do Codex, no caso de quem usa plano ChatGPT). Segundo a documentação oficial, ele identifica empresas que podem ser clientes, encontra o responsável, verifica o email, escreve uma mensagem personalizada, cuida do envio e das respostas, tudo localmente e sempre pedindo sua aprovação antes de qualquer envio."
+        },
+        {
+          "tipo": "p",
+          "texto": "O projeto já se chamou Harvey e hoje é mantido no repositório ethanplusai/sellbird. Não existe conta paga embutida na ferramenta: ela usa o plano de IA que você já tem (Claude Pro/Max ou ChatGPT com Codex) para pensar, e código determinístico para o resto do trabalho."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes de instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Python 3.11 ou mais novo instalado (no Mac, se precisar: brew install python@3.13)",
+            "Claude Code CLI instalado e logado num plano Claude Pro ou Max (comando claude login), ou ChatGPT com Codex",
+            "Uma conta de email para enviar as mensagens (a documentação recomenda Google Workspace; Microsoft 365 e SMTP também são aceitos)",
+            "Opcional: um serviço de aquecimento de caixa de email e um serviço de verificação de email, sugeridos pela documentação para quem for enviar em volume maior"
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Os serviços de aquecimento de caixa e de verificação de email citados pela documentação oficial são opcionais e podem ser pagos. Eles não fazem parte do Sellbird em si e não foram verificados aqui como gratuitos."
+        }
+      ]
+    },
+    {
+      "titulo": "Instalação",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/ethanplusai/sellbird.git\ncd sellbird",
+          "rotulo": "Baixar o projeto"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python3.13 -m venv .venv && source .venv/bin/activate && pip install -e .",
+          "rotulo": "Criar ambiente e instalar"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "cp .env.example .env && $EDITOR .env",
+          "rotulo": "Configurar variáveis do projeto"
+        },
+        {
+          "tipo": "dica",
+          "texto": "Se preferir, a própria documentação sugere abrir o Claude Code dentro da pasta do projeto e pedir para ele mesmo fazer essa configuração por você."
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar",
+      "blocos": [
+        {
+          "tipo": "codigo",
+          "texto": "sellbird train https://seusite.com",
+          "rotulo": "Ensinar o agente sobre sua empresa"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "sellbird signals --confirm free",
+          "rotulo": "Confirmar o que define um bom cliente, sem custo"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "sellbird discover",
+          "rotulo": "Buscar empresas e ler os sites delas"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "sellbird connect",
+          "rotulo": "Conectar sua caixa de email"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "sellbird dashboard",
+          "rotulo": "Abrir o painel para aprovar os emails"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "sellbird run",
+          "rotulo": "Ligar o ciclo automático"
+        },
+        {
+          "tipo": "p",
+          "texto": "Depois do sellbird run, o sistema entra num ciclo de 15 minutos por padrão: acorda, confere horário e orçamento, decide a próxima ação, age, registra e volta a dormir. A documentação oficial descreve a ordem de prioridade como responder quem já respondeu primeiro, depois enviar campanhas, escrever novas campanhas, prospectar e, por fim, analisar em modo ocioso."
+        }
+      ]
+    },
+    {
+      "titulo": "Comandos principais",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Comando",
+            "Para que serve"
+          ],
+          "linhas": [
+            [
+              "sellbird train <site>",
+              "Treina o agente com as informações da sua empresa"
+            ],
+            [
+              "sellbird signals --confirm free",
+              "Confirma os sinais que definem um bom cliente, sem custo"
+            ],
+            [
+              "sellbird discover",
+              "Busca empresas e lê os sites delas para decidir quem precisa de você"
+            ],
+            [
+              "sellbird connect",
+              "Conecta a caixa de email que vai enviar e receber as mensagens"
+            ],
+            [
+              "sellbird dashboard",
+              "Abre o painel onde você aprova cada email antes do envio"
+            ],
+            [
+              "sellbird run",
+              "Liga o ciclo automático, que roda a cada 15 minutos"
+            ]
+          ]
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Nenhum email sai sozinho sem passar pela fila de aprovação. A documentação é clara que o sistema pergunta antes de gastar e antes de enviar, até você dizer para não perguntar mais."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Se você já usa o Claude Code para automações como essa, vale conhecer o que mais dá para pedir pra ele fazer no dia a dia do seu negócio.",
+  "fontes": [
+    "https://github.com/ethanplusai/sellbird",
+    "https://github.com/ethanplusai/sellbird/blob/main/README.md",
+    "https://github.com/ethanplusai/sellbird/blob/main/docs/how-it-works.md",
+    "https://github.com/anthropics/claude-code",
+    "https://code.claude.com/docs/en/quickstart"
+  ],
+  "verificado_em": "2026-12-24"
+}
