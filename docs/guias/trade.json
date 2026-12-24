@@ -1,0 +1,170 @@
+{
+  "slug": "trade",
+  "codigo": "TRADE",
+  "titulo": "Day Trader Skill: as 11 skills grátis de day trade para o Claude",
+  "destaque": "A Time Machine simula sua operação 10 mil vezes antes de você arriscar dinheiro de verdade",
+  "sub": "O pacote completo é open source, tem 11 skills (scanner de gráficos, notícias, entrada, saída e mais) e instala em poucos minutos no Claude ou no Claude Code.",
+  "tempo_leitura_min": 5,
+  "ferramentas": [
+    {
+      "nome": "Day Trader Skill",
+      "link": "https://github.com/Jakeschincariol/day-trader-skill",
+      "para_que": "Pacote com 11 skills gratuitas para pesquisar, planejar entrada e saída e simular resultados de operações de day trade",
+      "preco": "Grátis (licença MIT)"
+    },
+    {
+      "nome": "trader-timemachine (Time Machine)",
+      "link": "https://github.com/Jakeschincariol/day-trader-skill/blob/main/trader-timemachine/SKILL.md",
+      "para_que": "Roda 10 mil simulações e um backtest histórico de uma operação (entrada, stop e alvo) antes de você executá-la",
+      "preco": "Grátis, incluído no pacote"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "O que é o pacote Day Trader Skill",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Day Trader Skill é um repositório open source no GitHub, publicado por Jake Schincariol, com 11 skills gratuitas para o Claude usadas em day trade. Cada skill fica numa pasta separada, com prefixo trader-, e cuida de uma parte do processo: escanear gráficos, acompanhar notícias, cronometrar entrada e saída, calcular risco e tamanho de posição, e simular resultados possíveis. A licença é MIT, não pede cadastro nem chave de API."
+        },
+        {
+          "tipo": "p",
+          "texto": "O destaque do pacote é a trader-timemachine, a 'máquina do tempo'. Ela pega um plano de operação (entrada, stop loss e alvo) e refaz o resto do pregão 10 mil vezes usando os candles reais de 5 minutos dos últimos 60 dias do próprio ativo, além de testar a mesma regra em todos os pregões anteriores parecidos. No fim, ela mostra a chance de bater o alvo primeiro, bater o stop primeiro, ou terminar no meio termo."
+        }
+      ]
+    },
+    {
+      "titulo": "Como instalar",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            "Escolha uma das três formas de instalação abaixo, conforme o app que você usa: Claude normal, Claude Code com plugins, ou terminal.",
+            "Depois de instalado, as 11 pastas trader-* ficam disponíveis como skills que o Claude pode chamar durante a conversa."
+          ]
+        },
+        {
+          "tipo": "codigo",
+          "texto": "https://github.com/Jakeschincariol/day-trader-skill\ninstall skill",
+          "rotulo": "Direto no Claude (cole o link e peça para instalar)"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "/plugin marketplace add Jakeschincariol/day-trader-skill\n/plugin install day-trader-skill@day-trader-skill",
+          "rotulo": "Como plugin no Claude Code"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "git clone https://github.com/Jakeschincariol/day-trader-skill.git\ncp -r day-trader-skill/trader-* ~/.claude/skills/",
+          "rotulo": "Cópia local pelo terminal"
+        }
+      ]
+    },
+    {
+      "titulo": "Como usar a Time Machine",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "A trader-timemachine roda por um script Python dentro da própria pasta da skill. Você passa o símbolo da ação, a entrada, o stop e o alvo, e ela devolve as odds com base em 10 mil simulações e no histórico real do ativo."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python3 \"${CLAUDE_SKILL_DIR}/timemachine.py\" run",
+          "rotulo": "Rodar a simulação padrão"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python3 \"${CLAUDE_SKILL_DIR}/timemachine.py\" run --until 15:55",
+          "rotulo": "Simular só até um horário específico do pregão"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "python3 \"${CLAUDE_SKILL_DIR}/timemachine.py\" run --write",
+          "rotulo": "Salvar o resultado da simulação em arquivo"
+        },
+        {
+          "tipo": "p",
+          "texto": "Outros parâmetros aceitos pelo script incluem --replays N (número de simulações), --seed N, --symbol, --date, --entry, --stop, --target e --offline FILE para rodar com dados salvos localmente. Os dados de preço vêm do Yahoo Finance (API não oficial) e a skill exige pelo menos 20 pregões completos de histórico."
+        }
+      ]
+    },
+    {
+      "titulo": "As 11 skills do pacote",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "colunas": [
+            "Skill (pasta)",
+            "O que faz"
+          ],
+          "linhas": [
+            [
+              "trader-scanner",
+              "Escaneia milhares de gráficos em busca de padrões de entrada, como rompimento de abertura"
+            ],
+            [
+              "trader-news",
+              "Acompanha manchetes recentes sobre as ações que você está observando"
+            ],
+            [
+              "trader-entry",
+              "Monitora o ativo candle a candle e aponta o momento de entrada"
+            ],
+            [
+              "trader-exit",
+              "Define stop loss e alvo de lucro antes de você entrar na operação"
+            ],
+            [
+              "trader-timemachine",
+              "Simula 10 mil cenários e compara com o histórico real do ativo"
+            ],
+            [
+              "trader-risk",
+              "Confere se a operação respeita os limites e regras da sua conta"
+            ],
+            [
+              "trader-budget",
+              "Calcula o tamanho da posição com base no seu saldo e na perda máxima aceita"
+            ],
+            [
+              "trader-broker",
+              "Envia ordens aprovadas, com paper trading (conta simulada) como padrão"
+            ],
+            [
+              "trader-alerts",
+              "Dispara avisos para níveis de preço e horários de mercado"
+            ],
+            [
+              "trader-analyst",
+              "Resume dados de relatórios de resultados (earnings)"
+            ],
+            [
+              "trader-pelosi",
+              "Acompanha divulgações públicas de operações de membros do Congresso dos EUA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Avisos importantes",
+      "blocos": [
+        {
+          "tipo": "aviso",
+          "texto": "O próprio repositório é direto sobre os limites: 'não é aconselhamento financeiro, é um software que lê dados públicos e faz contas', 'a Time Machine é uma simulação, não uma previsão', 'um stop é um plano, não uma garantia', 'os dados são gratuitos e não oficiais' e 'a maioria das pessoas que faz day trade perde dinheiro, você pode perder dinheiro'. Nenhuma ordem é enviada sem sua confirmação explícita, e o padrão do pacote é operar em conta simulada (paper trading)."
+        },
+        {
+          "tipo": "dica",
+          "texto": "A simulação usa só os últimos 60 dias de candles de 5 minutos do próprio ativo, então ela não enxerga um resultado de balanço, um leilão ou uma notícia que não aconteceu nesse período recente."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer deixar o Claude Code rodando esse tipo de automação e editando os relatórios sozinho? O curso mostra como pedir em português e a IA fazer o trabalho repetitivo por você.",
+  "fontes": [
+    "https://github.com/Jakeschincariol/day-trader-skill",
+    "https://raw.githubusercontent.com/Jakeschincariol/day-trader-skill/main/README.md",
+    "https://github.com/Jakeschincariol/day-trader-skill/blob/main/trader-timemachine/SKILL.md"
+  ],
+  "verificado_em": "2026-12-24"
+}
