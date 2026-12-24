@@ -1,0 +1,158 @@
+{
+  "slug": "seguranca",
+  "codigo": "SEGURANCA",
+  "titulo": "6 travas grátis contra golpe com IA (bancos, família, senhas e Passkey)",
+  "destaque": "A IA testa senha repetida e aplicativo desatualizado em todo mundo ao mesmo tempo, igual ladrão forçando porta por porta",
+  "sub": "O passo a passo com os links oficiais: BC Protege+, palavra secreta da família, atualização automática, compartilhamento seguro no Drive, gerenciador de senhas e Passkey.",
+  "tempo_leitura_min": 4,
+  "ferramentas": [
+    {
+      "nome": "BC Protege+",
+      "link": "https://www.bcb.gov.br/meubc",
+      "para_que": "Bloqueia a abertura de conta, poupança ou conta de pagamento em seu nome em qualquer banco, sem sua autorização",
+      "preco": "Grátis (serviço do Banco Central, criado pela Resolução BCB nº 475/2025)"
+    },
+    {
+      "nome": "Passkey da Conta Google",
+      "link": "https://myaccount.google.com/signinoptions/passkeys",
+      "para_que": "Troca a senha por rosto, digital ou PIN do aparelho para entrar na conta",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Chaves do iCloud (Passkey da Apple)",
+      "link": "https://support.apple.com/pt-br/109016",
+      "para_que": "Cria e sincroniza passkeys da Apple ID entre iPhone, iPad e Mac",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Google Authenticator",
+      "link": "https://support.google.com/accounts/answer/1066447",
+      "para_que": "Gera código de autenticação em duas etapas sem depender de SMS",
+      "preco": "Grátis"
+    },
+    {
+      "nome": "Bitwarden",
+      "link": "https://bitwarden.com/",
+      "para_que": "Gerenciador de senhas que cria e guarda uma senha diferente para cada conta",
+      "preco": "Grátis para uso pessoal (há plano pago com recursos extras)"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Por que isso mudou agora",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Antes, o golpe dava trabalho manual, então o criminoso ia atrás de alvo grande. Com IA, o mesmo ataque roda em escala: testar senha repetida, procurar aplicativo desatualizado, clonar voz e até rosto em chamada de vídeo. Virou um ladrão forçando todas as portas e janelas do bairro ao mesmo tempo, atrás da que ficou aberta."
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Nenhuma das travas abaixo depende de pagar nada. São serviços oficiais de bancos, Google, Apple e de gerenciadores de senha."
+        }
+      ]
+    },
+    {
+      "titulo": "1. BC Protege+: ninguém abre conta no seu nome",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "O BC Protege+ é um serviço do Banco Central, criado pela Resolução BCB nº 475/2025, que obriga toda instituição autorizada a consultar o sistema antes de abrir conta corrente, poupança ou conta de pagamento pré-paga, ou incluir alguém como titular ou representante. Com a proteção ativa, a abertura é bloqueada até você mesmo desativar."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "Acesse www.bcb.gov.br/meubc",
+            "Entre com sua conta gov.br nível prata ou ouro, com verificação em duas etapas habilitada",
+            "Abra o menu e selecione BC Protege+",
+            "Escolha a opção para ativar a proteção e confirme"
+          ]
+        },
+        {
+          "tipo": "dica",
+          "texto": "Você pode desativar a proteção a qualquer momento, por exemplo no dia em que for abrir uma conta nova de verdade."
+        }
+      ]
+    },
+    {
+      "titulo": "2 e 3. Palavra secreta e atualização automática",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Combine com a família uma palavra que só vocês sabem. Se alguém ligar pedindo dinheiro com urgência e não souber a palavra, desligue, mesmo que a voz ou o rosto pareçam iguais aos da pessoa. Se a ligação disser que é do banco, desligue também e ligue você mesmo para o número que está atrás do seu cartão."
+        },
+        {
+          "tipo": "p",
+          "texto": "Mantenha a atualização automática ligada no celular, no computador e no roteador de internet. Boa parte dos ataques usados por IA explora uma falha que o fabricante já corrigiu, mas que o aparelho da vítima ainda não instalou."
+        }
+      ]
+    },
+    {
+      "titulo": "4. Compartilhamento do Google Drive por e-mail, não por link",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Um link de 'qualquer pessoa com o link pode acessar' pode vazar e circular. O Google recomenda compartilhar com pessoas específicas, usando o e-mail de cada uma, mantendo o acesso geral como restrito."
+        },
+        {
+          "tipo": "passos",
+          "itens": [
+            "No Google Drive, clique com o botão direito no arquivo ou pasta e escolha Compartilhar",
+            "Em Acesso geral, deixe a opção Restrito",
+            "Digite o e-mail de cada pessoa que deve ter acesso e defina a permissão (leitor, comentarista ou editor)"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "5 e 6. Gerenciador de senhas e Passkey",
+      "blocos": [
+        {
+          "tipo": "p",
+          "texto": "Use um gerenciador de senhas, como o Bitwarden, para criar e guardar uma senha diferente em cada conta. Nas perguntas de segurança do tipo 'nome do seu primeiro cachorro', não use a resposta verdadeira: a IA encontra isso em fotos antigas. Invente uma resposta falsa e guarde essa mentira no próprio gerenciador."
+        },
+        {
+          "tipo": "p",
+          "texto": "Ative a Passkey (chave de acesso) na conta do Google e na conta Apple. Com ela, você entra com o rosto ou a digital do aparelho, sem senha para ser roubada ou adivinhada."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "myaccount.google.com/signinoptions/passkeys",
+          "rotulo": "Criar passkey na Conta Google"
+        },
+        {
+          "tipo": "codigo",
+          "texto": "iPhone/iPad/Mac: Ajustes > [seu nome] > iCloud > Senhas e Chaves (ative Chaves do iCloud)",
+          "rotulo": "Ativar Chaves do iCloud (passkey Apple)"
+        },
+        {
+          "tipo": "aviso",
+          "texto": "Onde a conta ainda não tiver Passkey disponível, use um aplicativo autenticador (como o Google Authenticator) em vez de código por SMS, que pode ser interceptado."
+        }
+      ]
+    }
+  ],
+  "proximo_passo": "Quer usar o Claude Code para editar vídeo? O curso mostra como pedir em português e a IA fazer tudo.",
+  "oferta": {
+    "titulo": "Edição de Vídeo com Claude Code",
+    "texto": "R$29,90, pagamento único, com 7 dias de garantia. Chega no seu WhatsApp.",
+    "bullets": [
+      "Instalação passo a passo (Windows e Mac)",
+      "Pasta modelo com CLAUDE.md e 6 estilos",
+      "Comandos prontos para legenda, cortes, zoom, música e lote"
+    ],
+    "cta": "Quero o curso · R$29,90",
+    "cta_link": "../kit/",
+    "cta2": "Prefiro que vocês façam os vídeos",
+    "mensagem_wa2": "Oi Matheus! Vim do guia SEGURANCA e prefiro que vocês façam os meus vídeos. Meu negócio é: "
+  },
+  "fontes": [
+    "https://www.bcb.gov.br/meubc",
+    "https://www.bcb.gov.br/content/acessoinformacao/sisbacen_docs/FAQ%20BC%20PROTEGE+.pdf",
+    "https://support.google.com/accounts/answer/13548313?hl=pt",
+    "https://support.apple.com/pt-br/109016",
+    "https://support.google.com/accounts/answer/1066447",
+    "https://support.google.com/drive/answer/2494822?hl=pt-BR",
+    "https://bitwarden.com/"
+  ],
+  "verificado_em": "2026-12-24"
+}
